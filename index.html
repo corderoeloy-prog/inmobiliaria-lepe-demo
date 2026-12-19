@@ -2,181 +2,308 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nácar Casas · Demo</title>
-<meta name="claude:search" content="Versión de prueba interactiva de una inmobiliaria de la Costa Occidental de Huelva: web pública con buscador, fichas y calculadora de hipoteca, y panel del agente para dar de alta pisos con fotos del móvil, captar propietarios por WhatsApp con mensajes prediseñados y planificar publicaciones en redes. Estilo moderno en negro tinta, blanco perla y violeta, pensado para el móvil.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12110f">
+<title>ALBAR · Residencias privadas en la Costa de la Luz · Demo</title>
+<meta name="claude:search" content="Versión de prueba interactiva de ALBAR, inmobiliaria de lujo en la Costa de la Luz de Huelva: web pública editorial con colección de villas y áticos, fichas con galería, calculadora de financiación y solicitud de visita privada, y panel del agente en modo oscuro para dar de alta inmuebles con fotos del móvil, captar propietarios por WhatsApp y planificar publicaciones en redes. Marfil, negro y latón, tipografía Cormorant Garamond y Manrope.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
-  --pri:light-dark(#15131c,#0c0b11);--acc:#6246ea;--sea:#b8aaff;--sun:light-dark(#6246ea,#a594ff);--sand:light-dark(#ece8ff,#24213a);
-  --bg:light-dark(#f6f4f0,#0f0e14);--card:light-dark(#fff,#1a1824);--ink:light-dark(#15131c,#f2f0f7);--mut:light-dark(#6b6878,#a9a5b8);
-  --line:light-dark(#e8e4dc,#2c293a);--ok:#2e8a57;--wa:#25d366;--r:18px;--sh:0 1px 2px rgb(21 19 28/5%),0 10px 30px rgb(21 19 28/8%)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;letter-spacing:-.025em}
-a{color:inherit}
+:root{--ivory:#f4efe7;--paper:#fbf8f3;--ink:#141210;--stone:#7d7468;--line:#e3dacd;--brass:#a8875a;--brass2:#c9a66b;--night:#100f0e;--night2:#1a1816;--night3:#24211e;--nline:#322e29;--ntext:#efe9df;--nmut:#9d958a;--ok:#8fae8b;--warn:#d9a35b;--bad:#d9826b;--wa:#25d366;
+ --serif:'Cormorant Garamond',Georgia,serif;--sans:Manrope,system-ui,-apple-system,sans-serif;--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-variant-numeric:lining-nums;background:var(--ivory);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.dark{background:var(--night);color:var(--ntext)}
 img{display:block;max-width:100%}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-.demo{background:#ece8ff;color:#2b1f7a;font-size:13px;font-weight:700;text-align:center;padding:6px 12px}
-.demo button{border:0;background:#6246ea;color:#fff;border-radius:999px;padding:3px 10px;margin-left:8px;font-size:12px}
-.mode{display:flex;gap:6px;padding:10px 16px;background:var(--pri);position:sticky;top:0;z-index:40}
-.mode button{flex:1;border:0;border-radius:999px;padding:10px;font-weight:800;background:rgb(255 255 255/12%);color:#fff;min-height:44px}
-.mode button.on{background:#fff;color:#15131c}
-.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
-.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips.row .chip{flex:none}
-.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:800;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pri);color:#fff;text-decoration:none;font-size:15px}
-.btn.acc{background:var(--acc);box-shadow:0 8px 22px rgb(98 70 234/35%)}
-.btn.light{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
-.btn.wa{background:var(--wa);color:#06301a}
-.btn.sm{min-height:38px;padding:7px 12px;font-size:14px;border-radius:11px}
-.btn:disabled{opacity:.45}
-.in{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);font-size:16px}
-.in:focus,:focus-visible{outline:3px solid #a594ff;outline-offset:1px}
-label.f{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--mut)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px}
-.muted{color:var(--mut)}.small{font-size:14px}
-/* ---- web ---- */
-.hero{position:relative;color:#fff;background:radial-gradient(120% 80% at 100% 0%,#3a2a9a 0%,#15131c 55%);overflow:hidden}
-.hero .in-h{position:relative;padding:36px 16px 80px;max-width:1240px;margin:0 auto;display:grid;gap:18px}
-@media(min-width:900px){.hero .in-h{grid-template-columns:1.1fr 1fr;align-items:center;padding:64px 16px 96px}}
-.hero h1{font-size:clamp(38px,8.5vw,68px);max-width:12ch}.hero h1 em{font-style:normal;background:linear-gradient(90deg,#b8aaff,#ff9a7a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:48ch;margin:0;color:#d9d5ea}
-.pill{display:inline-flex;align-items:center;gap:8px;background:rgb(255 255 255/10%);border:1px solid rgb(255 255 255/18%);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;justify-self:start}
-.pill i{width:8px;height:8px;border-radius:9px;background:#7cffb0}
-.hcard{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px rgb(0 0 0/40%);transform:rotate(-1.5deg)}
-.hcard img{width:100%;height:100%;object-fit:cover}
-.hcard .tag{position:absolute;left:14px;bottom:14px;background:#fff;color:#15131c;border-radius:16px;padding:10px 14px;font-weight:800;box-shadow:var(--sh);display:grid;line-height:1.2}
-.hcard .tag small{font-weight:600;color:#6b6878}
-.stats{display:flex;gap:22px;flex-wrap:wrap}.stats b{display:block;font-family:Sora;font-size:24px}.stats span{font-size:13px;color:#b9b4cc}
-.search{background:var(--card);color:var(--ink);border-radius:20px;padding:14px;display:grid;gap:10px;box-shadow:var(--sh);margin:-46px 16px 0;position:relative;max-width:760px}
-@media(min-width:800px){.search{margin:-46px auto 0}}
-.sec{padding:34px 0}
-.sec h2{font-size:clamp(28px,5vw,40px);margin-bottom:14px}
-.sec h2::after{content:none}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
-.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);border:1px solid var(--line);text-align:left;padding:0;display:flex;flex-direction:column}
-.card .ph{position:relative;aspect-ratio:4/3;background:var(--sand)}
-.card .ph img{width:100%;height:100%;object-fit:cover}
-.bd{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}
-.b{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:#fff;color:#0a2633}
-.b.n{background:var(--acc);color:#fff}.b.s{background:#ff7a59;color:#fff}.b.d{background:#15131c;color:#fff}
-.card .bo{padding:14px 16px;display:grid;gap:6px}
-.price{font-family:Sora,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.02em;color:var(--ink)}
-.ppm{font-size:13px;color:var(--mut);margin-left:6px;font-family:'Plus Jakarta Sans';font-weight:600}
-.facts{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
-.detail{display:grid;gap:16px;padding:16px 0 120px}
-.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;border-radius:var(--r);scrollbar-width:none}
-.gal img{flex:0 0 100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start;border-radius:var(--r)}
-.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.kf div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.kf b{display:block;font-family:Sora,sans-serif;font-size:22px}
-.mort-o{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.mort-o div{background:var(--bg);border-radius:14px;padding:12px}
-.mort-o div:first-child{background:var(--acc);color:#fff}
-.mort-o b{display:block;font-family:Sora,sans-serif;font-size:24px}.mort-o div:first-child b{color:#fff}
-.rng{display:grid;gap:2px;font-size:14px;font-weight:700}.rng span{display:flex;justify-content:space-between}
-input[type=range]{width:100%;accent-color:var(--acc);height:30px}
-.bar{display:flex;height:12px;border-radius:999px;overflow:hidden}
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;border-radius:999px;width:58px;height:58px;display:grid;place-items:center;background:var(--wa);border:0;box-shadow:0 8px 20px rgb(0 0 0/25%)}
-footer{background:#15131c;color:#c9c5d8;padding:30px 0 90px;font-size:14px}
-footer h3{color:#fff;font-size:22px;margin-bottom:6px}
-/* ---- panel ---- */
-.ptop{display:flex;align-items:center;gap:10px;padding:14px 16px}
-.ptop h1{font-family:'Plus Jakarta Sans';font-weight:800;font-size:22px;flex:1}
-.pbody{padding:0 16px 110px;display:grid;gap:14px;max-width:1000px;margin:0 auto}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
-.tabbar button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:8px 2px;font-size:12px;color:var(--mut);position:relative;min-height:56px}
-.tabbar button.on{color:light-dark(var(--pri),var(--sun));font-weight:800}
-.tabbar svg{width:22px;height:22px}
-.tabbar .dot{position:absolute;top:6px;right:calc(50% - 16px);width:9px;height:9px;border-radius:9px;background:var(--acc)}
-.kpis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-@media(min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left}
-.kpi b{display:block;font-size:28px;font-weight:800;line-height:1.1}.kpi span{font-size:13px;color:var(--mut)}
-.kpi.hl{background:var(--acc);color:#fff;border-color:var(--pri)}.kpi.hl span{color:#e4defc}
-.kpi.w{background:light-dark(#fff1ec,#3a2218);border-color:#ff7a59}
-.list{display:grid;gap:8px}
-.row{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:left;width:100%}
-.row img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none}
-.row .g{flex:1;display:grid;gap:2px}.row .t{font-weight:700}.row .s{font-size:13px;color:var(--mut)}
-.ring{--v:0;--c:var(--ok);width:52px;height:52px;border-radius:99px;flex:none;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),var(--line) 0)}
-.ring i{width:40px;height:40px;border-radius:99px;background:var(--card);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px}
-.ring.big{width:92px;height:92px}.ring.big i{width:72px;height:72px;font-family:Sora;font-size:28px;font-weight:400}
-.adv{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.adv li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--bg)}
-.adv .ic{width:28px;height:28px;border-radius:99px;display:grid;place-items:center;font-weight:800}
-.adv .no .ic{background:rgb(255 122 89/16%);color:#e5532f}.adv .ok .ic{background:rgb(46 138 87/15%);color:var(--ok)}
-.gauge{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,#2e8a57,#f2b33d 55%,#ff5a4a);margin:10px 0 4px}
-.gauge i{position:absolute;top:-5px;width:4px;height:24px;border-radius:4px;background:var(--ink);transform:translateX(-2px)}
-.gauge i.a{width:10px;background:#fff;border:2px solid var(--ink);transform:translateX(-5px)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.steps span{height:6px;border-radius:6px;background:var(--line)}.steps span.on{background:var(--acc)}
-.cam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.cam label{display:grid;place-items:center;gap:6px;padding:22px 8px;border-radius:18px;border:2px dashed var(--line);background:var(--card);font-weight:800;text-align:center;cursor:pointer}
-.cam label.m{background:var(--pri);color:#fff;border:2px solid var(--pri)}
-.cam input{position:absolute;opacity:0;width:1px;height:1px}
-.th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.th div{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--sand)}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 22px}
+.lab{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--stone)}
+.dark .lab{color:var(--nmut)}
+.small{font-size:13px}.muted{color:var(--stone)}.dark .muted{color:var(--nmut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* barra de demo */
+.demo{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ink);color:#d8d0c3;font-size:12px}
+.demo span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo button{border:1px solid #3b3631;background:none;color:#efe9df;border-radius:99px;padding:5px 11px;font-size:12px;white-space:nowrap}
+.demo button.sw{background:var(--brass2);border-color:var(--brass2);color:var(--ink);font-weight:700}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:0}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.brass{background:var(--brass);border-color:var(--brass);color:#fff}
+.btn.full{width:100%}
+.btn:disabled{opacity:.35}
+.lnk{background:none;border:0;padding:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:3px;text-decoration:none}
+
+/* ===== WEB ===== */
+.hero{position:relative;min-height:calc(100svh - 34px);color:#fff;display:flex;flex-direction:column;background:#2a2420}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(16 15 14/50%) 0%,rgb(16 15 14/0%) 18%,rgb(16 15 14/0%) 34%,rgb(16 15 14/82%) 58%,rgb(16 15 14/94%) 100%)}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:18px 22px}
+.logo{font-family:var(--serif);font-size:26px;letter-spacing:.32em;font-weight:600;padding-left:.32em}
+.logo small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.38em;font-weight:600;opacity:.8;margin-top:-2px}
+.menu{background:none;border:0;display:flex;gap:10px;align-items:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;padding:8px 0}
+.menu i{display:grid;gap:5px}.menu i::before,.menu i::after{content:"";width:22px;height:1.5px;background:currentColor;display:block}
+.hero .hin{position:relative;z-index:2;margin-top:auto;padding:0 22px 26px;display:grid;gap:16px;max-width:1180px;width:100%;align-self:center}
+.hero .lab{color:#e9dcc8}
+.hero h1{font-size:clamp(46px,12vw,92px);line-height:.95}
+.hero h1 em{font-style:italic;color:#e9cfa5}
+.hero p{max-width:40ch;color:#e8e1d6;font-size:15px}
+.search{background:var(--paper);color:var(--ink);display:grid;gap:0;max-width:560px}
+.search .ops{display:flex;border-bottom:1px solid var(--line)}
+.search .ops button{flex:1;background:none;border:0;padding:14px 0 12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--stone);border-bottom:2px solid transparent;margin-bottom:-1px}
+.search .ops button.on{color:var(--ink);border-color:var(--ink)}
+.search .row{display:flex}
+.search select{flex:1;min-width:0;border:0;background:transparent;padding:0 16px;height:58px;font:500 16px var(--sans);color:var(--ink);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--stone) 50%),linear-gradient(135deg,var(--stone) 50%,transparent 50%);background-position:calc(100% - 20px) 27px,calc(100% - 15px) 27px;background-size:5px 5px;background-repeat:no-repeat}
+.search .go{width:58px;height:58px;border:0;background:var(--ink);color:#fff;display:grid;place-items:center}
+.scroll-hint{position:relative;z-index:2;text-align:center;font-size:10px;letter-spacing:.3em;text-transform:uppercase;opacity:.7;padding-bottom:16px}
+
+.sec{padding:72px 0}
+.intro{text-align:center;display:grid;gap:22px;justify-items:center}
+.intro h2{font-size:clamp(30px,7vw,48px);max-width:18ch}
+.intro h2 em{color:var(--brass);font-style:italic}
+.intro p{max-width:46ch;color:var(--stone)}
+.rule{width:44px;height:1px;background:var(--brass)}
+.head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.head h2{font-size:clamp(34px,8vw,52px)}
+.coll{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 8px;margin:0 -22px;scrollbar-width:none}
+.coll::-webkit-scrollbar{display:none}
+@media(min-width:760px){.coll{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}}
+.card{all:unset;cursor:pointer;display:grid;gap:12px;scroll-snap-align:start}
+.card .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#d9cfc1}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover .ph img{transform:scale(1.04)}
+.card .tg{position:absolute;left:12px;top:12px;background:rgb(251 248 243/92%);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 10px}
+.card h3{font-size:25px}
+.card .meta{font-size:13px;color:var(--stone)}
+.card .pr{font-size:20px}
+.card .pr small{font-family:var(--sans);font-size:12px;color:var(--stone);font-weight:500;margin-left:6px}
+.empty{border:1px solid var(--line);padding:28px;text-align:center;color:var(--stone)}
+.empty b{display:block;font-family:var(--serif);font-size:24px;color:var(--ink);font-weight:500;margin-bottom:6px}
+.dark .empty{border-color:var(--nline);color:var(--nmut)}.dark .empty b{color:var(--ntext)}
+.zones{border-top:1px solid var(--line)}
+.zones button{all:unset;cursor:pointer;display:flex;align-items:center;gap:18px;width:100%;padding:20px 0;border-bottom:1px solid var(--line)}
+.zones .n{font-size:12px;color:var(--brass);font-weight:700;letter-spacing:.1em;width:22px}
+.zones .z{flex:1;font-family:var(--serif);font-size:30px;line-height:1}
+.zones .c{font-size:12px;color:var(--stone)}
+.zones .on .z{font-style:italic;color:var(--brass)}
+.sell{background:var(--ink);color:var(--ivory)}
+.sell .wrap{display:grid;gap:22px}
+.sell h2{font-size:clamp(38px,9vw,64px)}
+.sell h2 em{font-style:italic;color:var(--brass2)}
+.sell p{color:#c9c0b3;max-width:44ch}
+.sell ul{list-style:none;padding:0;margin:0;display:grid;gap:0;border-top:1px solid #34302b}
+.sell li{padding:14px 0;border-bottom:1px solid #34302b;display:flex;gap:14px;color:#e6dfd4}
+.sell li b{color:var(--brass2);font-weight:600;font-size:12px;letter-spacing:.1em;width:22px}
+.sell .btn{background:var(--paper);color:var(--ink);border-color:var(--paper);justify-self:start}
+footer{background:var(--night);color:#a59d91;padding:56px 0 calc(40px + var(--sb));font-size:13px}
+footer .wrap{display:grid;gap:26px}
+footer .logo{color:var(--ivory)}
+footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+footer .cols div{display:grid;gap:6px}
+footer .lab{color:#6f685f}
+
+/* ficha */
+.det .gal{position:relative}
+.det .gal .sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.det .gal .sl::-webkit-scrollbar{display:none}
+.det .gal img{flex:0 0 100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;max-height:78vh}
+@media(min-width:760px){.det .gal img{flex-basis:60%;aspect-ratio:4/3}}
+.det .back{position:absolute;left:14px;top:14px;width:44px;height:44px;border-radius:99px;border:0;background:rgb(251 248 243/92%);display:grid;place-items:center;font-size:20px}
+.det .cnt{position:absolute;right:14px;bottom:14px;background:rgb(20 18 16/70%);color:#fff;font-size:11px;letter-spacing:.15em;padding:6px 10px}
+.det .body{display:grid;gap:34px;padding:30px 22px 140px;max-width:760px;margin:0 auto}
+.det h1{font-size:clamp(38px,9vw,60px)}
+.det .price{font-size:34px}
+.det .price small{font-family:var(--sans);font-size:13px;color:var(--stone);font-weight:500;margin-left:8px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:16px 0;text-align:center;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0}
+.facts b{display:block;font-size:22px;line-height:1.2}
+.facts span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);font-weight:600}
+.blk{display:grid;gap:14px}
+.blk h2{font-size:30px}
+.blk p{color:#3d3832;font-size:16px;line-height:1.75}
+.feat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.feat li{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;gap:10px;align-items:center}
+.feat li::before{content:"";width:5px;height:5px;background:var(--brass);transform:rotate(45deg);flex:none}
+details.fin{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details.fin summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:18px 0;cursor:pointer;font-family:var(--serif);font-size:26px}
+details.fin summary::-webkit-details-marker{display:none}
+details.fin summary::after{content:"+";font-family:var(--sans);font-size:22px;font-weight:300}
+details.fin[open] summary::after{content:"−"}
+.mort{display:grid;gap:18px;padding-bottom:22px}
+.mq{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.mq div{padding:16px}.mq div+div{border-left:1px solid var(--line)}
+.mq b{display:block;font-size:24px;line-height:1.2}
+.mq .lab{font-size:10px}
+.rng{display:grid;gap:6px;font-size:13px}
+.rng span{display:flex;justify-content:space-between}.rng em{font-style:normal;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.dark input[type=range]{accent-color:var(--brass2)}
+.tabs2{display:flex;gap:22px}
+.tabs2 button{background:none;border:0;padding:4px 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--stone);border-bottom:1px solid transparent}
+.tabs2 button.on{color:var(--ink);border-color:var(--ink)}
+.bar{display:flex;height:6px;overflow:hidden}
+.mdet{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.mdet div{background:var(--paper);padding:12px}.mdet b{display:block;font-size:16px}
+.f{display:grid;gap:6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--stone)}
+.in{width:100%;border:0;border-bottom:1px solid #cfc4b4;background:transparent;padding:10px 0;font:400 16px var(--sans);color:var(--ink);border-radius:0;letter-spacing:0;text-transform:none}
+.in:focus{outline:0;border-color:var(--ink)}
+textarea.in{resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--stone)}
+.chk input{width:20px;height:20px;accent-color:var(--ink);flex:none;margin:0}
+.lead{background:var(--paper);padding:26px 22px;display:grid;gap:20px;margin:0 -22px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;padding:12px 16px calc(12px + var(--sb));background:rgb(244 239 231/94%);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.sticky .btn{flex:1}
+.sticky .wab{width:54px;flex:none;border:1px solid var(--ink);background:transparent;display:grid;place-items:center}
+
+/* ===== PANEL (oscuro) ===== */
+.pn{padding:0 0 calc(110px + var(--sb));max-width:760px;margin:0 auto}
+.ph1{padding:26px 20px 10px;display:flex;align-items:end;gap:12px}
+.ph1 h1{font-size:40px;flex:1}
+.ph1 .x0{width:42px;height:42px;border-radius:99px;border:1px solid var(--nline);background:none;display:grid;place-items:center;font-size:20px;flex:none}
+.pb{display:grid;gap:26px;padding:10px 20px}
+.dark .btn{background:var(--brass2);border-color:var(--brass2);color:var(--night)}
+.dark .btn.line{background:transparent;color:var(--ntext);border-color:var(--nline)}
+.dark .btn.wa{background:var(--wa);border-color:var(--wa);color:#062c16}
+.btn.sm{min-height:40px;padding:0 16px;font-size:11px}
+.focus{border:1px solid var(--brass2);padding:20px;display:grid;gap:12px;background:linear-gradient(160deg,#221e1a,#171513)}
+.focus h2{font-size:28px}
+.focus .lab{color:var(--brass2)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--nline);border-bottom:1px solid var(--nline)}
+.strip button{all:unset;cursor:pointer;padding:14px 0;text-align:center;border-left:1px solid var(--nline)}
+.strip button:first-child{border-left:0}
+.strip b{display:block;font-size:30px;line-height:1.1}
+.strip span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--nmut);font-weight:600}
+.strip .w b{color:var(--warn)}
+.sh{display:flex;justify-content:space-between;align-items:baseline}
+.sh h2{font-size:26px}
+.list{display:grid}
+.row{all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--nline)}
+.row:first-child{border-top:1px solid var(--nline)}
+.row img{width:56px;height:56px;object-fit:cover;flex:none}
+.row .g{flex:1;min-width:0;display:grid;gap:2px}
+.row .t{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:12px;color:var(--nmut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .ar{color:var(--nmut);font-size:18px}
+.det .price,.card .pr,.facts b,.mq b,.strip b,.ccard .pr,.mini b,.ring.big i,.stepper b,.num{font-family:var(--sans);font-weight:300;letter-spacing:-.02em}
+.dotk{width:8px;height:8px;border-radius:99px;flex:none;background:var(--brass2)}
+.ring{--v:0;--c:var(--ok);width:40px;height:40px;border-radius:99px;display:grid;place-items:center;flex:none;background:conic-gradient(var(--c) calc(var(--v)*1%),var(--nline) 0)}
+.ring i{width:32px;height:32px;border-radius:99px;background:var(--night);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.ring.big{width:84px;height:84px}.ring.big i{width:74px;height:74px;font-size:22px}
+.adv{list-style:none;padding:0;margin:0;display:grid}
+.adv li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--nline)}
+.adv .ic{width:22px;height:22px;border-radius:99px;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none;background:#3a2a22;color:var(--bad)}
+.adv li.ok .ic{background:#24301f;color:var(--ok)}
+.adv b{font-weight:600;font-size:14px}
+details summary{cursor:pointer}
+.dark summary{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--brass2);padding:8px 0}
+.gauge{position:relative;height:6px;background:linear-gradient(90deg,var(--ok),var(--warn),var(--bad));margin:16px 0 6px}
+.gauge i{position:absolute;top:-6px;width:3px;height:18px;background:var(--ntext);transform:translateX(-50%)}
+.gauge i.a{background:var(--night);border:2px solid var(--ntext);width:12px;height:12px;border-radius:99px;top:-3px}
+.th{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.th>div{position:relative;aspect-ratio:1;overflow:hidden;background:var(--night3)}
 .th img{width:100%;height:100%;object-fit:cover}
-.th button{position:absolute;top:6px;width:32px;height:32px;border-radius:99px;border:0;background:rgb(0 0 0/55%);color:#fff}
-.th .x{right:6px}.th .st{left:6px}.th .st.on{background:var(--acc);color:#fff}
-.th em{position:absolute;left:6px;bottom:6px;background:var(--acc);color:#fff;font-style:normal;font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px}
-.stepper{display:flex;align-items:center;gap:12px}.stepper button{width:44px;height:44px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:22px}.stepper b{font-family:Sora;font-size:24px;min-width:26px;text-align:center}
-.big{font-family:Sora,sans-serif;font-size:26px}
-.wbar{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));z-index:34;display:flex;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.th .st,.th .x{position:absolute;top:5px;width:28px;height:28px;border-radius:99px;border:0;background:rgb(16 15 14/70%);color:#fff;font-size:12px}
+.th .st{left:5px}.th .st.on{background:var(--brass2);color:var(--night)}.th .x{right:5px}
+.th em{position:absolute;left:5px;bottom:5px;background:var(--brass2);color:var(--night);font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;font-style:normal;padding:3px 7px}
+.cam{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cam label{position:relative;display:grid;place-items:center;gap:4px;min-height:84px;border:1px dashed var(--nline);text-align:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;cursor:pointer;color:var(--ntext)}
+.cam label.m{border:1px solid var(--brass2);color:var(--brass2)}
+.cam svg{width:24px;height:24px}
+.cam input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.dark .in{color:var(--ntext);border-color:var(--nline)}
+.dark .in:focus{border-color:var(--brass2)}
+.dark .f{color:var(--nmut)}
+.dark select.in option{background:var(--night2)}
+.in.big{font-size:26px;font-weight:300;padding:6px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.nw{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.chip{border:1px solid var(--nline);background:transparent;color:var(--ntext);padding:9px 14px;font-size:13px;white-space:nowrap;border-radius:99px}
+.chip.on{background:var(--ntext);color:var(--night);border-color:var(--ntext);font-weight:600}
+.stepper{display:flex;align-items:center;gap:14px;margin-top:6px}
+.stepper button{width:44px;height:44px;border-radius:99px;border:1px solid var(--nline);background:none;font-size:20px}
+.stepper b{font-size:26px;min-width:24px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.steps span{height:2px;background:var(--nline)}.steps span.on{background:var(--brass2)}
+.wbar{position:fixed;left:0;right:0;bottom:calc(70px + var(--sb));z-index:25;display:flex;gap:10px;padding:12px 20px;background:rgb(16 15 14/94%);backdrop-filter:blur(10px);border-top:1px solid var(--nline)}
 .wbar .btn{flex:1}
-.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;justify-self:start}
-.seg button{border:0;background:none;border-radius:999px;padding:9px 14px;font-weight:700;min-height:40px}.seg button.on{background:var(--pri);color:#fff}
-.ccard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
-.ccard .ph{position:relative;aspect-ratio:16/10;background:var(--sand)}.ccard .ph img{width:100%;height:100%;object-fit:cover}
-.ccard .bo{padding:12px 14px 14px;display:grid;gap:8px}
-.st{margin-left:auto;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px}
-.tel{display:flex;align-items:center;gap:10px;background:var(--bg);border:1.5px dashed var(--line);border-radius:12px;padding:8px 12px}
-.tel b{font-size:19px;letter-spacing:.02em;flex:1}
-.kb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,80%);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-@media(min-width:900px){.kb{grid-auto-columns:minmax(220px,1fr)}}
-.col{background:color-mix(in srgb,var(--sand) 45%,var(--bg));border-radius:16px;padding:10px;scroll-snap-align:start;display:grid;align-content:start;gap:8px;min-height:220px}
-.col h3{font-family:'Plus Jakarta Sans';font-size:15px;font-weight:800;display:flex;gap:8px;align-items:center}.col h3 i{width:10px;height:10px;border-radius:99px}.col h3 span{margin-left:auto;font-size:12px;background:var(--card);border-radius:99px;padding:1px 9px}
-.mini{background:var(--card);border-radius:12px;padding:10px;display:grid;gap:6px;font-size:14px}
-.mini .mv{display:flex;gap:6px;flex-wrap:wrap}.mini .mv button{border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:12px;font-weight:700;padding:6px 8px}
-.ov{position:fixed;inset:0;z-index:60;background:rgb(5 20 28/55%);display:flex;align-items:flex-end;justify-content:center}
-@media(min-width:700px){.ov{align-items:center}}
-.modal{background:var(--card);width:100%;max-width:580px;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px}
-@media(min-width:700px){.modal{border-radius:22px}}
-.mh{display:flex;gap:10px;align-items:center}.mh h3{flex:1;font-family:'Plus Jakarta Sans';font-weight:800;font-size:17px}
-.x0{width:40px;height:40px;border-radius:12px;border:0;background:var(--bg);font-size:18px}
-.chat{background:#efeae2;border-radius:14px;padding:14px;background-image:radial-gradient(rgb(0 0 0/4%) 1px,transparent 1px);background-size:14px 14px}
-.bub{background:#d9fdd3;color:#111b21;border-radius:12px 12px 2px 12px;padding:10px 12px;margin-left:auto;max-width:94%;font-size:14px;line-height:1.45;white-space:pre-wrap}
-.toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:#0a2633;color:#fff;padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px;max-width:92vw;box-shadow:var(--sh)}
-.capfab{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:33;border:0;border-radius:16px;padding:14px 18px;font-weight:800;color:#fff;background:var(--acc);box-shadow:0 10px 24px rgb(98 70 234/40%)}
-.net{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.net button{border:0;border-radius:14px;padding:12px 6px;font-weight:800;background:var(--card);border:1.5px solid var(--line);min-height:48px}
-.net button.on.instagram{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);color:#fff;border-color:transparent}
-.net button.on.facebook{background:#1877f2;color:#fff;border-color:#1877f2}
-.net button.on.tiktok{background:#111;color:#fff;border-color:#111}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:12px;display:grid;gap:4px;min-height:86px;align-content:start}
-.day b{font-size:13px}.day .sl{border-radius:8px;padding:3px 2px;font-weight:800;font-size:11px;background:var(--bg)}
-.day .sl.r{background:var(--sand);color:var(--acc)}.day .sl.p{background:rgb(46 138 87/18%);color:var(--ok)}
-.day.today{border-color:var(--acc);border-width:2px}
-.rec{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sea);border-radius:14px;padding:12px}
-.rec.p1{border-left-color:#ff7a59}.rec img{width:64px;height:64px;border-radius:10px;object-fit:cover}
-.rec .a{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.empty{text-align:center;padding:36px 16px;color:var(--mut);border:1.5px dashed var(--line);border-radius:18px}
-.empty b{display:block;color:var(--ink);font-size:18px}
-details summary{cursor:pointer;font-weight:700}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:8px 6px calc(8px + var(--sb));background:rgb(16 15 14/96%);backdrop-filter:blur(12px);border-top:1px solid var(--nline)}
+.tabbar button{position:relative;background:none;border:0;display:grid;justify-items:center;gap:3px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--nmut);padding:6px 0}
+.tabbar svg{width:22px;height:22px}
+.tabbar button.on{color:var(--brass2)}
+.tabbar .plus span{width:50px;height:50px;border-radius:99px;background:var(--brass2);color:var(--night);display:grid;place-items:center;margin-top:-22px;box-shadow:0 8px 24px rgb(0 0 0/45%)}
+.tabbar .plus span svg{width:24px;height:24px}
+.tabbar .dot{position:absolute;top:4px;left:calc(50% + 8px);width:7px;height:7px;border-radius:99px;background:var(--bad)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--nline)}
+.seg button{background:none;border:0;padding:12px 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--nmut)}
+.seg button.on{background:var(--ntext);color:var(--night)}
+.ccard{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--nline)}
+.ccard:first-child{border-top:1px solid var(--nline)}
+.ccard .pic{all:unset;cursor:pointer;position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--night3)}
+.ccard .pic img{width:100%;height:100%;object-fit:cover}
+.ccard .bo{display:grid;gap:6px;align-content:start;min-width:0}
+.ccard .pr{font-size:21px;line-height:1.1}
+.ccard .t{font-weight:600;font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:3px 7px;border:1px solid var(--nline);color:var(--nmut)}
+.tag.n{border-color:var(--brass2);color:var(--brass2)}.tag.w{border-color:var(--warn);color:var(--warn)}.tag.b{border-color:var(--bad);color:var(--bad)}
+.st{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.kb{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+.col{scroll-snap-align:start;display:grid;gap:8px;align-content:start;border-top:2px solid var(--c);padding-top:10px}
+.col h3{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;display:flex;justify-content:space-between}
+.mini{background:var(--night2);padding:12px;display:grid;gap:8px}
+.mini b{font-size:18px}
+.mini .mv{display:flex;gap:6px;flex-wrap:wrap}
+.mini .mv button{border:1px solid var(--nline);background:none;font-size:11px;padding:6px 10px;border-radius:99px}
+.tplbox{display:grid;gap:10px;padding:16px;background:var(--night2)}
+.chat{background:#0b1410;padding:14px;display:grid}
+.bub{background:#1f3a2c;color:#e8f2ea;border-radius:12px 12px 2px 12px;padding:12px 14px;white-space:pre-wrap;font-size:14px;line-height:1.5;justify-self:end;max-width:92%}
+.capfab{position:fixed;right:18px;bottom:calc(86px + var(--sb));z-index:26;border:0;background:var(--ntext);color:var(--night);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:14px 18px;border-radius:99px;box-shadow:0 10px 26px rgb(0 0 0/50%)}
+.net{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--nline)}
+.net button{background:none;border:0;padding:12px 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--nmut)}
+.net button.on{background:var(--ntext);color:var(--night)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.day{display:grid;gap:4px;justify-items:center;align-content:start;padding:8px 0;border:1px solid var(--nline);min-height:86px;font-size:11px}
+.day b{font-size:11px;letter-spacing:.06em}
+.day.today{border-color:var(--brass2)}
+.sl{font-size:9.5px;padding:2px 4px;font-weight:700}
+.sl.r{color:var(--brass2);border:1px dashed var(--brass2)}.sl.p{background:var(--ok);color:var(--night)}
+.rec{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--nline)}
+.rec:first-of-type{border-top:1px solid var(--nline)}
+.rec img{width:84px;height:105px;object-fit:cover}
+.rec .a{display:flex;gap:8px;margin-top:10px}
+.cm{display:flex;gap:16px;align-items:center}
+.cm h2{font-size:28px}
+
+/* modal y aviso */
+.ov{position:fixed;inset:0;z-index:60;background:rgb(10 9 8/62%);display:grid;align-items:end}
+@media(min-width:760px){.ov{place-items:center}}
+.modal{background:var(--night2);color:var(--ntext);width:100%;max-width:560px;max-height:92svh;overflow:auto;padding:20px 20px calc(24px + var(--sb));display:grid;gap:14px;animation:up .25s ease}
+.modal.light{background:var(--paper);color:var(--ink)}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+.mh{display:flex;gap:10px;align-items:center}
+.mh h3{flex:1;font-size:26px}
+.x0{width:40px;height:40px;border-radius:99px;border:1px solid var(--nline);background:none;display:grid;place-items:center;font-size:16px;flex:none}
+.modal.light .x0{border-color:var(--line)}
+.mnav{display:grid}
+.mnav button{all:unset;cursor:pointer;font-family:var(--serif);font-size:34px;padding:12px 0;border-bottom:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:calc(96px + var(--sb));transform:translateX(-50%);z-index:80;background:var(--ntext);color:var(--night);padding:12px 18px;font-size:13px;font-weight:600;max-width:90vw;box-shadow:0 10px 30px rgb(0 0 0/30%)}
+body:not(.dark) .toast{background:var(--ink);color:var(--paper)}
+.fade{animation:fd .5s ease}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="demo">Versión de prueba · datos de ejemplo, no son inmuebles reales <button id="reset" type="button">Reiniciar</button></div>
-<nav class="mode" aria-label="Modo"><button type="button" data-m="web" class="on">🏠 Web pública</button><button type="button" data-m="panel">🧰 Panel del agente</button></nav>
+<div class="demo"><span>Demo · datos de ejemplo, no son inmuebles reales</span><button type="button" class="sw" id="sw">Panel del agente</button><button type="button" id="reset">Reiniciar</button></div>
 <main id="app"></main>
 <div id="layer"></div>
 <script>
@@ -184,70 +311,71 @@ details summary{cursor:pointer;font-weight:700}
 /* ================== utilidades ================== */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const eur=n=>n?new Intl.NumberFormat('es-ES',{maximumFractionDigits:0}).format(Math.round(n))+' €':'A consultar';
+const eur=n=>n?new Intl.NumberFormat('es-ES',{maximumFractionDigits:0}).format(Math.round(n))+' €':'Precio a consultar';
 const num=n=>new Intl.NumberFormat('es-ES').format(n);
 const uid=()=>Math.random().toString(36).slice(2,9);
 const DAY=864e5;
-const LOCS=['Lepe','La Antilla','Islantilla','Isla Cristina','El Rompido','Cartaya','Ayamonte','Isla Canela'];
-const TYPES=['Piso','Apartamento','Ático','Adosado','Chalet','Casa'];
-const EXTRAS=[['pool','🏊 Piscina'],['terrace','☀️ Terraza'],['garage','🚗 Garaje'],['garden','🌿 Jardín'],['elevator','🛗 Ascensor'],['ac','❄️ Aire acond.'],['sea','🌊 Vistas al mar']];
+const LOCS=['El Rompido','Islantilla','Isla Canela','La Antilla','Lepe','Cartaya','Isla Cristina','Ayamonte'];
+const TYPES=['Villa','Ático','Casa','Apartamento','Finca','Adosado'];
+const EXTRAS=[['pool','Piscina'],['sea','Vistas al mar'],['terrace','Terraza'],['garden','Jardín'],['garage','Garaje'],['golf','Junto al golf'],['ac','Climatización'],['elevator','Ascensor']];
 const ENERGY=['A','B','C','D','E','F','G','En trámite'];
-const CST=[['nuevo','Nuevo','#2f6fd6'],['contactado','Contactado','#c47a12'],['respondio','Respondió','#7b4bd6'],['visita','Visita','#0b7fd1'],['captado','Captado ✓','#2e8a57'],['descartado','Descartado','#6b7a80']];
+const CST=[['nuevo','Nuevo','#c9a66b'],['contactado','Contactado','#d9a35b'],['respondio','Respondió','#b7a3d9'],['visita','Visita','#8fb3c9'],['captado','Captado','#8fae8b'],['descartado','Descartado','#6f685f']];
 const STC=Object.fromEntries(CST.map(s=>[s[0],s]));
-const AGENT='Elena',AGENCY='Nácar Casas';
+const AGENT='Elena',AGENCY='ALBAR';
+const svgI=(p,w=22)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const WAI='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2l-.4-.2z"/></svg>';
 
-/* foto dibujada (no es una foto real) */
-const PAL=[['#f5ede3','#c9a27e','#7aa6c2'],['#eef1ee','#9c7b5b','#88b8d8'],['#f3efe8','#b88a5a','#6fa0c9'],['#e9eef3','#a47551','#8ec5e6'],['#f6f1ea','#8d6e57','#9cc6e0']];
-function pic(kind,s){const[w,f,sky]=PAL[s%PAL.length];const sofa=['#5b7083','#9a5b4c','#4d6a5a','#c08a3e'][s%4];let g='';
- if(kind==='f'){const wall=['#ffffff','#f4f1ec','#efe9e1'][s%3],wood=['#b98a5e','#a8774c','#c49a6c'][s%3];g=`<defs><linearGradient id="g${s}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc6ff"/><stop offset="1" stop-color="#ffd9c7"/></linearGradient></defs><rect width="400" height="300" fill="url(#g${s})"/><rect y="236" width="400" height="64" fill="#e9e4dc"/><rect x="40" y="250" width="200" height="22" rx="3" fill="#8fc1ff"/><rect x="60" y="120" width="290" height="116" fill="${wall}"/><rect x="150" y="70" width="170" height="52" fill="${wall}"/><rect x="40" y="116" width="330" height="8" fill="#2a2733"/><rect x="138" y="64" width="194" height="8" fill="#2a2733"/><rect x="80" y="140" width="110" height="80" fill="#2f3444"/><rect x="86" y="146" width="98" height="68" fill="#4a5470" opacity=".85"/><rect x="210" y="140" width="40" height="96" fill="${wood}"/>`+[0,1,2,3,4,5].map(k=>`<rect x="${214+k*6}" y="142" width="3" height="92" fill="#00000022"/>`).join('')+`<rect x="268" y="140" width="66" height="60" fill="#2f3444"/><rect x="168" y="82" width="134" height="30" fill="#2f3444"/><rect x="340" y="190" width="6" height="46" fill="#6b5a4a"/><circle cx="343" cy="182" r="18" fill="#9b8fd9" opacity=".7"/>`}
- else if(kind==='s'){g=`<rect width="400" height="300" fill="#f4f1ec"/><rect y="220" width="400" height="80" fill="#d8cbb8"/><rect x="40" y="40" width="200" height="150" fill="#cfc6ff"/><rect x="40" y="40" width="200" height="150" fill="none" stroke="#2a2733" stroke-width="6"/><line x1="140" y1="40" x2="140" y2="190" stroke="#2a2733" stroke-width="4"/><rect x="200" y="170" width="170" height="50" rx="14" fill="#6246ea" opacity=".85"/><rect x="200" y="150" width="170" height="30" rx="12" fill="#7b66f0"/><rect x="120" y="205" width="70" height="10" rx="4" fill="#2a2733"/><circle cx="330" cy="80" r="26" fill="#ffffff" stroke="#e2ddd5"/>`}
- else if(kind==='p'){g=`<rect width="400" height="300" fill="${sky}"/><rect y="150" width="400" height="150" fill="#7fb2ff"/><path d="M0 150 C120 140 280 160 400 148 V170 H0Z" fill="#fff" opacity=".4"/><rect y="250" width="400" height="50" fill="#efe2cc"/><circle cx="70" cy="60" r="24" fill="#f2b33d"/><rect x="250" y="40" width="130" height="110" fill="#f7efe2"/><rect x="270" y="65" width="35" height="40" fill="#4b6584"/><rect x="320" y="65" width="35" height="40" fill="#4b6584"/>`}
- else if(kind==='c'){g=`<rect width="400" height="300" fill="${w}"/><rect y="215" width="400" height="85" fill="${f}"/><rect x="20" y="40" width="360" height="60" fill="#fff" stroke="#d6d3d1"/><rect x="20" y="140" width="360" height="75" fill="#fff" stroke="#d6d3d1"/><rect x="20" y="132" width="360" height="10" fill="#57534e"/><rect x="150" y="105" width="60" height="27" fill="${sky}" opacity=".6"/>`}
- else if(kind==='d'){g=`<rect width="400" height="300" fill="${w}"/><rect y="220" width="400" height="80" fill="${f}"/><rect x="250" y="50" width="100" height="110" fill="${sky}" stroke="#fff" stroke-width="8"/><rect x="40" y="130" width="180" height="40" rx="6" fill="#8d6e63"/><rect x="40" y="165" width="200" height="60" rx="8" fill="#fff"/><rect x="40" y="185" width="200" height="45" rx="6" fill="${sofa}"/>`}
- else{g=`<rect width="400" height="300" fill="${w}"/><rect y="215" width="400" height="85" fill="${f}"/><rect x="230" y="40" width="130" height="140" fill="${sky}" stroke="#fff" stroke-width="10"/><rect x="30" y="160" width="170" height="60" rx="12" fill="${sofa}"/><rect x="30" y="140" width="170" height="35" rx="10" fill="${sofa}" opacity=".85"/><circle cx="60" cy="80" r="22" fill="#b8aaff"/><rect x="56" y="100" width="8" height="40" fill="#6d4c41"/>`}
- return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">${g}</svg>`)}
-const gallery=s=>['f','s','c','d','p'].map((k,i)=>({kind:k,seed:s+i}));
+/* imágenes dibujadas (no son fotos reales) */
+const SKY=[['#2b2833','#8a6c6a','#e8b98d'],['#33303a','#a07d6e','#efc9a0'],['#2a2b33','#7d6f7a','#e3b48e'],['#3a3134','#b08670','#f1cfa6']];
+function pic(kind,s){const[a,b,c]=SKY[s%SKY.length];const wall=['#efe8dc','#f3ede3','#ebe2d4'][s%3];let g='';
+ const defs=`<defs><linearGradient id="k${s}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient><linearGradient id="l${s}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d49c"/><stop offset="1" stop-color="#c98d4e"/></linearGradient><linearGradient id="w${s}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8796"/><stop offset="1" stop-color="#3d4e59"/></linearGradient></defs>`;
+ if(kind==='f')g=`<rect width="400" height="500" fill="url(#k${s})"/><circle cx="300" cy="300" r="40" fill="#f6dcb5" opacity=".55"/><rect y="330" width="400" height="170" fill="#1c1a18"/><rect x="40" y="250" width="320" height="80" fill="${wall}"/><rect x="130" y="190" width="230" height="60" fill="${wall}"/><rect x="24" y="244" width="352" height="7" fill="#1b1918"/><rect x="118" y="184" width="256" height="7" fill="#1b1918"/><rect x="60" y="266" width="130" height="64" fill="url(#l${s})"/><rect x="60" y="266" width="130" height="64" fill="none" stroke="#2a2522" stroke-width="3"/><line x1="103" y1="266" x2="103" y2="330" stroke="#2a2522" stroke-width="2"/><line x1="147" y1="266" x2="147" y2="330" stroke="#2a2522" stroke-width="2"/><rect x="210" y="266" width="40" height="64" fill="#8a6a4c"/><rect x="270" y="266" width="70" height="40" fill="#2a2522"/><rect x="150" y="202" width="190" height="38" fill="url(#l${s})" opacity=".9"/><rect x="150" y="202" width="190" height="38" fill="none" stroke="#2a2522" stroke-width="3"/><rect x="30" y="345" width="340" height="40" fill="url(#w${s})"/><rect x="60" y="350" width="130" height="10" fill="#f6d49c" opacity=".35"/><rect x="0" y="385" width="400" height="6" fill="#d8ccb8"/><path d="M360 330c-4-40 6-70 2-100M362 230c-18-8-34-2-42 8M362 230c16-10 32-8 40 2M362 230c-10-16-6-30 4-38M362 230c4-14 18-22 30-20" stroke="#141210" stroke-width="3" fill="none"/>`;
+ else if(kind==='p')g=`<rect width="400" height="500" fill="url(#k${s})"/><circle cx="110" cy="250" r="34" fill="#f6dcb5" opacity=".7"/><rect y="275" width="400" height="60" fill="#56697a"/><rect y="275" width="400" height="3" fill="#f3d2a6" opacity=".6"/><rect y="335" width="400" height="165" fill="#d9c9b0"/><rect x="0" y="335" width="400" height="70" fill="url(#w${s})"/><rect x="0" y="335" width="400" height="3" fill="#efe8dc"/><rect x="40" y="430" width="110" height="10" fill="#efe8dc"/><rect x="44" y="440" width="4" height="18" fill="#8a7a66"/><rect x="142" y="440" width="4" height="18" fill="#8a7a66"/><rect x="220" y="430" width="110" height="10" fill="#efe8dc"/><rect x="224" y="440" width="4" height="18" fill="#8a7a66"/><rect x="322" y="440" width="4" height="18" fill="#8a7a66"/><rect x="170" y="418" width="30" height="40" fill="#a8875a" opacity=".8"/>`;
+ else if(kind==='s')g=`<rect width="400" height="500" fill="${wall}"/><rect x="40" y="60" width="320" height="250" fill="url(#k${s})"/><rect y="275" width="400" height="0" fill="none"/><rect x="40" y="60" width="320" height="250" fill="none" stroke="#2a2522" stroke-width="6"/><line x1="200" y1="60" x2="200" y2="310" stroke="#2a2522" stroke-width="4"/><rect y="370" width="400" height="130" fill="#cdb79a"/><rect x="40" y="330" width="260" height="60" fill="#e7dccb"/><rect x="40" y="310" width="260" height="34" fill="#efe6d7"/><rect x="60" y="300" width="50" height="26" fill="#a8875a" opacity=".6"/><rect x="120" y="410" width="160" height="14" fill="#2a2522"/><path d="M330 400V170q0-30-40-36" stroke="#a8875a" stroke-width="4" fill="none"/><circle cx="286" cy="140" r="14" fill="#f6d49c"/>`;
+ else if(kind==='c')g=`<rect width="400" height="500" fill="${wall}"/><rect x="0" y="80" width="400" height="190" fill="#e3d8c7"/><rect x="40" y="110" width="120" height="120" fill="url(#k${s})"/><rect x="40" y="110" width="120" height="120" fill="none" stroke="#2a2522" stroke-width="4"/><rect y="380" width="400" height="120" fill="#bfa98b"/><rect x="60" y="320" width="280" height="80" fill="#211e1b"/><rect x="50" y="312" width="300" height="12" fill="#f4f0ea"/><line x1="140" y1="0" x2="140" y2="210" stroke="#2a2522" stroke-width="2"/><line x1="260" y1="0" x2="260" y2="210" stroke="#2a2522" stroke-width="2"/><path d="M122 230a18 18 0 0 1 36 0z" fill="#a8875a"/><path d="M242 230a18 18 0 0 1 36 0z" fill="#a8875a"/><circle cx="140" cy="236" r="6" fill="#f6d49c"/><circle cx="260" cy="236" r="6" fill="#f6d49c"/>`;
+ else g=`<rect width="400" height="500" fill="${wall}"/><rect x="230" y="70" width="130" height="200" fill="url(#k${s})"/><rect x="230" y="70" width="130" height="200" fill="none" stroke="#2a2522" stroke-width="5"/><rect y="390" width="400" height="110" fill="#c7b296"/><rect x="20" y="230" width="190" height="110" fill="#b59a7a"/><rect x="10" y="320" width="300" height="70" fill="#f5f1ea"/><rect x="30" y="300" width="70" height="30" fill="#ffffff"/><rect x="110" y="300" width="70" height="30" fill="#ffffff"/><rect x="10" y="360" width="300" height="30" fill="#d9ccb8"/><rect x="320" y="330" width="50" height="60" fill="#2a2522"/><circle cx="345" cy="315" r="12" fill="#f6d49c"/>`;
+ return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">${defs}${g}</svg>`)}
+const gallery=s=>['f','p','s','c','d'].map((k,i)=>({kind:k,seed:s+i}));
 const src=ph=>ph.url||pic(ph.kind,ph.seed);
+function heroArt(){return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1b22"/><stop offset=".45" stop-color="#5e4a4f"/><stop offset=".72" stop-color="#c58f6a"/><stop offset="1" stop-color="#efc89a"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d9a6"/><stop offset="1" stop-color="#c8894a"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8f98"/><stop offset="1" stop-color="#2c363d"/></linearGradient></defs><rect width="800" height="1200" fill="url(#a)"/><circle cx="560" cy="700" r="70" fill="#f8dfb8" opacity=".55"/><rect y="760" width="800" height="440" fill="#141210"/><rect x="60" y="560" width="680" height="200" fill="#ece4d6"/><rect x="230" y="420" width="470" height="140" fill="#f2ebdf"/><rect x="30" y="548" width="740" height="14" fill="#141210"/><rect x="210" y="408" width="510" height="14" fill="#141210"/><rect x="100" y="600" width="300" height="160" fill="url(#l)"/><g stroke="#221e1b" stroke-width="5" fill="none"><rect x="100" y="600" width="300" height="160"/><line x1="200" y1="600" x2="200" y2="760"/><line x1="300" y1="600" x2="300" y2="760"/><rect x="270" y="448" width="400" height="90"/><line x1="403" y1="448" x2="403" y2="538"/><line x1="536" y1="448" x2="536" y2="538"/></g><rect x="270" y="448" width="400" height="90" fill="url(#l)" opacity=".88"/><rect x="440" y="600" width="70" height="160" fill="#8a6a4c"/><rect x="560" y="600" width="140" height="90" fill="#221e1b"/><rect x="40" y="800" width="720" height="110" fill="url(#w)"/><rect x="100" y="812" width="300" height="26" fill="#f7d9a6" opacity=".35"/><rect x="270" y="845" width="400" height="10" fill="#f7d9a6" opacity=".18"/><rect y="910" width="800" height="12" fill="#d8ccb8"/><path d="M745 760c-8-90 10-150 4-220M749 540c-36-16-70-4-86 16M749 540c32-20 66-16 82 4M749 540c-22-34-12-62 8-78M749 540c8-30 38-44 62-40" stroke="#100f0e" stroke-width="6" fill="none"/></svg>`)}
 
 /* ================== datos de ejemplo ================== */
 function seed(){
- const P=(o)=>({id:uid(),ref:'LE-'+String(Math.floor(Math.random()*900)+100),published:true,status:'disponible',operation:'venta',desc:'',energy:'',extras:[],video:false,social:0,created:Date.now()-DAY*5,...o});
+ const P=(o)=>({id:uid(),ref:'AL-'+String(Math.floor(Math.random()*900)+100),published:true,status:'disponible',operation:'venta',desc:'',energy:'',extras:[],video:false,social:0,created:Date.now()-DAY*5,...o});
  const props=[
-  P({title:'Ático con terraza y vistas al mar en La Antilla',type:'Ático',loc:'La Antilla',price:239000,area:88,beds:2,baths:2,extras:['terrace','sea','elevator','ac','pool'],energy:'C',desc:'Ático luminoso a 150 m de la playa, con terraza de 30 m² orientada al sur donde se ve el mar desde el salón. Dos dormitorios dobles con armarios empotrados, dos baños completos, cocina independiente equipada y aire acondicionado por conductos. Urbanización con piscina comunitaria y plaza de garaje opcional. Ideal como primera residencia o para disfrutar los veranos en familia, con todos los servicios a pie: supermercados, farmacia, chiringuitos y paseo marítimo.',photos:gallery(1),video:true,social:2,isNew:true}),
-  P({title:'Adosado con jardín en Islantilla',type:'Adosado',loc:'Islantilla',price:265000,area:132,beds:3,baths:2,extras:['garden','pool','garage'],energy:'',desc:'Adosado en residencial con piscina, cerca del campo de golf.',photos:gallery(7).slice(0,4)}),
-  P({title:'Piso céntrico en Lepe',type:'Piso',loc:'Lepe',price:118000,area:92,beds:3,baths:1,extras:['elevator'],energy:'E',desc:'',photos:gallery(13).slice(0,3),opp:true}),
-  P({title:'Apartamento frente al puerto de El Rompido',type:'Apartamento',loc:'El Rompido',price:189000,area:70,beds:2,baths:1,extras:['terrace','pool','sea'],energy:'D',desc:'Apartamento con terraza y vistas a la ría y a la Flecha del Rompido, en urbanización con piscina y zonas verdes. Dos dormitorios, baño completo y cocina americana. A cinco minutos andando del puerto deportivo y de los restaurantes del pueblo.',photos:gallery(19),social:1}),
-  P({title:'Apartamento en alquiler en Isla Cristina',type:'Apartamento',loc:'Isla Cristina',operation:'alquiler',price:750,area:65,beds:2,baths:1,extras:['ac'],energy:'F',desc:'Apartamento reformado cerca de la playa Central.',photos:gallery(25).slice(0,4)}),
+  P({title:'Villa contemporánea con piscina desbordante',type:'Villa',loc:'El Rompido',price:1450000,area:420,beds:5,baths:5,extras:['pool','sea','garden','garage','ac'],energy:'A',desc:'Arquitectura contemporánea sobre una parcela de 1.800 m² con vistas abiertas a la ría y a la Flecha de El Rompido. Grandes ventanales que unen el salón con el porche y la piscina desbordante orientada al atardecer. Cinco dormitorios en suite, cocina abierta con isla, bodega, gimnasio y garaje para tres coches. Domótica, aerotermia y paneles solares. A cinco minutos del puerto deportivo y del club de golf.',photos:gallery(1),video:true,social:2,isNew:true}),
+  P({title:'Ático frente al mar con terraza de 90 m²',type:'Ático',loc:'Islantilla',price:690000,area:165,beds:3,baths:3,extras:['terrace','sea','pool','elevator','garage'],energy:'B',desc:'Ático en primera línea con terraza panorámica sobre la playa.',photos:gallery(7).slice(0,4)}),
+  P({title:'Casa de autor junto al campo de golf',type:'Casa',loc:'Isla Canela',price:925000,area:310,beds:4,baths:4,extras:['golf','pool','garden'],energy:'',desc:'',photos:gallery(13).slice(0,3),opp:true}),
+  P({title:'Finca andaluza restaurada entre pinares',type:'Finca',loc:'Cartaya',price:1180000,area:380,beds:5,baths:4,extras:['pool','garden','ac'],energy:'C',desc:'Cortijo del siglo XIX restaurado con materiales nobles, patio central con fuente, piscina entre olivos y una hectárea de terreno con caballerizas. A diez minutos de las playas de Nuevo Portil y El Rompido.',photos:gallery(19),social:1}),
+  P({title:'Villa de temporada a pie de playa',type:'Villa',loc:'La Antilla',operation:'alquiler',price:6500,area:240,beds:4,baths:3,extras:['pool','sea','terrace'],energy:'D',desc:'Villa para estancias largas a cincuenta metros de la playa.',photos:gallery(25).slice(0,4)}),
  ];
  const C=(o)=>({id:uid(),source:'redes',status:'nuevo',contacts:0,last:null,dnc:false,notes:'',first:Date.now()-DAY*0.2,images:gallery(o.s).slice(0,3),...o});
  const caps=[
-  C({title:'Piso con terraza, 3 dormitorios',loc:'Lepe',price:145000,first_price:150000,area:90,beds:3,phone:'600 000 001',name:'Carmen',desc:'Vendo piso en Lepe, 3 dormitorios, terraza. Llamar por las tardes.',s:31}),
-  C({title:'Adosado con piscina comunitaria',loc:'La Antilla',price:210000,area:120,beds:3,phone:'600 000 002',name:'Manuel',source:'wallapop',status:'contactado',contacts:1,last:Date.now()-DAY*4,first:Date.now()-DAY*6,s:37}),
-  C({title:'Ático junto a la playa',loc:'Islantilla',price:189000,first_price:199000,area:75,beds:2,phone:'600 000 003',name:'',desc:'Abstenerse agencias.',s:43}),
-  C({title:'Casa de pueblo para reformar',loc:'Cartaya',price:98000,area:110,beds:4,phone:'',name:'Rocío',source:'cartel',s:49}),
-  C({title:'Chalet con parcela',loc:'El Rompido',price:340000,area:180,beds:4,phone:'600 000 005',name:'Antonio',status:'visita',contacts:2,last:Date.now()-DAY*1,first:Date.now()-DAY*9,s:55}),
+  C({title:'Chalet con piscina y vistas, 4 dormitorios',loc:'El Rompido',price:780000,first_price:820000,area:260,beds:4,phone:'600 000 001',name:'Carmen',desc:'Vendo chalet en El Rompido, 4 dormitorios, piscina y vistas a la ría. Llamar por las tardes.',s:31}),
+  C({title:'Villa en primera línea de golf',loc:'Islantilla',price:640000,area:220,beds:4,phone:'600 000 002',name:'Manuel',source:'wallapop',status:'contactado',contacts:1,last:Date.now()-DAY*4,first:Date.now()-DAY*6,s:37}),
+  C({title:'Ático dúplex frente al mar',loc:'Isla Canela',price:495000,first_price:530000,area:140,beds:3,phone:'600 000 003',name:'',desc:'Abstenerse agencias.',s:43}),
+  C({title:'Cortijo con terreno para reformar',loc:'Cartaya',price:560000,area:350,beds:6,phone:'',name:'Rocío',source:'cartel',s:49}),
+  C({title:'Casa señorial en el centro',loc:'Ayamonte',price:470000,area:300,beds:5,phone:'600 000 005',name:'Antonio',status:'visita',contacts:2,last:Date.now()-DAY*1,first:Date.now()-DAY*9,s:55}),
  ];
  const tpls=[
-  {id:'t1',name:'Primer contacto',body:'{saludo}, soy {agente} de {agencia}. He visto tu {tipo} en {zona} anunciado en {portal} por {precio}.\n\nTrabajamos a diario en {zona} y tenemos clientes buscando algo así. ¿Te vendría bien que te cuente en 5 minutos cómo podríamos ayudarte a venderlo antes y al mejor precio?\n\nSi prefieres venderlo por tu cuenta lo entiendo perfectamente y no te vuelvo a escribir. ¡Gracias!'},
-  {id:'t2',name:'Tengo comprador',body:'{saludo}, soy {agente} de {agencia}. Tenemos compradores buscando {tipo} de {habitaciones} habitaciones en {zona}, y tu anuncio ({precio}, {m2} m²) encaja muy bien.\n\n¿Te parece que hablemos para enseñárselo? Sin compromiso. Si no te interesa, dímelo y no insisto.'},
-  {id:'t3',name:'Valoración gratis',body:'{saludo}. Soy {agente}, de {agencia}. He visto tu {tipo} en {zona}. Te ofrezco una valoración gratuita con datos reales de la zona, para que sepas si {precio} es el precio adecuado.\n\n¿Te la preparo? Si no te interesa, no te molesto más.'},
-  {id:'t4',name:'Seguimiento',body:'{saludo}, soy {agente} de {agencia} otra vez. Te escribí hace unos días por tu {tipo} de {zona}. ¿Sigue a la venta? Si ya está vendido o prefieres que no te escriba, dímelo sin problema. ¡Un saludo!'},
-  {id:'t5',name:'Bajada de precio',body:'{saludo}, soy {agente} de {agencia}. He visto que has bajado el precio de tu {tipo} en {zona} a {precio}. Si quieres, te cuento cómo lo movemos en redes y con nuestros compradores para venderlo rápido. Sin compromiso; si no te interesa, no vuelvo a escribirte.'},
+  {id:'t1',name:'Primer contacto',body:'{saludo}, soy {agente}, de {agencia}. He visto tu {tipo} en {zona} anunciado en {portal} por {precio}.\n\nTrabajamos de forma privada con compradores nacionales e internacionales que buscan exactamente este tipo de vivienda en {zona}. ¿Te vendría bien que te cuente en cinco minutos cómo lo presentaríamos?\n\nSi prefieres venderlo por tu cuenta lo entiendo perfectamente y no te vuelvo a escribir. Un saludo.'},
+  {id:'t2',name:'Tengo comprador',body:'{saludo}, soy {agente}, de {agencia}. Tenemos un comprador interesado en {tipo} de {habitaciones} dormitorios en {zona}, y tu vivienda ({precio}, {m2} m²) encaja muy bien.\n\n¿Te parece que hablemos para organizar una visita discreta? Sin compromiso. Si no te interesa, no insisto.'},
+  {id:'t3',name:'Valoración privada',body:'{saludo}. Soy {agente}, de {agencia}. He visto tu {tipo} en {zona}. Te ofrezco una valoración privada con ventas reales de la zona, para que sepas si {precio} es el precio adecuado.\n\n¿Te la preparo? Si no te interesa, no te molesto más.'},
+  {id:'t4',name:'Seguimiento',body:'{saludo}, soy {agente}, de {agencia}. Te escribí hace unos días por tu {tipo} de {zona}. ¿Sigue a la venta? Si ya está vendido o prefieres que no te escriba, dímelo sin problema. Un saludo.'},
+  {id:'t5',name:'Bajada de precio',body:'{saludo}, soy {agente}, de {agencia}. He visto que has ajustado el precio de tu {tipo} en {zona} a {precio}. Si quieres, te cuento cómo lo presentaríamos a nuestra cartera de compradores, con fotografía profesional y difusión selectiva. Sin compromiso; si no te interesa, no vuelvo a escribirte.'},
  ];
- return {props,caps,tpls,leads:[{id:uid(),name:'Laura',phone:'600 000 010',msg:'Me interesa el ático de La Antilla, ¿se puede ver el sábado?',prop:props[0].id,at:Date.now()-3600e3}],posts:[]};
+ return {props,caps,tpls,leads:[{id:uid(),name:'Laura',phone:'600 000 010',msg:'Me interesa la villa de El Rompido. ¿Podríamos verla el sábado por la mañana?',prop:props[0].id,at:Date.now()-3600e3}],posts:[]};
 }
-const KEY='inmo-demo-v1';
+const KEY='albar-demo-v1';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.props)S=seed();
-const blobs={};// fotos subidas en esta sesión (no se guardan)
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k==='url'&&String(v).startsWith('blob:')?undefined:v))}catch(e){}};
 const U={mode:'web',view:'home',pid:null,tab:'inicio',ctab:'radar',net:'instagram',filt:{op:'venta',loc:'',ph:false,fu:false}};
-try{Object.assign(U,JSON.parse(sessionStorage.getItem('inmo-ui')||'{}'))}catch(e){}
-const keepUI=()=>{try{sessionStorage.setItem('inmo-ui',JSON.stringify({mode:U.mode,tab:U.tab,ctab:U.ctab,net:U.net}))}catch(e){}};
-
-let toastT;function toast(t){clearTimeout(toastT);let e=$('.toast');if(!e){e=document.createElement('div');e.className='toast';e.setAttribute('role','status');document.body.append(e)}e.textContent=t;toastT=setTimeout(()=>e.remove(),2600)}
+try{Object.assign(U,JSON.parse(sessionStorage.getItem('albar-ui')||'{}'))}catch(e){}
+const keepUI=()=>{try{sessionStorage.setItem('albar-ui',JSON.stringify({mode:U.mode,tab:U.tab,ctab:U.ctab,net:U.net}))}catch(e){}};
+let toastT;function toast(t){clearTimeout(toastT);let e=$('.toast');if(!e){e=document.createElement('div');e.className='toast';e.setAttribute('role','status');document.body.append(e)}e.textContent=t;toastT=setTimeout(()=>e.remove(),2800)}
 const firstPhoto=p=>p.photos&&p.photos.length?src(p.photos[0]):pic('f',3);
-
+const facts=p=>[p.beds!=null&&`${p.beds} dorm.`,p.baths&&`${p.baths} baños`,p.area&&`${num(p.area)} m²`].filter(Boolean).join(' · ');
 /* ================== asesor ================== */
 function advice(p){const feats=p.extras.length;const d=(p.desc||'').trim().length;const n=(p.photos||[]).length;
  const it=[
@@ -257,152 +385,155 @@ function advice(p){const feats=p.extras.length;const d=(p.desc||'').trim().lengt
   [!!p.area,'Superficie','Indica los m² construidos.',8],
   [!!p.energy,'Certificado energético','Es obligatorio mostrar la calificación energética en la publicidad. Si está en trámite, indícalo.',10],
   [!!p.video,'Vídeo o recorrido','Un vídeo vertical sirve para la web y como reel en Instagram y TikTok.',8],
-  [feats>=3,'Características destacadas','Marca piscina, terraza, garaje… son lo primero que se filtra.',7],
-  [p.title.length>=25,'Título descriptivo','Ej.: «Ático con terraza y vistas al mar en La Antilla».',8],
+  [feats>=3,'Características destacadas','Marca piscina, vistas, jardín… es lo primero que se filtra.',7],
+  [p.title.length>=25,'Título descriptivo','Ej.: «Villa contemporánea con piscina desbordante».',8],
   [p.social>0,'Publicado en redes','Programa el lanzamiento en Instagram, Facebook y TikTok: es donde más se vende.',12]];
  const tot=it.reduce((a,i)=>a+i[3],0),score=Math.round(it.filter(i=>i[0]).reduce((a,i)=>a+i[3],0)/tot*100);return{score,it}}
-const ringC=s=>s>=80?'var(--ok)':s>=55?'#f2b33d':'#ff7a59';
+const ringC=s=>s>=80?'var(--ok)':s>=55?'var(--warn)':'var(--bad)';
 const ring=(s,big)=>`<div class="ring ${big?'big':''}" style="--v:${s};--c:${ringC(s)}"><i>${s}</i></div>`;
 function comps(p){return [...S.props.filter(x=>x.id!==p.id&&x.loc===p.loc&&x.operation==='venta'&&x.price&&x.area),...S.caps.filter(c=>c.loc===p.loc&&c.price&&c.area)].map(x=>x.price/x.area)}
 
-/* ================== WEB PÚBLICA ================== */
 
-function pcard(p){const ppm=p.operation==='venta'&&p.price&&p.area?`<span class="ppm">${num(Math.round(p.price/p.area))} €/m²</span>`:'';
- return `<button type="button" class="card" data-open="${p.id}"><div class="ph"><img src="${firstPhoto(p)}" alt="${esc(p.title)}" loading="lazy"><div class="bd">${p.isNew?'<span class="b n">Nuevo</span>':''}${p.opp?'<span class="b s">Oportunidad</span>':''}<span class="b">${p.operation==='venta'?'Venta':'Alquiler'}</span></div></div><div class="bo"><div class="price">${eur(p.price)}${p.operation==='alquiler'?'/mes':''}${ppm}</div><div style="font-weight:700">${esc(p.title)}</div><div class="muted small">📍 ${esc(p.loc)}</div><div class="facts">${p.beds!=null?`<span>🛏 ${p.beds} hab.</span>`:''}${p.baths?`<span>🛁 ${p.baths}</span>`:''}${p.area?`<span>📐 ${p.area} m²</span>`:''}${p.extras.includes('pool')?'<span>🏊 Piscina</span>':''}</div></div></button>`}
+/* ================== WEB PÚBLICA ================== */
+function pcard(p){const ppm=p.operation==='venta'&&p.price&&p.area?`<small>${num(Math.round(p.price/p.area))} €/m²</small>`:'';
+ const tg=p.isNew?'Novedad':p.opp?'Oportunidad':p.operation==='alquiler'?'Alquiler':'';
+ return `<button type="button" class="card" data-open="${p.id}"><div class="ph"><img src="${firstPhoto(p)}" alt="${esc(p.title)}" loading="lazy">${tg?`<span class="tg">${tg}</span>`:''}</div><div class="lab">${esc(p.loc)}</div><h3>${esc(p.title)}</h3><div class="meta">${facts(p)}</div><div class="pr">${eur(p.price)}${p.operation==='alquiler'?' / mes':''}${ppm}</div></button>`}
 function web(){const f=U.filt;
  if(U.view==='prop')return webProp();
- const list=S.props.filter(p=>p.published&&p.status==='disponible'&&(!f.op||p.operation===f.op)&&(!f.loc||p.loc===f.loc));
- const feat=S.props.find(p=>p.published&&p.photos.length)||S.props[0];
- return `<section class="hero"><div class="in-h"><div style="display:grid;gap:16px"><span class="pill"><i></i>Nácar Casas · Lepe y la costa de Huelva</span><h1>Tu casa en la costa, <em>sin complicaciones</em></h1><p>Compra, venta y alquiler en Lepe, La Antilla, Islantilla, Isla Cristina, El Rompido y alrededores. Te acompañamos de la primera visita a la firma.</p><div class="stats"><div><b>${S.props.filter(p=>p.published).length}</b><span>inmuebles en la web</span></div><div><b>${LOCS.length}</b><span>zonas</span></div><div><b>24 h</b><span>respuesta</span></div></div></div>${feat?`<button type="button" class="hcard" data-open="${feat.id}" style="border:0;padding:0"><img src="${firstPhoto(feat)}" alt=""><span class="tag">${eur(feat.price)}<small>${esc(feat.title)}</small></span></button>`:''}</div></section>
- <form class="search" id="search"><div class="chips">${[['venta','Comprar'],['alquiler','Alquilar']].map(([k,l])=>`<button type="button" class="chip ${f.op===k?'on':''}" data-op="${k}">${l}</button>`).join('')}</div><div class="two"><select class="in" id="sloc" aria-label="Localidad"><option value="">Todas las zonas</option>${LOCS.map(l=>`<option ${f.loc===l?'selected':''}>${l}</option>`).join('')}</select><button class="btn acc">Buscar</button></div></form>
- <section class="sec"><div class="wrap"><h2>${list.length} inmueble${list.length===1?'':'s'} ${f.op==='alquiler'?'en alquiler':'en venta'}${f.loc?' en '+esc(f.loc):''}</h2>${list.length?`<div class="grid">${list.map(pcard).join('')}</div>`:'<div class="empty"><b>No hay inmuebles con esos filtros</b>Prueba con otra zona o da de alta uno en el panel.</div>'}</div></section>
- <section class="sec" style="background:var(--acc);color:#fff"><div class="wrap" style="display:grid;gap:12px"><h2>¿Quieres vender tu vivienda?</h2><p style="margin:0;max-width:56ch">Te preparamos una valoración con datos reales de la zona y nos encargamos de las fotos, los anuncios, las redes y las visitas.</p><button type="button" class="btn" style="justify-self:start;background:#fff;color:#15131c" data-sell>Solicitar valoración gratuita</button></div></section>
+ const pub=S.props.filter(p=>p.published&&p.status==='disponible');
+ const list=pub.filter(p=>(!f.op||p.operation===f.op)&&(!f.loc||p.loc===f.loc));
+ const zs=LOCS.slice(0,6);
+ return `<section class="hero"><img src="${heroArt()}" alt=""><header class="top"><div class="logo">ALBAR<small>COSTA DE LA LUZ</small></div><button type="button" class="menu" data-menu>Menú <i></i></button></header>
+ <div class="hin fade"><span class="lab">Residencias privadas · Huelva</span><h1>El arte de vivir <em>junto al mar</em></h1><p>Villas, áticos y fincas seleccionadas entre El Rompido, Islantilla e Isla Canela.</p>
+ <form class="search" id="search"><div class="ops">${[['venta','Comprar'],['alquiler','Alquilar']].map(([k,l])=>`<button type="button" class="${f.op===k?'on':''}" data-op="${k}">${l}</button>`).join('')}</div><div class="row"><label class="sr" for="sloc">Zona</label><select id="sloc"><option value="">Todas las zonas</option>${LOCS.map(l=>`<option ${f.loc===l?'selected':''}>${l}</option>`).join('')}</select><button class="go" aria-label="Buscar">${svgI('<path d="M5 12h14M13 6l6 6-6 6"/>')}</button></div></form></div></section>
+ <section class="sec"><div class="wrap intro"><span class="lab">Desde la Costa de la Luz</span><h2>Pocas casas, <em>muy bien elegidas</em></h2><div class="rule"></div><p>Seleccionamos cada vivienda, la fotografiamos con cuidado y acompañamos a cada cliente de forma privada, de la primera visita a la notaría.</p></div></section>
+ <section class="sec" id="col" style="padding-top:0"><div class="wrap"><div class="head"><div><span class="lab">${f.op==='alquiler'?'Alquiler':'En venta'}${f.loc?' · '+esc(f.loc):''}</span><h2>La colección</h2></div><span class="small muted">${list.length} ${list.length===1?'vivienda':'viviendas'}</span></div>
+ ${list.length?`<div class="coll">${list.map(pcard).join('')}</div>`:'<div class="empty"><b>Ninguna vivienda en esta selección</b>Prueba con otra zona o escríbenos: tenemos viviendas que no publicamos.</div>'}</div></section>
+ <section class="sec" style="padding-top:0"><div class="wrap"><div class="head"><div><span class="lab">Dónde vivir</span><h2>Zonas</h2></div>${f.loc?'<button type="button" class="lnk" data-zone="">Ver todas</button>':''}</div><div class="zones">${zs.map((z,i)=>`<button type="button" class="${f.loc===z?'on':''}" data-zone="${z}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="z">${z}</span><span class="c">${pub.filter(p=>p.loc===z).length||'—'}</span></button>`).join('')}</div></div></section>
+ <section class="sec sell"><div class="wrap"><span class="lab" style="color:#8d8579">Propietarios</span><h2>Vender <em>con discreción</em></h2><p>Valoración privada con ventas reales de la zona, fotografía y vídeo profesional, y difusión selectiva entre compradores nacionales e internacionales.</p><ul><li><b>01</b>Valoración en 48 horas</li><li><b>02</b>Reportaje fotográfico y vídeo</li><li><b>03</b>Visitas acompañadas y filtradas</li></ul><button type="button" class="btn" data-sell>Solicitar valoración</button></div></section>
  ${footer()}`}
-function footer(){return `<footer><div class="wrap" style="display:grid;gap:14px"><div><h3>Nácar Casas</h3>Inmobiliaria local en la Costa Occidental de Huelva.</div><div>${LOCS.map(l=>`<span style="display:inline-block;margin:0 10px 6px 0">Inmobiliaria en ${l}</span>`).join('')}</div><div class="small" style="opacity:.8">Aviso legal · Privacidad · Cookies · Información al consumidor</div></div></footer>`}
+function footer(){return `<footer><div class="wrap"><div class="logo">ALBAR<small>COSTA DE LA LUZ</small></div><div class="cols"><div><span class="lab">Zonas</span>${LOCS.slice(0,5).map(l=>`<span>${l}</span>`).join('')}</div><div><span class="lab">Contacto</span><span>Atención privada</span><span>WhatsApp</span><span>Lunes a sábado</span></div></div><div class="small" style="border-top:1px solid #2a2622;padding-top:18px">Aviso legal · Privacidad · Cookies · Información al consumidor (Decreto 218/2005)</div></div></footer>`}
 function webProp(){const p=S.props.find(x=>x.id===U.pid);if(!p){U.view='home';return web()}
- const ppm=p.operation==='venta'&&p.price&&p.area?`<span class="ppm">${num(Math.round(p.price/p.area))} €/m²</span>`:'';
- const ex=Object.fromEntries(EXTRAS);
- return `<div class="wrap detail"><button type="button" class="btn light sm" data-back style="justify-self:start">← Volver</button>
- <div class="gal" id="gal">${(p.photos.length?p.photos:[{kind:'f',seed:3}]).map((ph,i)=>`<img src="${src(ph)}" alt="Foto ${i+1}">`).join('')}</div>
- <div class="small muted">Desliza para ver las ${p.photos.length} fotos</div>
- <div class="chips"><span class="b n" style="position:static">${p.operation==='venta'?'Venta':'Alquiler'}</span><span class="b" style="position:static;border:1px solid var(--line)">Ref. ${p.ref}</span></div>
- <h1 style="font-size:clamp(30px,6vw,44px)">${esc(p.title)}</h1><div class="muted">📍 ${esc(p.loc)} · ubicación aproximada</div>
- <div class="price" style="font-size:36px">${eur(p.price)}${p.operation==='alquiler'?'/mes':''}${ppm}</div>
- <div class="kf">${p.area?`<div><b>${p.area} m²</b>Construidos</div>`:''}${p.beds!=null?`<div><b>${p.beds}</b>Habitaciones</div>`:''}${p.baths?`<div><b>${p.baths}</b>Baños</div>`:''}<div><b>${esc(p.type)}</b>Tipo</div></div>
- ${p.desc?`<section class="box"><h2 style="font-size:26px">Descripción</h2><p style="margin:0">${esc(p.desc)}</p></section>`:''}
- ${p.extras.length?`<section class="box"><h2 style="font-size:26px">Características</h2><div class="chips">${p.extras.map(e=>`<span class="chip">${ex[e]}</span>`).join('')}</div></section>`:''}
+ const ppm=p.operation==='venta'&&p.price&&p.area?`<small>${num(Math.round(p.price/p.area))} €/m²</small>`:'';
+ const ex=Object.fromEntries(EXTRAS);const ph=p.photos.length?p.photos:[{kind:'f',seed:3}];
+ return `<article class="det fade"><div class="gal"><div class="sl" id="gal">${ph.map((x,i)=>`<img src="${src(x)}" alt="Imagen ${i+1}">`).join('')}</div><button type="button" class="back" data-back aria-label="Volver">‹</button><span class="cnt">${ph.length} IMÁGENES · DESLIZA</span></div>
+ <div class="body"><div style="display:grid;gap:12px"><span class="lab">${esc(p.loc)} · Ref. ${p.ref}</span><h1>${esc(p.title)}</h1><div class="price">${eur(p.price)}${p.operation==='alquiler'?' / mes':''}${ppm}</div></div>
+ <div class="facts">${[[p.beds,'Dorm.'],[p.baths,'Baños'],[p.area?num(p.area):null,'m²'],[esc(p.type),'Tipo']].map(([v,l])=>`<div><b>${v??'—'}</b><span>${l}</span></div>`).join('')}</div>
+ ${p.desc?`<section class="blk"><span class="lab">La vivienda</span><p>${esc(p.desc)}</p></section>`:''}
+ ${p.extras.length?`<section class="blk"><span class="lab">Características</span><ul class="feat">${p.extras.map(e=>`<li>${ex[e]||e}</li>`).join('')}</ul></section>`:''}
  ${p.operation==='venta'&&p.price?mortgage(p):''}
- <section class="box"><h2 style="font-size:26px">Gastos e información legal</h2><div>Certificación energética: <b>${esc(p.energy||'en trámite')}</b></div><p class="small muted" style="margin:0">${p.operation==='venta'?'El precio no incluye impuestos (ITP o IVA y AJD) ni gastos de notaría, registro y gestoría.':'El precio no incluye fianza ni suministros salvo que se indique.'} Tienes a tu disposición la ficha informativa del inmueble (Decreto 218/2005 de la Junta de Andalucía).</p></section>
- <form class="box" id="lead"><h2 style="font-size:26px">¿Te interesa?</h2><label class="f">Nombre<input class="in" id="ln" required autocomplete="name"></label><label class="f">Teléfono<input class="in" id="lp" required inputmode="tel" autocomplete="tel"></label><label class="f">Mensaje<textarea class="in" id="lm" rows="3">Hola, quiero más información sobre el inmueble ${p.ref}.</textarea></label><label style="display:flex;gap:10px;font-size:14px"><input type="checkbox" id="lc" required style="width:22px;height:22px">He leído y acepto la política de privacidad.</label><button class="btn acc">Solicitar información</button><p class="small muted" style="margin:0">En la demo, el mensaje llega al panel del agente (pestaña Inicio).</p></form></div>
- <button type="button" class="fab" aria-label="WhatsApp" data-wapub="${p.id}"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2l-.4-.2z"/></svg></button>`}
-function mortgage(p){return `<section class="box" id="mort" data-price="${p.price}"><h2 style="font-size:26px">¿Cuánto pagarías al mes?</h2><div class="mort-o"><div><span class="small">Cuota mensual</span><b id="mq"></b></div><div><span class="small">Ahorro necesario</span><b id="ms"></b></div></div>
- <label class="rng"><span>Entrada <em id="mdv"></em></span><input type="range" id="md" min="0" max="60" step="5" value="20"></label>
- <label class="rng"><span>Plazo <em id="myv"></em></span><input type="range" id="my" min="5" max="40" value="30"></label>
+ <section class="blk"><span class="lab">Información legal</span><p class="small muted" style="font-size:13px">Certificación energética: <b>${esc(p.energy||'en trámite')}</b>. ${p.operation==='venta'?'El precio no incluye impuestos (ITP o IVA y AJD) ni gastos de notaría, registro y gestoría.':'El precio no incluye fianza ni suministros salvo que se indique.'} Ficha informativa disponible (Decreto 218/2005 de la Junta de Andalucía).</p></section>
+ <form class="lead" id="lead"><div style="display:grid;gap:8px"><span class="lab">Visita privada</span><h2 style="font-size:34px">¿Quiere conocerla?</h2></div><label class="f">Nombre<input class="in" id="ln" required autocomplete="name"></label><label class="f">Teléfono<input class="in" id="lp" required inputmode="tel" autocomplete="tel"></label><label class="f">Mensaje<textarea class="in" id="lm" rows="3">Me gustaría visitar ${esc(p.title.toLowerCase())} (Ref. ${p.ref}).</textarea></label><label class="chk"><input type="checkbox" id="lc" required>He leído y acepto la política de privacidad.</label><button class="btn full">Solicitar visita</button><p class="small muted">En la demo, la solicitud llega al panel del agente.</p></form></div>
+ <div class="sticky"><a class="btn" href="#lead">Concertar visita</a><button type="button" class="wab" aria-label="WhatsApp" data-wapub="${p.id}">${WAI}</button></div></article>`}
+function mortgage(p){return `<details class="fin" id="mort" data-price="${p.price}"><summary>Calcular financiación</summary><div class="mort"><div class="mq"><div><span class="lab">Cuota mensual</span><b id="mq"></b></div><div><span class="lab">Aportación inicial</span><b id="ms"></b></div></div>
+ <label class="rng"><span>Entrada <em id="mdv"></em></span><input type="range" id="md" min="0" max="60" step="5" value="30"></label>
+ <label class="rng"><span>Plazo <em id="myv"></em></span><input type="range" id="my" min="5" max="40" value="25"></label>
  <label class="rng"><span>Interés <em id="mrv"></em></span><input type="range" id="mr" min="0" max="7" step="0.05" value="3"></label>
- <div class="chips"><button type="button" class="chip on" data-nb="0">Segunda mano</button><button type="button" class="chip" data-nb="1">Obra nueva</button></div>
- <div class="bar" id="mbar"></div><div class="mort-o" id="mdet"></div><p class="small muted" style="margin:0">Simulación orientativa, no es una oferta de financiación. Andalucía: ITP general del 7% en segunda mano; IVA 10% + AJD 1,2% en obra nueva.</p></section>`}
+ <div class="tabs2"><button type="button" class="on" data-nb="0">Segunda mano</button><button type="button" data-nb="1">Obra nueva</button></div>
+ <div class="bar" id="mbar"></div><div class="mdet" id="mdet"></div><p class="small muted">Simulación orientativa, no es una oferta de financiación. Andalucía: ITP general del 7 % en segunda mano; IVA 10 % + AJD 1,2 % en obra nueva.</p></div></details>`}
 function calcMort(){const m=$('#mort');if(!m)return;const price=+m.dataset.price,d=+$('#md').value,y=+$('#my').value,r=+$('#mr').value,nb=m.querySelector('[data-nb="1"]').classList.contains('on');
  const loan=price*(1-d/100),i=r/1200,n=y*12,q=i?loan*i/(1-(1+i)**-n):loan/n,tax=price*(nb?11.2:7)/100,fee=price*.015,int=q*n-loan;
- $('#mq').textContent=eur(q);$('#ms').textContent=eur(price-loan+tax+fee);$('#mdv').textContent=`${d}% · ${eur(price-loan)}`;$('#myv').textContent=y+' años';$('#mrv').textContent=r.toFixed(2)+'%';
- $('#mbar').innerHTML=`<i style="flex:${loan};background:var(--pri)"></i><i style="flex:${Math.max(int,0)};background:var(--sea)"></i><i style="flex:${price-loan+tax+fee};background:#ff9a7a"></i>`;
- $('#mdet').innerHTML=`<div style="background:var(--bg);color:var(--ink)"><span class="small">Préstamo</span><b style="color:light-dark(var(--pri),var(--sun))">${eur(loan)}</b></div><div><span class="small">Intereses</span><b>${eur(int)}</b></div><div><span class="small">${nb?'IVA + AJD':'ITP 7%'}</span><b>${eur(tax)}</b></div><div><span class="small">Notaría y registro ≈1,5%</span><b>${eur(fee)}</b></div>`}
+ $('#mq').textContent=eur(q);$('#ms').textContent=eur(price-loan+tax+fee);$('#mdv').textContent=`${d} % · ${eur(price-loan)}`;$('#myv').textContent=y+' años';$('#mrv').textContent=r.toFixed(2)+' %';
+ $('#mbar').innerHTML=`<i style="flex:${loan};background:var(--ink)"></i><i style="flex:${Math.max(int,0)};background:var(--brass)"></i><i style="flex:${price-loan+tax+fee};background:#d8c7ae"></i>`;
+ $('#mdet').innerHTML=`<div><span class="lab">Préstamo</span><b>${eur(loan)}</b></div><div><span class="lab">Intereses</span><b>${eur(int)}</b></div><div><span class="lab">${nb?'IVA + AJD':'ITP 7 %'}</span><b>${eur(tax)}</b></div><div><span class="lab">Notaría y registro</span><b>${eur(fee)}</b></div>`}
 
 /* ================== PANEL ================== */
-const ICON={inicio:'<path d="M3 11l9-7 9 7v9H3z"/>',inm:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/>',add:'<path d="M12 5v14M5 12h14"/>',cap:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/>',redes:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/>'};
-const TABS=[['inicio','Inicio'],['inm','Inmuebles'],['add','Añadir'],['cap','Captar'],['redes','Redes']];
+const ICON={inicio:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',inm:'<path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/>',add:'<path d="M12 5v14M5 12h14"/>',cap:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/>',redes:'<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.8" cy="7.2" r=".6"/>'};
+const TABS=[['inicio','Hoy'],['inm','Cartera'],['add','Añadir'],['cap','Captar'],['redes','Redes']];
 const follow=c=>c.status==='contactado'&&c.last&&Date.now()-c.last>3*DAY;
+const ph1=(t,lab,extra='')=>`<header class="ph1"><div style="flex:1;display:grid;gap:4px">${lab?`<span class="lab">${lab}</span>`:''}<h1>${t}</h1></div>${extra}</header>`;
 function panel(){let h='';
  if(U.tab==='inicio')h=pInicio();else if(U.tab==='inm')h=U.pid?pEdit():pList();else if(U.tab==='add')h=pWizard();else if(U.tab==='cap')h=pCap();else h=pRedes();
  const dot={cap:S.caps.some(c=>follow(c)||(c.status==='nuevo'&&Date.now()-c.first<DAY)),inicio:S.leads.some(l=>!l.read)};
- return h+`<nav class="tabbar" aria-label="Panel">${TABS.map(([k,l])=>`<button type="button" data-tab="${k}" class="${U.tab===k?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}${dot[k]?'<span class="dot"></span>':''}</button>`).join('')}</nav>`}
+ return `<div class="pn fade">${h}</div><nav class="tabbar" aria-label="Panel">${TABS.map(([k,l])=>k==='add'?`<button type="button" data-tab="add" class="plus ${U.tab==='add'?'on':''}"><span>${svgI(ICON.add)}</span>${l}</button>`:`<button type="button" data-tab="${k}" class="${U.tab===k?'on':''}">${svgI(ICON[k])}${l}${dot[k]?'<span class="dot"></span>':''}</button>`).join('')}</nav>`}
 function pInicio(){const newC=S.caps.filter(c=>c.status==='nuevo'&&Date.now()-c.first<DAY),fu=S.caps.filter(follow);
- const worst=S.props.map(p=>({p,a:advice(p)})).sort((a,b)=>a.a.score-b.a.score).slice(0,3);
- const alerts=[...S.leads.map(l=>({t:`📩 ${esc(l.name)} pregunta por ${esc((S.props.find(p=>p.id===l.prop)||{}).ref||'un inmueble')}`,s:esc(l.msg)+(l.phone?' · '+esc(l.phone):''),go:'inm',id:l.prop,read:l.read})),...fu.map(c=>({t:`⏰ Toca seguimiento en ${esc(c.loc)}`,s:esc(c.title)+' · sin respuesta desde el primer WhatsApp',go:'cap',cid:c.id})),...newC.map(c=>({t:`📲 Particular para captar en ${esc(c.loc)}`,s:esc(c.title)+' · '+eur(c.price),go:'cap',cid:c.id}))];
- return `<div class="ptop"><h1>Buenos días, ${AGENT} 👋</h1></div><div class="pbody">
- <div class="kpis"><button type="button" class="kpi hl" data-tab="inm"><b>${S.props.filter(p=>p.published).length}</b><span>Publicados en la web</span></button><button type="button" class="kpi" data-tab="cap"><b>${newC.length}</b><span>Pisos nuevos para captar</span></button><button type="button" class="kpi ${fu.length?'w':''}" data-tab="cap"><b>${fu.length}</b><span>Toca seguimiento</span></button><button type="button" class="kpi"><b>${S.leads.length}</b><span>Contactos de la web</span></button></div>
- <section class="box"><h2 style="font-size:24px">Avisos</h2><div class="list">${alerts.length?alerts.map(a=>`<button type="button" class="row" data-go="${a.go}" data-id="${a.id||''}" data-cid="${a.cid||''}"><div class="g"><span class="t">${a.t}</span><span class="s">${a.s}</span></div><span>›</span></button>`).join(''):'<p class="muted" style="margin:0">Todo al día.</p>'}</div></section>
- <section class="box"><h2 style="font-size:24px">Tu asesor recomienda mejorar</h2><div class="list">${worst.map(({p,a})=>`<button type="button" class="row" data-edit="${p.id}">${ring(a.score)}<div class="g"><span class="t">${esc(p.title)}</span><span class="s">${esc(a.it.find(i=>!i[0])?.[1]||'¡Completo!')}</span></div><span>›</span></button>`).join('')}</div></section></div>`}
-function pList(){return `<div class="ptop"><h1>Inmuebles</h1><button type="button" class="btn acc sm" data-tab="add">+ Añadir</button></div><div class="pbody"><div class="list">${S.props.map(p=>{const a=advice(p);return `<button type="button" class="row" data-edit="${p.id}"><img src="${firstPhoto(p)}" alt=""><div class="g"><span class="t">${esc(p.title)}</span><span class="s">${p.ref} · ${eur(p.price)} · ${p.published?'🟢 Publicado':'⚪ Borrador'}</span></div>${ring(a.score)}</button>`}).join('')}</div></div>`}
+ const worst=S.props.map(p=>({p,a:advice(p)})).filter(x=>x.a.score<100).sort((a,b)=>a.a.score-b.a.score).slice(0,3);
+ const alerts=[...S.leads.map(l=>({k:'Visita',t:`${esc(l.name)} quiere visitar ${esc((S.props.find(p=>p.id===l.prop)||{}).title||'un inmueble')}`,s:esc(l.msg),go:'inm',id:l.prop,b:'Ver inmueble'})),...fu.map(c=>({k:'Seguimiento',t:`Vuelve a escribir a ${esc(c.name||'el propietario')}`,s:esc(c.title)+' · '+esc(c.loc),go:'cap',cid:c.id,b:'Abrir'})),...newC.map(c=>({k:'Captación',t:`Nuevo particular en ${esc(c.loc)}`,s:esc(c.title)+' · '+eur(c.price),go:'cap',cid:c.id,b:'Ver'}))];
+ const [top,...rest]=alerts;const d=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+ return `${ph1(`Buenos días, ${AGENT}`,d)}<div class="pb">
+ ${top?`<section class="focus"><span class="lab">Lo primero hoy · ${top.k}</span><h2>${top.t}</h2><p class="small muted">${top.s}</p><button type="button" class="btn sm" style="justify-self:start" data-go="${top.go}" data-id="${top.id||''}" data-cid="${top.cid||''}">${top.b}</button></section>`:'<section class="focus"><span class="lab">Todo al día</span><h2>Nada urgente ahora mismo</h2></section>'}
+ <div class="strip"><button type="button" data-tab="inm"><b>${S.props.filter(p=>p.published).length}</b><span>En la web</span></button><button type="button" data-tab="cap"><b>${newC.length}</b><span>Para captar</span></button><button type="button" data-tab="cap" class="${fu.length?'w':''}"><b>${fu.length}</b><span>Seguimiento</span></button></div>
+ ${rest.length?`<section style="display:grid;gap:12px"><div class="sh"><h2>Pendiente</h2><span class="small muted">${rest.length}</span></div><div class="list">${rest.map(a=>`<button type="button" class="row" data-go="${a.go}" data-id="${a.id||''}" data-cid="${a.cid||''}"><span class="dotk"></span><div class="g"><span class="t">${a.t}</span><span class="s">${a.s}</span></div><span class="ar">›</span></button>`).join('')}</div></section>`:''}
+ ${worst.length?`<section style="display:grid;gap:12px"><div class="sh"><h2>Mejorar anuncios</h2></div><div class="list">${worst.map(({p,a})=>`<button type="button" class="row" data-edit="${p.id}"><img src="${firstPhoto(p)}" alt=""><div class="g"><span class="t">${esc(p.title)}</span><span class="s">${esc(a.it.find(i=>!i[0])?.[1]||'')}</span></div>${ring(a.score)}</button>`).join('')}</div></section>`:''}</div>`}
+function pList(){return `${ph1('Cartera',S.props.length+' inmuebles',`<button type="button" class="btn sm" data-tab="add">Añadir</button>`)}<div class="pb"><div class="list">${S.props.map(p=>{const a=advice(p);return `<button type="button" class="row" data-edit="${p.id}"><img src="${firstPhoto(p)}" alt=""><div class="g"><span class="t">${esc(p.title)}</span><span class="s">${esc(p.loc)} · ${eur(p.price)}${p.operation==='alquiler'?'/mes':''}</span><span class="s" style="color:${p.published?'var(--ok)':'var(--nmut)'}">${p.published?'● Publicado':'○ Borrador'}</span></div>${ring(a.score)}</button>`}).join('')}</div></div>`}
 function pEdit(){const p=S.props.find(x=>x.id===U.pid);if(!p){U.pid=null;return pList()}const a=advice(p),todo=a.it.filter(i=>!i[0]),ok=a.it.filter(i=>i[0]);
- const c=comps(p),ppm=p.price&&p.area?p.price/p.area:null;let g='<p class="small muted" style="margin:0">Aún no hay al menos 3 comparables reales con precio y m² en esta zona. Se calcula con tu cartera y los pisos del radar de captación.</p>';
+ const c=comps(p),ppm=p.price&&p.area?p.price/p.area:null;let g='<p class="small muted">Aún no hay al menos 3 comparables con precio y m² en esta zona (se calcula con tu cartera y el radar de captación).</p>';
  if(p.operation==='venta'&&ppm&&c.length>=3){const med=[...c].sort((x,y)=>x-y)[Math.floor(c.length/2)],mn=Math.min(...c,ppm),mx=Math.max(...c,ppm),pos=v=>((v-mn)/(mx-mn||1))*100,dif=Math.round((ppm-med)/med*100);
-  g=`<p class="small" style="margin:0">Este: <b>${num(Math.round(ppm))} €/m²</b> · mediana de ${c.length} comparables en ${esc(p.loc)}: <b>${num(Math.round(med))} €/m²</b> (${dif>0?'+':''}${dif}%)</p><div class="gauge"><i class="a" style="left:${pos(med)}%"></i><i style="left:${pos(ppm)}%"></i></div><div class="small muted" style="display:flex;justify-content:space-between"><span>${num(Math.round(mn))}</span><span>⚪ zona · ▮ este</span><span>${num(Math.round(mx))}</span></div>`}
- return `<div class="ptop"><button type="button" class="x0" data-back-list aria-label="Volver">‹</button><h1 style="font-size:18px">${p.ref} · ${esc(p.title)}</h1></div><div class="pbody">
- <section class="box"><div style="display:flex;gap:14px;align-items:center">${ring(a.score,true)}<div><h2 style="font-size:24px">Tu asesor del anuncio</h2><div class="small muted">${a.score>=80?'¡Muy completo! Ahora muévelo en redes.':`Te faltan ${todo.length} detalles para que rinda al máximo.`}</div></div></div>
- <ul class="adv">${todo.slice(0,3).map(i=>`<li class="no"><span class="ic">!</span><div><b>${esc(i[1])}</b><div class="small muted">${esc(i[2])}</div></div></li>`).join('')}</ul>
- <details><summary class="small">${todo.length>3?`Ver ${todo.length-3} consejos más y lo que ya está bien`:'Ver lo que ya está bien'}</summary><ul class="adv" style="margin-top:8px">${[...todo.slice(3),...ok].map(i=>`<li class="${i[0]?'ok':'no'}"><span class="ic">${i[0]?'✓':'!'}</span><div><b>${esc(i[1])}</b>${i[0]?'':`<div class="small muted">${esc(i[2])}</div>`}</div></li>`).join('')}</ul></details>
- <div><b>Precio por m² frente a la zona</b>${g}</div></section>
- <section class="box"><h2 style="font-size:22px">Fotos (${p.photos.length})</h2><div class="cam"><label class="m">📷 Hacer foto<input type="file" accept="image/*" capture="environment" data-addph="${p.id}"></label><label>🖼 De la galería<input type="file" accept="image/*" multiple data-addph="${p.id}"></label></div><div class="th">${p.photos.map((ph,i)=>`<div><img src="${src(ph)}" alt=""><button type="button" class="st ${i===0?'on':''}" data-main="${i}" aria-label="Portada">★</button><button type="button" class="x" data-delph="${i}" aria-label="Quitar">✕</button>${i===0?'<em>Portada</em>':''}</div>`).join('')}</div></section>
- <form class="box" id="edit"><h2 style="font-size:22px">Datos</h2><label class="f">Título<input class="in" id="e-title" value="${esc(p.title)}"></label><div class="two"><label class="f">Precio (€)<input class="in" id="e-price" inputmode="numeric" value="${p.price||''}"></label><label class="f">m²<input class="in" id="e-area" inputmode="numeric" value="${p.area||''}"></label></div>
+  g=`<p class="small">Este: <b>${num(Math.round(ppm))} €/m²</b> · mediana de ${c.length} comparables: <b>${num(Math.round(med))} €/m²</b> (${dif>0?'+':''}${dif} %)</p><div class="gauge"><i class="a" style="left:${pos(med)}%"></i><i style="left:${pos(ppm)}%"></i></div><div class="small muted" style="display:flex;justify-content:space-between"><span>${num(Math.round(mn))}</span><span>○ zona · | este</span><span>${num(Math.round(mx))}</span></div>`}
+ return `${ph1(esc(p.title),'Ref. '+p.ref,'').replace('<header class="ph1">','<header class="ph1"><button type="button" class="x0" data-back-list aria-label="Volver">‹</button>').replace('<h1>','<h1 style="font-size:30px">')}<div class="pb">
+ <section style="display:grid;gap:14px"><div class="cm">${ring(a.score,true)}<div><span class="lab">Asesor del anuncio</span><h2 style="font-size:26px">${a.score>=80?'Listo para destacar':`Faltan ${todo.length} detalles`}</h2></div></div>
+ <ul class="adv">${todo.slice(0,3).map(i=>`<li><span class="ic">!</span><div><b>${esc(i[1])}</b><div class="small muted">${esc(i[2])}</div></div></li>`).join('')}</ul>
+ <details><summary>${todo.length>3?`${todo.length-3} consejos más`:'Lo que ya está bien'}</summary><ul class="adv">${[...todo.slice(3),...ok].map(i=>`<li class="${i[0]?'ok':''}"><span class="ic">${i[0]?'✓':'!'}</span><div><b>${esc(i[1])}</b>${i[0]?'':`<div class="small muted">${esc(i[2])}</div>`}</div></li>`).join('')}</ul></details>
+ <div><span class="lab">Precio por m² frente a la zona</span>${g}</div></section>
+ <section style="display:grid;gap:12px"><div class="sh"><h2>Imágenes</h2><span class="small muted">${p.photos.length}</span></div><div class="cam"><label class="m">${svgI('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')}Hacer foto<input type="file" accept="image/*" capture="environment" data-addph="${p.id}"></label><label>${svgI('<rect x="3" y="5" width="18" height="14"/><path d="M3 16l5-5 5 5 3-3 5 5"/>')}Galería<input type="file" accept="image/*" multiple data-addph="${p.id}"></label></div><div class="th">${p.photos.map((x,i)=>`<div><img src="${src(x)}" alt=""><button type="button" class="st ${i===0?'on':''}" data-main="${i}" aria-label="Portada">★</button><button type="button" class="x" data-delph="${i}" aria-label="Quitar">✕</button>${i===0?'<em>Portada</em>':''}</div>`).join('')}</div></section>
+ <form id="edit" style="display:grid;gap:18px"><div class="sh"><h2>Datos</h2></div><label class="f">Título<input class="in" id="e-title" value="${esc(p.title)}"></label><div class="two"><label class="f">Precio (€)<input class="in" id="e-price" inputmode="numeric" value="${p.price||''}"></label><label class="f">m²<input class="in" id="e-area" inputmode="numeric" value="${p.area||''}"></label></div>
  <label class="f">Certificado energético<select class="in" id="e-energy"><option value="">Sin indicar</option>${ENERGY.map(e=>`<option ${p.energy===e?'selected':''}>${e}</option>`).join('')}</select></label>
- <label class="f">Descripción <textarea class="in" id="e-desc" rows="5" placeholder="Luz, orientación, qué hay cerca, para quién es ideal…">${esc(p.desc)}</textarea></label>
+ <label class="f">Descripción<textarea class="in" id="e-desc" rows="5" placeholder="Luz, orientación, materiales, entorno, para quién es ideal…">${esc(p.desc)}</textarea></label>
  <div class="chips">${EXTRAS.map(([k,l])=>`<button type="button" class="chip ${p.extras.includes(k)?'on':''}" data-ex="${k}">${l}</button>`).join('')}</div>
- <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="e-video" ${p.video?'checked':''} style="width:22px;height:22px">Tiene vídeo o recorrido</label>
- <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="e-pub" ${p.published?'checked':''} style="width:22px;height:22px">Publicado en la web</label>
- <button class="btn acc">Guardar cambios</button></form>
- <button type="button" class="btn" data-social="${p.id}">📣 Preparar publicaciones para redes</button>
- <button type="button" class="btn light" data-view="${p.id}">👀 Ver en la web</button></div>`}
+ <label class="chk" style="color:var(--ntext)"><input type="checkbox" id="e-video" ${p.video?'checked':''}>Tiene vídeo o recorrido</label>
+ <label class="chk" style="color:var(--ntext)"><input type="checkbox" id="e-pub" ${p.published?'checked':''}>Publicado en la web</label>
+ <button class="btn full">Guardar</button></form>
+ <div class="two"><button type="button" class="btn line" data-social="${p.id}">Redes</button><button type="button" class="btn line" data-view="${p.id}">Ver en la web</button></div></div>`}
 
 /* --- alta rápida --- */
-let W=null;const newW=()=>({step:0,pics:[],op:'venta',type:'',loc:'',price:'',area:'',beds:2,baths:1,extras:[],energy:'',title:'',desc:'',pub:true});
-function pWizard(){W=W||newW();const s=W.step,L=['Fotos','Lo básico','Detalles','Revisar'];
- const sug=[W.type||'Inmueble',W.beds?`de ${W.beds} hab.`:'',W.extras.includes('sea')?'con vistas al mar':W.extras.includes('pool')?'con piscina':W.extras.includes('terrace')?'con terraza':'',W.loc?'en '+W.loc:''].filter(Boolean).join(' ');
+let W=null;const newW=()=>({step:0,pics:[],op:'venta',type:'',loc:'',price:'',area:'',beds:3,baths:2,extras:[],energy:'',title:'',desc:'',pub:true});
+function pWizard(){W=W||newW();const s=W.step,L=['Imágenes','Lo esencial','Detalles','Revisar'];
+ const sug=[W.type||'Vivienda',W.extras.includes('sea')?'con vistas al mar':W.extras.includes('pool')?'con piscina':W.extras.includes('golf')?'junto al golf':'',W.loc?'en '+W.loc:''].filter(Boolean).join(' ');
  const can=[W.pics.length>0,!!W.type&&!!W.loc,true,true][s];let b='';
- if(s===0)b=`<section class="box"><h2 style="font-size:26px">📸 Fotos del inmueble</h2><p class="small muted" style="margin:0">En horizontal, con luz natural y desde las esquinas. La primera es la portada (toca ★ para cambiarla).</p><div class="cam"><label class="m">📷 Hacer fotos<input type="file" accept="image/*" capture="environment" data-wpic></label><label>🖼 Elegir de la galería<input type="file" accept="image/*" multiple data-wpic></label></div>${W.pics.length?`<div class="small"><b>${W.pics.length}</b> fotos ${W.pics.length<8?'· <span class="muted">con 8 o más tendrás muchas más visitas</span>':'· ¡Perfecto!'}</div><div class="th">${W.pics.map((u,i)=>`<div><img src="${u}" alt=""><button type="button" class="st ${i===0?'on':''}" data-wmain="${i}" aria-label="Portada">★</button><button type="button" class="x" data-wdel="${i}" aria-label="Quitar">✕</button>${i===0?'<em>Portada</em>':''}</div>`).join('')}</div>`:''}<button type="button" class="btn light sm" data-wsample style="justify-self:start">Sin fotos a mano: usar fotos de ejemplo</button></section>`;
- if(s===1)b=`<section class="box"><h2 style="font-size:26px">🏠 Lo básico</h2><div class="chips">${[['venta','Venta'],['alquiler','Alquiler']].map(([k,l])=>`<button type="button" class="chip ${W.op===k?'on':''}" data-w="op" data-v="${k}">${l}</button>`).join('')}</div><b class="small">Tipo</b><div class="chips">${TYPES.map(t=>`<button type="button" class="chip ${W.type===t?'on':''}" data-w="type" data-v="${t}">${t}</button>`).join('')}</div><b class="small">Zona</b><div class="chips">${LOCS.map(t=>`<button type="button" class="chip ${W.loc===t?'on':''}" data-w="loc" data-v="${t}">${t}</button>`).join('')}</div><label class="f">Precio (€${W.op==='alquiler'?' al mes':''})<input class="in big" id="w-price" inputmode="numeric" value="${W.price}" placeholder="Vacío = a consultar"></label><div class="two"><div><b class="small">Habitaciones</b><div class="stepper"><button type="button" data-st="beds" data-d="-1">−</button><b>${W.beds}</b><button type="button" data-st="beds" data-d="1">+</button></div></div><div><b class="small">Baños</b><div class="stepper"><button type="button" data-st="baths" data-d="-1">−</button><b>${W.baths}</b><button type="button" data-st="baths" data-d="1">+</button></div></div></div><label class="f">Metros construidos<input class="in big" id="w-area" inputmode="numeric" value="${W.area}" placeholder="m²"></label></section>`;
- if(s===2)b=`<section class="box"><h2 style="font-size:26px">✨ Lo que lo hace especial</h2><div class="chips">${EXTRAS.map(([k,l])=>`<button type="button" class="chip ${W.extras.includes(k)?'on':''}" data-wex="${k}">${l}</button>`).join('')}</div><b class="small">Certificado energético (obligatorio en el anuncio)</b><div class="chips">${ENERGY.map(k=>`<button type="button" class="chip ${W.energy===k?'on':''}" data-w="energy" data-v="${k}">${k}</button>`).join('')}</div><p class="small muted" style="margin:0">En la app real también puedes tocar «Estoy en el inmueble» para guardar la ubicación con el GPS del móvil.</p></section>`;
- if(s===3)b=`<section class="box"><h2 style="font-size:26px">✅ Revisar y guardar</h2>${W.pics[0]?`<img src="${W.pics[0]}" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%">`:''}<label class="f">Título<input class="in" id="w-title" value="${esc(W.title)}" placeholder="${esc(sug)}"></label>${W.title?'':`<div class="small muted">Si lo dejas vacío usaremos: «${esc(sug)}»</div>`}<label class="f">Descripción (puedes completarla después)<textarea class="in" id="w-desc" rows="4">${esc(W.desc)}</textarea></label><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="w-pub" ${W.pub?'checked':''} style="width:22px;height:22px">Publicarlo ya en la web</label></section>`;
+ if(s===0)b=`<p class="small muted">En horizontal, con luz natural y desde las esquinas. La primera será la portada.</p><div class="cam"><label class="m">${svgI('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')}Hacer fotos<input type="file" accept="image/*" capture="environment" data-wpic></label><label>${svgI('<rect x="3" y="5" width="18" height="14"/><path d="M3 16l5-5 5 5 3-3 5 5"/>')}Galería<input type="file" accept="image/*" multiple data-wpic></label></div>${W.pics.length?`<div class="small">${W.pics.length} imágenes${W.pics.length<8?' · <span class="muted">con 8 o más el anuncio rinde mucho más</span>':''}</div><div class="th">${W.pics.map((u,i)=>`<div><img src="${u}" alt=""><button type="button" class="st ${i===0?'on':''}" data-wmain="${i}" aria-label="Portada">★</button><button type="button" class="x" data-wdel="${i}" aria-label="Quitar">✕</button>${i===0?'<em>Portada</em>':''}</div>`).join('')}</div>`:''}<button type="button" class="lnk" style="justify-self:start;color:var(--brass2)" data-wsample>Usar imágenes de ejemplo</button>`;
+ if(s===1)b=`<div class="chips">${[['venta','Venta'],['alquiler','Alquiler']].map(([k,l])=>`<button type="button" class="chip ${W.op===k?'on':''}" data-w="op" data-v="${k}">${l}</button>`).join('')}</div><span class="lab">Tipo</span><div class="chips">${TYPES.map(t=>`<button type="button" class="chip ${W.type===t?'on':''}" data-w="type" data-v="${t}">${t}</button>`).join('')}</div><span class="lab">Zona</span><div class="chips">${LOCS.map(t=>`<button type="button" class="chip ${W.loc===t?'on':''}" data-w="loc" data-v="${t}">${t}</button>`).join('')}</div><label class="f">Precio (€${W.op==='alquiler'?' al mes':''})<input class="in big" id="w-price" inputmode="numeric" value="${W.price}" placeholder="A consultar"></label><div class="two"><div><span class="lab">Dormitorios</span><div class="stepper"><button type="button" data-st="beds" data-d="-1">−</button><b>${W.beds}</b><button type="button" data-st="beds" data-d="1">+</button></div></div><div><span class="lab">Baños</span><div class="stepper"><button type="button" data-st="baths" data-d="-1">−</button><b>${W.baths}</b><button type="button" data-st="baths" data-d="1">+</button></div></div></div><label class="f">Metros construidos<input class="in big" id="w-area" inputmode="numeric" value="${W.area}" placeholder="m²"></label>`;
+ if(s===2)b=`<span class="lab">Lo que la hace especial</span><div class="chips">${EXTRAS.map(([k,l])=>`<button type="button" class="chip ${W.extras.includes(k)?'on':''}" data-wex="${k}">${l}</button>`).join('')}</div><span class="lab">Certificado energético (obligatorio en el anuncio)</span><div class="chips">${ENERGY.map(k=>`<button type="button" class="chip ${W.energy===k?'on':''}" data-w="energy" data-v="${k}">${k}</button>`).join('')}</div><p class="small muted">En la app real, «Estoy en el inmueble» guarda la ubicación con el GPS del móvil.</p>`;
+ if(s===3)b=`${W.pics[0]?`<img src="${W.pics[0]}" alt="" style="aspect-ratio:4/5;object-fit:cover;width:100%;max-height:360px">`:''}<label class="f">Título<input class="in" id="w-title" value="${esc(W.title)}" placeholder="${esc(sug)}"></label>${W.title?'':`<div class="small muted">Si lo dejas vacío: «${esc(sug)}»</div>`}<label class="f">Descripción (puedes completarla después)<textarea class="in" id="w-desc" rows="4">${esc(W.desc)}</textarea></label><label class="chk" style="color:var(--ntext)"><input type="checkbox" id="w-pub" ${W.pub?'checked':''}>Publicar ya en la web</label>`;
  W._sug=sug;
- return `<div class="ptop"><h1>Añadir inmueble</h1></div><div class="pbody" style="padding-bottom:180px"><div class="steps">${L.map((l,i)=>`<span class="${i<=s?'on':''}"></span>`).join('')}</div><div class="small muted">Paso ${s+1} de 4 · ${L[s]}</div>${b}</div><div class="wbar">${s>0?'<button type="button" class="btn light" data-wprev>Atrás</button>':''}<button type="button" class="btn acc" data-wnext ${can?'':'disabled'}>${s<3?'Siguiente':'Guardar anuncio'}</button></div>`}
-
-/* --- captación --- */
+ return `${ph1(L[s],'Nuevo inmueble · paso '+(s+1)+' de 4')}<div class="pb" style="padding-bottom:110px"><div class="steps">${L.map((l,i)=>`<span class="${i<=s?'on':''}"></span>`).join('')}</div><div style="display:grid;gap:16px">${b}</div></div><div class="wbar">${s>0?'<button type="button" class="btn line" data-wprev>Atrás</button>':''}<button type="button" class="btn" data-wnext ${can?'':'disabled'}>${s<3?'Siguiente':'Guardar'}</button></div>`}
 const NOAG=/abst[eé]n|sin agencias|no agencias/i;
-const guessT=t=>{t=(t||'').toLowerCase();for(const k of['ático','dúplex','chalet','adosado','apartamento','casa','piso'])if(t.includes(k))return k;return 'vivienda'};
+const guessT=t=>{t=(t||'').toLowerCase();for(const k of['villa','cortijo','finca','ático','dúplex','chalet','adosado','apartamento','casa','piso'])if(t.includes(k))return k;return 'vivienda'};
 const SRC={redes:'redes sociales',wallapop:'Wallapop',cartel:'un cartel',portal:'un portal',otro:'internet'};
 function fill(body,c){const n=(c.name||'').split(' ')[0];const v={saludo:n?'Hola '+n:'Hola',agente:AGENT,agencia:AGENCY,tipo:guessT(c.title),zona:c.loc,portal:SRC[c.source]||'internet',precio:eur(c.price),habitaciones:c.beds??'varias',m2:c.area??'—'};return body.replace(/\{(\w+)\}/g,(m,k)=>v[k]??m)}
-function pCap(){const f=U.filt,isN=c=>c.status==='nuevo'&&Date.now()-c.first<DAY;
- const list=S.caps.filter(c=>c.status!=='descartado'&&(!f.ph||c.phone)&&(!f.fu||follow(c))).sort((a,b)=>(isN(b)-isN(a))||(follow(b)-follow(a))||b.first-a.first);
- let body='';
- if(U.ctab==='radar')body=`<div class="chips row"><button type="button" class="chip ${f.ph?'on':''}" data-cf="ph">📞 Con teléfono</button><button type="button" class="chip ${f.fu?'on':''}" data-cf="fu">⏰ Seguimiento</button></div>${list.length?`<div class="grid">${list.map(c=>{const drop=c.first_price&&c.price<c.first_price?Math.round((c.first_price-c.price)/c.first_price*100):0,st=STC[c.status];return `<article class="ccard"><button type="button" class="ph" data-cdet="${c.id}" style="border:0;padding:0"><img src="${src(c.images[0])}" alt=""><span class="bd">${isN(c)?'<span class="b n">Nuevo</span>':''}${follow(c)?'<span class="b s">⏰ Seguimiento</span>':''}${drop?`<span class="b s">−${drop}%</span>`:''}${NOAG.test(c.desc||'')?'<span class="b d">No agencias</span>':''}</span></button><div class="bo"><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="price" style="font-size:22px">${eur(c.price)}</span>${c.area?`<span class="small muted">${num(Math.round(c.price/c.area))} €/m²</span>`:''}<span class="st" style="background:${st[2]}22;color:${st[2]}">${st[1]}</span></div><b>${esc(c.title)}</b><div class="small muted">📍 ${esc(c.loc)}${c.beds?` · ${c.beds} hab.`:''}${c.area?` · ${c.area} m²`:''}</div>${c.phone?`<div class="tel"><b>${esc(c.phone)}</b><span class="small muted">${esc(c.name||'Particular')}</span></div>`:'<div class="tel"><span class="small muted">Sin teléfono · contacta desde el anuncio</span></div>'}${c.phone&&!c.dnc?`<button type="button" class="btn wa" data-wa="${c.id}">💬 ${c.contacts?`Escribir otra vez (${c.contacts})`:'WhatsApp'}</button>`:''}<div class="small muted" style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:6px"><span>${SRC[c.source]||c.source}</span><span>${c.last?'Contactado hace '+Math.max(1,Math.round((Date.now()-c.last)/DAY))+' d':'Visto hoy'}</span></div></div></article>`}).join('')}</div>`:'<div class="empty"><b>Nada en esta vista</b>Quita los filtros o añade un piso visto en redes.</div>'}`;
- if(U.ctab==='embudo')body=`<div class="kb">${CST.slice(0,5).map(([k,l,col],ci)=>{const cs=S.caps.filter(c=>c.status===k);return `<div class="col"><h3><i style="background:${col}"></i>${l}<span>${cs.length}</span></h3>${cs.map(c=>`<div class="mini"><button type="button" data-cdet="${c.id}" style="all:unset;cursor:pointer;display:grid"><b>${eur(c.price)}</b><span>${esc(c.title)}</span><span class="muted" style="font-size:12px">${esc(c.loc)}${c.phone?' · '+esc(c.phone):''}</span></button><div class="mv">${ci>0?`<button type="button" data-mv="${c.id}" data-to="${CST[ci-1][0]}">‹</button>`:''}${c.phone&&!c.dnc?`<button type="button" data-wa="${c.id}" style="background:var(--wa);border-color:var(--wa);color:#06301a">WhatsApp</button>`:''}${ci<4?`<button type="button" data-mv="${c.id}" data-to="${CST[ci+1][0]}">${CST[ci+1][1]} ›</button>`:''}</div></div>`).join('')}</div>`}).join('')}</div><p class="small muted" style="margin:0">Desliza a los lados para ver todas las columnas.</p>`;
- if(U.ctab==='mensajes')body=`<p class="small muted" style="margin:0">Se rellenan solas: {saludo} {agente} {agencia} {tipo} {zona} {portal} {precio} {habitaciones} {m2}. Termina siempre ofreciendo no volver a escribir.</p>${S.tpls.map(t=>`<div class="box"><input class="in" id="tn-${t.id}" value="${esc(t.name)}" style="font-weight:800"><textarea class="in" id="tb-${t.id}" rows="6">${esc(t.body)}</textarea><details><summary class="small">Vista previa</summary><div class="chat" style="margin-top:8px"><div class="bub">${esc(fill(t.body,S.caps[0]||{}))}</div></div></details><div style="display:flex;gap:8px"><button type="button" class="btn sm" data-tsave="${t.id}">Guardar</button><button type="button" class="btn light sm" data-tdel="${t.id}">Borrar</button></div></div>`).join('')}<button type="button" class="btn light" data-tnew>+ Nueva plantilla</button>`;
- const k={n:S.caps.filter(isN).length,p:S.caps.filter(c=>c.status==='nuevo'&&c.phone).length,f:S.caps.filter(follow).length,c:S.caps.filter(c=>c.status==='captado').length};
- return `<div class="ptop"><h1>Captación de pisos</h1></div><div class="pbody"><div class="kpis"><button type="button" class="kpi hl" data-ck="n"><b>${k.n}</b><span>Nuevos hoy</span></button><button type="button" class="kpi" data-ck="p"><b>${k.p}</b><span>Con teléfono por contactar</span></button><button type="button" class="kpi ${k.f?'w':''}" data-ck="f"><b>${k.f}</b><span>Toca seguimiento</span></button><button type="button" class="kpi" data-ck="c"><b>${k.c}</b><span>Captados</span></button></div>
- <div class="seg" role="tablist">${[['radar','📡 Radar'],['embudo','🧲 Embudo'],['mensajes','💬 Mensajes']].map(([a,l])=>`<button type="button" role="tab" aria-selected="${U.ctab===a}" class="${U.ctab===a?'on':''}" data-ctab="${a}">${l}</button>`).join('')}</div>${body}</div>${U.ctab!=='mensajes'?'<button type="button" class="capfab" data-cadd>+ Añadir piso</button>':''}`}
-
-/* --- redes --- */
 const SLOTS={instagram:{days:[2,3,4,6],times:['13:30','20:30']},facebook:{days:[3,5,7],times:['13:00','19:30']},tiktok:{days:[2,4,6],times:['21:00']}};
 const DN=['L','M','X','J','V','S','D'];
 function recs(net){const out=[];const has=(p,a)=>S.posts.some(x=>x.pid===p.id&&x.net===net&&x.angle===a);
  for(const p of S.props.filter(p=>p.published)){
-  if(p.isNew&&!has(p,'nuevo'))out.push({p,angle:'nuevo',pr:1,t:'🆕 Recién llegado sin publicar',w:'Los primeros días son los de más interés: preséntalo con un carrusel.'});
-  if(p.opp&&!has(p,'oportunidad'))out.push({p,angle:'oportunidad',pr:1,t:'💥 Oportunidad',w:'Por debajo de la zona: destácalo como oportunidad.'});
-  if(p.video&&net!=='facebook'&&!has(p,'reel'))out.push({p,angle:'reel',pr:2,t:'🎬 Tiene vídeo y no hay reel',w:'Los reels y TikToks son lo que más alcance da.'});
-  if(!p.social&&!p.isNew&&!has(p,'recordatorio'))out.push({p,angle:'recordatorio',pr:2,t:'⏳ Hace tiempo que no sale en redes',w:'Recuérdalo con otra foto y un detalle nuevo.'});
+  if(p.isNew&&!has(p,'nuevo'))out.push({p,angle:'nuevo',pr:1,t:'Novedad sin publicar',w:'Los primeros días son los de más interés: preséntala con un carrusel.'});
+  if(p.opp&&!has(p,'oportunidad'))out.push({p,angle:'oportunidad',pr:1,t:'Oportunidad',w:'Por debajo de la zona: destácalo como oportunidad.'});
+  if(p.video&&net!=='facebook'&&!has(p,'reel'))out.push({p,angle:'reel',pr:2,t:'Vídeo sin reel',w:'Los reels y TikToks son lo que más alcance da.'});
+  if(!p.social&&!p.isNew&&!has(p,'recordatorio'))out.push({p,angle:'recordatorio',pr:2,t:'Recordatorio',w:'Recuérdalo con otra foto y un detalle nuevo.'});
  }return out.sort((a,b)=>a.pr-b.pr)}
-function caption(p,angle,net){const ex=Object.fromEntries(EXTRAS);const lead={nuevo:'🆕 ¡Recién llegado!',oportunidad:'💥 Oportunidad en '+p.loc,reel:'🎬 Te lo enseñamos por dentro',recordatorio:'🏡 Sigue disponible'}[angle]||'🏡';
+function caption(p,angle,net){const ex=Object.fromEntries(EXTRAS);const lead={nuevo:'🆕 ¡Recién llegado!',oportunidad:'Oportunidad en '+p.loc,reel:'🎬 Te lo enseñamos por dentro',recordatorio:'🏡 Sigue disponible'}[angle]||'🏡';
  const f=[p.beds!=null&&`🛏 ${p.beds} hab.`,p.baths&&`🛁 ${p.baths} baños`,p.area&&`📐 ${p.area} m²`,...p.extras.slice(0,3).map(e=>ex[e])].filter(Boolean).join(' · ');
- return `${lead}\n${p.title}\n\n${f}\n💶 ${eur(p.price)}${p.operation==='alquiler'?'/mes':''}\n\n📩 Escríbenos por WhatsApp o pide información en la web (Ref. ${p.ref}).${net==='facebook'?'':'\n\n#'+p.loc.replace(/\s/g,'')+' #costadehuelva #inmobiliaria #casasenventa #playa'}`}
+ return `${lead}\n${p.title}\n\n${f}\n💶 ${eur(p.price)}${p.operation==='alquiler'?'/mes':''}\n\n📩 Escríbenos por WhatsApp o pide información en la web (Ref. ${p.ref}).${net==='facebook'?'':'\n\n#'+p.loc.replace(/\s/g,'')+' #costadehuelva #inmobiliaria #luxuryhomes #costadelaluz'}`}
 function nextSlot(net,from=Date.now()){const s=SLOTS[net];for(let d=0;d<14;d++){const day=new Date(from+d*DAY);const wd=(day.getDay()+6)%7+1;if(!s.days.includes(wd))continue;for(const t of s.times){const[h,m]=t.split(':');const x=new Date(day);x.setHours(+h,+m,0,0);if(x.getTime()>from&&!S.posts.some(p=>p.net===net&&Math.abs(p.at-x.getTime())<60e3))return x.getTime()}}return from+DAY}
+
+function pCap(){const f=U.filt,isN=c=>c.status==='nuevo'&&Date.now()-c.first<DAY;
+ const list=S.caps.filter(c=>c.status!=='descartado'&&(!f.ph||c.phone)&&(!f.fu||follow(c))).sort((a,b)=>(isN(b)-isN(a))||(follow(b)-follow(a))||b.first-a.first);
+ let body='';
+ if(U.ctab==='radar')body=`<div class="chips"><button type="button" class="chip ${f.ph?'on':''}" data-cf="ph">Con teléfono</button><button type="button" class="chip ${f.fu?'on':''}" data-cf="fu">Seguimiento</button></div>${list.length?`<div>${list.map(c=>{const drop=c.first_price&&c.price<c.first_price?Math.round((c.first_price-c.price)/c.first_price*100):0,st=STC[c.status];return `<article class="ccard"><button type="button" class="pic" data-cdet="${c.id}"><img src="${src(c.images[0])}" alt=""></button><div class="bo"><div class="tags">${isN(c)?'<span class="tag n">Nuevo</span>':''}${follow(c)?'<span class="tag w">Seguimiento</span>':''}${drop?`<span class="tag w">−${drop} %</span>`:''}${NOAG.test(c.desc||'')?'<span class="tag b">No agencias</span>':''}${c.status!=='nuevo'?`<span class="st" style="color:${st[2]}">${st[1]}</span>`:''}</div><span class="pr">${eur(c.price)}</span><span class="t">${esc(c.title)}</span><span class="small muted">${esc(c.loc)}${c.beds?` · ${c.beds} dorm.`:''}${c.area?` · ${c.area} m²`:''}</span><span class="small muted">${c.phone?`${esc(c.name||'Particular')} · ${esc(c.phone)}`:'Sin teléfono'} · ${SRC[c.source]||c.source}</span>${c.phone&&!c.dnc?`<button type="button" class="btn wa sm" style="justify-self:start" data-wa="${c.id}">${c.contacts?`Escribir de nuevo`:'WhatsApp'}</button>`:''}</div></article>`}).join('')}</div>`:'<div class="empty"><b>Nada en esta vista</b>Quita los filtros o añade una vivienda vista en redes.</div>'}`;
+ if(U.ctab==='embudo')body=`<div class="kb">${CST.slice(0,5).map(([k,l,col],ci)=>{const cs=S.caps.filter(c=>c.status===k);return `<div class="col" style="--c:${col}"><h3>${l}<span>${cs.length}</span></h3>${cs.map(c=>`<div class="mini"><button type="button" data-cdet="${c.id}" style="all:unset;cursor:pointer;display:grid;gap:2px"><b>${eur(c.price)}</b><span class="small">${esc(c.title)}</span><span class="small muted">${esc(c.loc)}</span></button><div class="mv">${ci>0?`<button type="button" data-mv="${c.id}" data-to="${CST[ci-1][0]}">‹</button>`:''}${c.phone&&!c.dnc?`<button type="button" data-wa="${c.id}" style="border-color:var(--wa);color:var(--wa)">WhatsApp</button>`:''}${ci<4?`<button type="button" data-mv="${c.id}" data-to="${CST[ci+1][0]}">${CST[ci+1][1]} ›</button>`:''}</div></div>`).join('')}</div>`}).join('')}</div><p class="small muted">Desliza a los lados para ver todas las fases.</p>`;
+ if(U.ctab==='mensajes')body=`<p class="small muted">Se rellenan solas: {saludo} {agente} {agencia} {tipo} {zona} {portal} {precio} {habitaciones} {m2}. Termina siempre ofreciendo no volver a escribir.</p>${S.tpls.map(t=>`<div class="tplbox"><input class="in" id="tn-${t.id}" value="${esc(t.name)}" style="font-family:var(--serif);font-size:24px"><textarea class="in" id="tb-${t.id}" rows="6">${esc(t.body)}</textarea><details><summary>Vista previa</summary><div class="chat"><div class="bub">${esc(fill(t.body,S.caps[0]||{}))}</div></div></details><div style="display:flex;gap:8px"><button type="button" class="btn sm" data-tsave="${t.id}">Guardar</button><button type="button" class="btn line sm" data-tdel="${t.id}">Borrar</button></div></div>`).join('')}<button type="button" class="btn line" data-tnew>Nueva plantilla</button>`;
+ const k={n:S.caps.filter(isN).length,f:S.caps.filter(follow).length,c:S.caps.filter(c=>c.status==='captado').length};
+ return `${ph1('Captación','Propietarios particulares')}<div class="pb"><div class="strip"><button type="button" data-ck="n"><b>${k.n}</b><span>Nuevos hoy</span></button><button type="button" data-ck="f" class="${k.f?'w':''}"><b>${k.f}</b><span>Seguimiento</span></button><button type="button" data-ck="c"><b>${k.c}</b><span>Captados</span></button></div>
+ <div class="seg" role="tablist">${[['radar','Radar'],['embudo','Embudo'],['mensajes','Mensajes']].map(([a,l])=>`<button type="button" role="tab" aria-selected="${U.ctab===a}" class="${U.ctab===a?'on':''}" data-ctab="${a}">${l}</button>`).join('')}</div>${body}</div>${U.ctab!=='mensajes'?'<button type="button" class="capfab" data-cadd>+ Añadir</button>':''}`}
+
 function pRedes(){const net=U.net,s=SLOTS[net],today=new Date();today.setHours(0,0,0,0);const mon=today.getTime()-((today.getDay()+6)%7)*DAY;const rs=recs(net);
- const week=[0,1,2,3,4,5,6].map(i=>{const d=mon+i*DAY,wd=i+1,posts=S.posts.filter(p=>p.net===net&&p.at>=d&&p.at<d+DAY);return `<div class="day ${d===today.getTime()?'today':''}"><b>${DN[i]} ${new Date(d).getDate()}</b>${posts.map(p=>`<span class="sl p">✓ ${new Date(p.at).toTimeString().slice(0,5)}</span>`).join('')}${s.days.includes(wd)&&!posts.length?s.times.map(t=>`<span class="sl r">${t}</span>`).join(''):''}</div>`}).join('');
+ const week=[0,1,2,3,4,5,6].map(i=>{const d=mon+i*DAY,wd=i+1,posts=S.posts.filter(p=>p.net===net&&p.at>=d&&p.at<d+DAY);return `<div class="day ${d===today.getTime()?'today':''}"><b>${DN[i]}</b><span class="muted">${new Date(d).getDate()}</span>${posts.map(p=>`<span class="sl p">${new Date(p.at).toTimeString().slice(0,5)}</span>`).join('')}${s.days.includes(wd)&&!posts.length?s.times.map(t=>`<span class="sl r">${t}</span>`).join(''):''}</div>`}).join('');
  const done=S.posts.filter(p=>p.net===net&&p.at>=mon&&p.at<mon+7*DAY).length,target=s.days.length;
- return `<div class="ptop"><h1>Redes sociales</h1></div><div class="pbody"><div class="net">${['instagram','facebook','tiktok'].map(n=>`<button type="button" class="${n} ${net===n?'on':''}" data-net="${n}">${{instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok'}[n]}</button>`).join('')}</div>
- <section class="box"><div style="display:flex;gap:14px;align-items:center">${ring(Math.min(100,Math.round(done/target*100)),true).replace(/<i>\d+<\/i>/,`<i>${done}/${target}</i>`)}<div><h2 style="font-size:24px">Tu community manager</h2><div class="small muted">Objetivo: ${target} publicaciones esta semana. Mejores horas: ${s.times.join(' y ')}.</div></div></div><div class="week">${week}</div><div class="small muted">🟡 hora recomendada · 🟢 programada</div></section>
- <h2 style="font-size:24px">Te recomiendo publicar</h2>${rs.length?rs.slice(0,6).map((r,i)=>`<div class="rec ${r.pr===1?'p1':''}"><img src="${firstPhoto(r.p)}" alt=""><div><b>${r.t}</b><div class="small">${esc(r.p.title)}</div><div class="small muted">${r.w}</div><div class="small" style="margin-top:4px">📅 ${new Date(nextSlot(net)).toLocaleString('es-ES',{weekday:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}</div><div class="a"><button type="button" class="btn acc sm" data-prog="${i}">Programar</button><button type="button" class="btn light sm" data-prev="${i}">Ver texto</button></div></div></div>`).join(''):'<div class="empty"><b>¡Todo al día en esta red!</b>Cuando haya novedades (bajadas, pisos nuevos, vídeos) te las propondré aquí.</div>'}
- ${S.posts.filter(p=>p.net===net).length?`<section class="box"><h2 style="font-size:22px">Programadas</h2><div class="list">${S.posts.filter(p=>p.net===net).sort((a,b)=>a.at-b.at).map(p=>`<div class="row"><div class="g"><span class="t">${esc((S.props.find(x=>x.id===p.pid)||{}).title||'')}</span><span class="s">${new Date(p.at).toLocaleString('es-ES',{weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})} · ${p.angle}</span></div></div>`).join('')}</div><p class="small muted" style="margin:0">En la app real se publican solas en Instagram y Facebook a su hora; TikTok te avisa por WhatsApp con el texto listo.</p></section>`:''}</div>`}
+ return `${ph1('Redes','Tu community manager')}<div class="pb"><div class="net">${['instagram','facebook','tiktok'].map(n=>`<button type="button" class="${net===n?'on':''}" data-net="${n}">${{instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok'}[n]}</button>`).join('')}</div>
+ <section style="display:grid;gap:14px"><div class="cm">${ring(Math.min(100,Math.round(done/target*100)),true).replace(/<i>\d+<\/i>/,`<i>${done}/${target}</i>`)}<div><span class="lab">Esta semana</span><h2 style="font-size:26px">${target} publicaciones</h2><div class="small muted">Mejores horas: ${s.times.join(' y ')}</div></div></div><div class="week">${week}</div><div class="small muted">Recuadro dorado: hora recomendada · relleno: programada</div></section>
+ <section><div class="sh" style="margin-bottom:12px"><h2>Propuestas</h2></div>${rs.length?rs.slice(0,6).map((r,i)=>`<div class="rec"><img src="${firstPhoto(r.p)}" alt=""><div><span class="lab" style="color:var(--brass2)">${r.t}</span><div class="t" style="font-weight:600;margin:4px 0">${esc(r.p.title)}</div><div class="small muted">${r.w}</div><div class="small" style="margin-top:6px">${new Date(nextSlot(net)).toLocaleString('es-ES',{weekday:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}</div><div class="a"><button type="button" class="btn sm" data-prog="${i}">Programar</button><button type="button" class="btn line sm" data-prev="${i}">Ver texto</button></div></div></div>`).join(''):'<div class="empty"><b>Todo al día en esta red</b>Cuando haya novedades te las propondré aquí.</div>'}</section>
+ ${S.posts.filter(p=>p.net===net).length?`<section style="display:grid;gap:12px"><div class="sh"><h2>Programadas</h2></div><div class="list">${S.posts.filter(p=>p.net===net).sort((a,b)=>a.at-b.at).map(p=>`<div class="row" style="cursor:default"><span class="dotk" style="background:var(--ok)"></span><div class="g"><span class="t">${esc((S.props.find(x=>x.id===p.pid)||{}).title||'')}</span><span class="s">${new Date(p.at).toLocaleString('es-ES',{weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</span></div></div>`).join('')}</div><p class="small muted">En la app real se publican solas en Instagram y Facebook; TikTok te avisa por WhatsApp con el texto listo.</p></section>`:''}</div>`}
 
 /* ================== render y modales ================== */
-function render(){document.querySelectorAll('.mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===U.mode));
- const app=$('#app');app.innerHTML=U.mode==='web'?web():panel();if(U.mode==='web'&&U.view==='prop')calcMort();keepUI()}
-function modal(title,html){$('#layer').innerHTML=`<div class="ov" data-ovc><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mh"><h3>${esc(title)}</h3><button type="button" class="x0" data-close aria-label="Cerrar">✕</button></div>${html}</div></div>`}
+function render(){const dark=U.mode==='panel';document.body.classList.toggle('dark',dark);$('#sw').textContent=dark?'Ver la web':'Panel del agente';
+ $('#app').innerHTML=dark?panel():web();if(!dark&&U.view==='prop')calcMort();keepUI()}
+function modal(title,html,light){$('#layer').innerHTML=`<div class="ov" data-ovc><div class="modal ${light?'light':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mh"><h3>${esc(title)}</h3><button type="button" class="x0" data-close aria-label="Cerrar">✕</button></div>${html}</div></div>`}
 const close=()=>{$('#layer').innerHTML=''};
 function waModal(c){const t0=(c.contacts?S.tpls.find(t=>/seguim/i.test(t.name)):null)||S.tpls[0];if(!t0)return toast('Crea una plantilla primero');
- modal(`WhatsApp a ${c.name||'propietario'} · ${c.phone}`,`${NOAG.test(c.desc||'')?'<div class="box" style="background:rgb(229 83 61/10%);border-color:var(--acc)">El anuncio dice que no quiere agencias. Respétalo salvo que tengas otro motivo.</div>':''}<div class="chips row">${S.tpls.map(t=>`<button type="button" class="chip ${t.id===t0.id?'on':''}" data-tpl="${t.id}">${esc(t.name)}</button>`).join('')}</div><div class="chat"><div class="bub" id="bub">${esc(fill(t0.body,c))}</div></div><a class="btn wa" id="waGo" target="_blank" rel="noopener" data-c="${c.id}" data-t="${t0.id}">💬 Abrir WhatsApp</a><p class="small muted" style="margin:0">En la demo se abre WhatsApp para que elijas tú el contacto (los teléfonos son de ejemplo). En la app real se abre directamente el chat del propietario. Al tocar el botón se apunta en el embudo y te recordamos el seguimiento en 3 días.</p><details><summary class="small">✏️ Retocar el mensaje</summary><textarea class="in" id="watxt" rows="7" style="margin-top:8px">${esc(fill(t0.body,c))}</textarea></details>`);
+ modal(`${c.name||'Propietario'} · ${c.phone}`,`${NOAG.test(c.desc||'')?'<p class="small" style="border:1px solid var(--bad);color:var(--bad);padding:10px">El anuncio dice que no quiere agencias. Respétalo salvo que tengas otro motivo.</p>':''}<div class="chips nw">${S.tpls.map(t=>`<button type="button" class="chip ${t.id===t0.id?'on':''}" data-tpl="${t.id}">${esc(t.name)}</button>`).join('')}</div><div class="chat"><div class="bub" id="bub">${esc(fill(t0.body,c))}</div></div><a class="btn wa full" id="waGo" target="_blank" rel="noopener" data-c="${c.id}" data-t="${t0.id}">Abrir WhatsApp</a><details><summary>Retocar el mensaje</summary><textarea class="in" id="watxt" rows="7">${esc(fill(t0.body,c))}</textarea></details><p class="small muted">En la demo se abre WhatsApp para que elijas tú el contacto (los teléfonos son de ejemplo). En la app real se abre el chat del propietario, se apunta en el embudo y te recuerda el seguimiento en 3 días.</p>`);
  setWa()}
 function setWa(){const a=$('#waGo');if(!a)return;a.href='https://wa.me/?text='+encodeURIComponent($('#watxt').value)}
-function capDetail(c){modal(c.title,`<div class="th">${c.images.map(i=>`<div><img src="${src(i)}" alt=""></div>`).join('')}</div><div><span class="price" style="font-size:24px">${eur(c.price)}</span> <span class="small muted">${esc(c.loc)}${c.beds?` · ${c.beds} hab.`:''}${c.area?` · ${c.area} m²`:''}</span></div>${c.desc?`<p class="small" style="background:var(--bg);padding:10px;border-radius:12px;margin:0">${esc(c.desc)}</p>`:''}<b class="small">Estado</b><div class="chips">${CST.map(([k,l])=>`<button type="button" class="chip ${c.status===k?'on':''}" data-cst="${k}" data-c="${c.id}">${l}</button>`).join('')}</div><label class="f">Notas de la conversación<textarea class="in" id="cnotes" rows="3" placeholder="Qué te ha dicho, cuándo volver a llamar…">${esc(c.notes)}</textarea></label><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn light sm" data-cnote="${c.id}">Guardar notas</button>${c.phone&&!c.dnc?`<button type="button" class="btn wa sm" data-wa="${c.id}">💬 WhatsApp</button>`:''}</div><button type="button" class="btn acc" data-conv="${c.id}">🏡 ¡Captado! Crear la ficha del inmueble</button><button type="button" class="btn light sm" data-dnc="${c.id}">${c.dnc?'Permitir volver a contactar':'Pidió no contactar'}</button>`)}
-function addCapModal(){modal('Añadir piso para captar',`<form id="capf" style="display:grid;gap:10px"><label class="f">Pega el texto del anuncio (opcional)<textarea class="in" id="cpaste" rows="3" placeholder="Ej.: Vendo piso en Lepe 3 hab 90 m2 145.000 € llamar al 600 000 000"></textarea></label><label class="f">Título<input class="in" id="ct" required></label><div class="two"><label class="f">Teléfono<input class="in" id="cph" inputmode="tel"></label><label class="f">Nombre<input class="in" id="cnm"></label></div><div class="two"><label class="f">Precio (€)<input class="in" id="cpr" inputmode="numeric"></label><label class="f">m²<input class="in" id="cm2" inputmode="numeric"></label></div><div class="two"><label class="f">Habitaciones<input class="in" id="cbd" inputmode="numeric"></label><label class="f">Zona<select class="in" id="clc">${LOCS.map(l=>`<option>${l}</option>`).join('')}</select></label></div><label class="f">Dónde lo viste<select class="in" id="csr"><option value="redes">Redes sociales</option><option value="wallapop">Wallapop</option><option value="cartel">Cartel en la calle</option><option value="portal">Otro portal</option></select></label><button class="btn acc">Añadir al radar</button></form>`)}
+function capDetail(c){modal(c.title,`<div class="th">${c.images.map(i=>`<div><img src="${src(i)}" alt=""></div>`).join('')}</div><div><span class="num" style="font-size:26px">${eur(c.price)}</span> <span class="small muted">${esc(c.loc)}${c.beds?` · ${c.beds} dorm.`:''}${c.area?` · ${c.area} m²`:''}</span></div>${c.desc?`<p class="small" style="border-left:2px solid var(--brass2);padding-left:12px">${esc(c.desc)}</p>`:''}<span class="lab">Estado</span><div class="chips">${CST.map(([k,l])=>`<button type="button" class="chip ${c.status===k?'on':''}" data-cst="${k}" data-c="${c.id}">${l}</button>`).join('')}</div><label class="f">Notas de la conversación<textarea class="in" id="cnotes" rows="3" placeholder="Qué te ha dicho, cuándo volver a llamar…">${esc(c.notes)}</textarea></label><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn line sm" data-cnote="${c.id}">Guardar notas</button>${c.phone&&!c.dnc?`<button type="button" class="btn wa sm" data-wa="${c.id}">WhatsApp</button>`:''}</div><button type="button" class="btn full" data-conv="${c.id}">Captado · crear la ficha</button><button type="button" class="lnk" style="justify-self:start;color:var(--nmut)" data-dnc="${c.id}">${c.dnc?'Permitir volver a contactar':'Pidió no ser contactado'}</button>`)}
+function addCapModal(){modal('Añadir vivienda',`<form id="capf" style="display:grid;gap:16px"><label class="f">Pega el texto del anuncio (opcional)<textarea class="in" id="cpaste" rows="3" placeholder="Ej.: Vendo chalet en El Rompido 4 hab 260 m2 780.000 € llamar al 600 000 000"></textarea></label><label class="f">Título<input class="in" id="ct" required></label><div class="two"><label class="f">Teléfono<input class="in" id="cph" inputmode="tel"></label><label class="f">Nombre<input class="in" id="cnm"></label></div><div class="two"><label class="f">Precio (€)<input class="in" id="cpr" inputmode="numeric"></label><label class="f">m²<input class="in" id="cm2" inputmode="numeric"></label></div><div class="two"><label class="f">Dormitorios<input class="in" id="cbd" inputmode="numeric"></label><label class="f">Zona<select class="in" id="clc">${LOCS.map(l=>`<option>${l}</option>`).join('')}</select></label></div><label class="f">Dónde la viste<select class="in" id="csr"><option value="redes">Redes sociales</option><option value="wallapop">Wallapop</option><option value="cartel">Cartel en la calle</option><option value="portal">Otro portal</option></select></label><button class="btn full">Añadir al radar</button></form>`)}
+function menuModal(){modal('ALBAR',`<nav class="mnav"><button type="button" data-mop="venta">Comprar</button><button type="button" data-mop="alquiler">Alquilar</button><button type="button" data-sell>Vender</button><button type="button" data-mpanel>Acceso agentes</button></nav><p class="small muted">Atención privada de lunes a sábado.</p>`,true)}
 function parsePaste(t){const set=(id,v)=>{const e=$('#'+id);if(e&&v&&!e.value)e.value=v};
  set('cpr',t.match(/(\d{1,3}(?:[.\s]\d{3})+|\d{4,7})\s?(?:€|euros?)/i)?.[1]?.replace(/\D/g,''));set('cm2',t.match(/(\d{2,4})\s?(?:m2|m²|metros)/i)?.[1]);set('cbd',t.match(/(\d)\s?(?:hab|dorm)/i)?.[1]);set('cph',t.match(/[6789](?:[\s.-]?\d){8}/)?.[0]);set('ct',t.split('\n').find(x=>x.trim().length>8)?.trim().slice(0,100));const l=LOCS.find(l=>t.toLowerCase().includes(l.toLowerCase()));if(l)$('#clc').value=l}
 function readFiles(files){return Array.from(files).filter(f=>f.type.startsWith('image/')).slice(0,30).map(f=>URL.createObjectURL(f))}
@@ -411,14 +542,17 @@ function readFiles(files){return Array.from(files).filter(f=>f.type.startsWith('
 document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-ovc]');if(!t)return;const d=t.dataset;
  if(d.ovc!==undefined&&e.target===t)return close();
  if(d.close!==undefined)return close();
- if(d.m){U.mode=d.m;U.view='home';U.pid=null;scrollTo(0,0);return render()}
+ if(t.id==='sw'||d.mpanel!==undefined){U.mode=U.mode==='web'?'panel':'web';U.view='home';U.pid=null;close();scrollTo(0,0);return render()}
+ if(d.menu!==undefined)return menuModal();
+ if(d.mop){U.filt.op=d.mop;U.view='home';close();render();return $('#col')?.scrollIntoView({behavior:'smooth'})}
+ if(d.zone!==undefined){U.filt.loc=d.zone;render();return $('#col')?.scrollIntoView({behavior:'smooth'})}
  if(t.id==='reset'){try{localStorage.removeItem(KEY)}catch(x){}S=seed();W=null;U.pid=null;render();return toast('Demo reiniciada')}
  /* web */
  if(d.op){U.filt.op=d.op;return render()}
  if(d.open){U.view='prop';U.pid=d.open;scrollTo(0,0);return render()}
  if(d.back!==undefined){U.view='home';U.pid=null;return render()}
- if(d.nb!==undefined){t.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===t));return calcMort()}
- if(d.sell!==undefined)return toast('En la app real abre el formulario de valoración');
+ if(d.nb!==undefined){t.parentElement.querySelectorAll('button').forEach(c=>c.classList.toggle('on',c===t));return calcMort()}
+ if(d.sell!==undefined){close();return toast('En la app real abre el formulario de valoración privada')};
  if(d.wapub){const p=S.props.find(x=>x.id===d.wapub);window.open?.('https://wa.me/?text='+encodeURIComponent(`Hola, me interesa ${p.title} (Ref. ${p.ref})`),'_blank');return}
  /* panel nav */
  if(d.tab){U.tab=d.tab;U.pid=null;scrollTo(0,0);return render()}
@@ -474,10 +608,10 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='sloc'){U.filt.loc=t.value;render()}
  if(t.id==='cpaste')parsePaste(t.value);
  if(t.dataset.wpic!==undefined){if(W.sample){W.pics=[];W.sample=false}W.pics.push(...readFiles(t.files));render()}
- if(t.dataset.addph){const p=S.props.find(x=>x.id===t.dataset.addph);p.photos.push(...readFiles(t.files).map(u=>({url:u})));save();render();toast('Fotos añadidas (en la app real se optimizan y se suben solas)')}});
+ if(t.dataset.addph){const p=S.props.find(x=>x.id===t.dataset.addph);p.photos.push(...readFiles(t.files).map(u=>({url:u})));save();render();toast('Imágenes añadidas (en la app real se optimizan y se suben solas)')}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  if(f.id==='search')return render();
- if(f.id==='lead'){S.leads.unshift({id:uid(),name:$('#ln').value,phone:$('#lp').value,msg:$('#lm').value,prop:U.pid,at:Date.now()});save();f.reset();return toast('¡Enviado! Míralo en Panel del agente › Inicio')}
+ if(f.id==='lead'){S.leads.unshift({id:uid(),name:$('#ln').value,phone:$('#lp').value,msg:$('#lm').value,prop:U.pid,at:Date.now()});save();f.reset();return toast('¡Enviado! Míralo en Panel del agente › Hoy')}
  if(f.id==='edit'){const p=S.props.find(x=>x.id===U.pid);p.title=$('#e-title').value.trim()||p.title;p.price=+$('#e-price').value.replace(/\D/g,'')||null;p.area=+$('#e-area').value.replace(/\D/g,'')||null;p.energy=$('#e-energy').value;p.desc=$('#e-desc').value;p.video=$('#e-video').checked;p.published=$('#e-pub').checked;save();render();return toast('Guardado')}
  if(f.id==='capf'){S.caps.unshift({id:uid(),title:$('#ct').value,loc:$('#clc').value,price:+$('#cpr').value.replace(/\D/g,'')||null,area:+$('#cm2').value||null,beds:+$('#cbd').value||null,phone:$('#cph').value.trim(),name:$('#cnm').value.trim(),source:$('#csr').value,status:'nuevo',contacts:0,last:null,dnc:false,notes:'',desc:$('#cpaste').value,first:Date.now(),images:gallery(90+S.caps.length).slice(0,2)});save();close();U.ctab='radar';render();return toast('Piso añadido al radar')}
 });
