@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inmobiliaria Lepe · Demo</title>
+<meta name="claude:search" content="Versión de prueba interactiva de una inmobiliaria de la Costa Occidental de Huelva: web pública con buscador, fichas y calculadora de hipoteca, y panel del agente para dar de alta pisos con fotos del móvil, captar propietarios por WhatsApp con mensajes prediseñados y planificar publicaciones en redes. Estilo azul atlántico, rojo fresa y amarillo sol, pensado para el móvil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --pri:light-dark(#0e3b4f,#0b2d3d);--acc:#e5533d;--sea:#1c8c8c;--sun:#f2b33d;--sand:light-dark(#f2e2c4,#3a3326);
+  --bg:light-dark(#fbf6ee,#0a1c25);--card:light-dark(#fff,#10293a);--ink:light-dark(#0a2633,#eef3f5);--mut:light-dark(#5a6b73,#9fb3bc);
+  --line:light-dark(#e6ddd0,#1f3d4f);--ok:#2e8a57;--wa:#25d366;--r:18px;--sh:0 1px 2px rgb(10 38 51/6%),0 8px 24px rgb(10 38 51/8%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.demo{background:var(--sun);color:#2a1b00;font-size:13px;font-weight:700;text-align:center;padding:6px 12px}
+.demo button{border:0;background:#2a1b00;color:#fff;border-radius:999px;padding:3px 10px;margin-left:8px;font-size:12px}
+.mode{display:flex;gap:6px;padding:10px 16px;background:var(--pri);position:sticky;top:0;z-index:40}
+.mode button{flex:1;border:0;border-radius:999px;padding:10px;font-weight:800;background:rgb(255 255 255/12%);color:#fff;min-height:44px}
+.mode button.on{background:#fff;color:#0e3b4f}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips.row .chip{flex:none}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:800;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pri);color:#fff;text-decoration:none;font-size:15px}
+.btn.acc{background:var(--acc);box-shadow:0 6px 18px rgb(229 83 61/35%)}
+.btn.light{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.wa{background:var(--wa);color:#06301a}
+.btn.sm{min-height:38px;padding:7px 12px;font-size:14px;border-radius:11px}
+.btn:disabled{opacity:.45}
+.in{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);font-size:16px}
+.in:focus,:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+label.f{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px}
+.muted{color:var(--mut)}.small{font-size:14px}
+/* ---- web ---- */
+.hero{position:relative;color:#fff;background:var(--pri);overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in-h{position:relative;padding:40px 16px 70px;max-width:1240px;margin:0 auto;display:grid;gap:14px;min-height:430px;align-content:end}
+.hero h1{font-size:clamp(36px,8vw,64px);max-width:13ch}.hero h1 em{color:var(--sun)}
+.hero p{max-width:52ch;margin:0;opacity:.92}
+.search{background:var(--card);color:var(--ink);border-radius:20px;padding:14px;display:grid;gap:10px;box-shadow:var(--sh);margin:-46px 16px 0;position:relative;max-width:760px}
+@media(min-width:800px){.search{margin:-46px auto 0}}
+.sec{padding:34px 0}
+.sec h2{font-size:clamp(28px,5vw,40px);margin-bottom:14px}
+.sec h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:10px;background:linear-gradient(90deg,var(--acc),var(--sun))}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);border:1px solid var(--line);text-align:left;padding:0;display:flex;flex-direction:column}
+.card .ph{position:relative;aspect-ratio:4/3;background:var(--sand)}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.bd{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}
+.b{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:#fff;color:#0a2633}
+.b.n{background:var(--acc);color:#fff}.b.s{background:var(--sun);color:#2a1b00}.b.d{background:#0a2633;color:#fff}
+.card .bo{padding:14px 16px;display:grid;gap:6px}
+.price{font-family:Gloock,serif;font-size:26px;color:light-dark(var(--pri),var(--sun))}
+.ppm{font-size:13px;color:var(--mut);margin-left:6px;font-family:Figtree}
+.facts{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+.detail{display:grid;gap:16px;padding:16px 0 120px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;border-radius:var(--r);scrollbar-width:none}
+.gal img{flex:0 0 100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start;border-radius:var(--r)}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kf div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kf b{display:block;font-family:Gloock,serif;font-size:22px}
+.mort-o{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mort-o div{background:var(--bg);border-radius:14px;padding:12px}
+.mort-o div:first-child{background:var(--pri);color:#fff}
+.mort-o b{display:block;font-family:Gloock,serif;font-size:24px}.mort-o div:first-child b{color:var(--sun)}
+.rng{display:grid;gap:2px;font-size:14px;font-weight:700}.rng span{display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--acc);height:30px}
+.bar{display:flex;height:12px;border-radius:999px;overflow:hidden}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;border-radius:999px;width:58px;height:58px;display:grid;place-items:center;background:var(--wa);border:0;box-shadow:0 8px 20px rgb(0 0 0/25%)}
+footer{background:linear-gradient(180deg,var(--pri),#06202c);color:#dfe8ec;padding:30px 0 90px;font-size:14px}
+footer h3{color:#fff;font-size:22px;margin-bottom:6px}
+/* ---- panel ---- */
+.ptop{display:flex;align-items:center;gap:10px;padding:14px 16px}
+.ptop h1{font-family:Figtree;font-weight:800;font-size:22px;flex:1}
+.pbody{padding:0 16px 110px;display:grid;gap:14px;max-width:1000px;margin:0 auto}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:8px 2px;font-size:12px;color:var(--mut);position:relative;min-height:56px}
+.tabbar button.on{color:light-dark(var(--pri),var(--sun));font-weight:800}
+.tabbar svg{width:22px;height:22px}
+.tabbar .dot{position:absolute;top:6px;right:calc(50% - 16px);width:9px;height:9px;border-radius:9px;background:var(--acc)}
+.kpis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left}
+.kpi b{display:block;font-size:28px;font-weight:800;line-height:1.1}.kpi span{font-size:13px;color:var(--mut)}
+.kpi.hl{background:var(--pri);color:#fff;border-color:var(--pri)}.kpi.hl span{color:#cfe0e7}
+.kpi.w{background:light-dark(#fdf3dc,#3a2f12);border-color:var(--sun)}
+.list{display:grid;gap:8px}
+.row{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:left;width:100%}
+.row img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none}
+.row .g{flex:1;display:grid;gap:2px}.row .t{font-weight:700}.row .s{font-size:13px;color:var(--mut)}
+.ring{--v:0;--c:var(--ok);width:52px;height:52px;border-radius:99px;flex:none;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),var(--line) 0)}
+.ring i{width:40px;height:40px;border-radius:99px;background:var(--card);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px}
+.ring.big{width:92px;height:92px}.ring.big i{width:72px;height:72px;font-family:Gloock;font-size:28px;font-weight:400}
+.adv{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.adv li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--bg)}
+.adv .ic{width:28px;height:28px;border-radius:99px;display:grid;place-items:center;font-weight:800}
+.adv .no .ic{background:rgb(229 83 61/15%);color:var(--acc)}.adv .ok .ic{background:rgb(46 138 87/15%);color:var(--ok)}
+.gauge{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,var(--ok),var(--sun) 55%,var(--acc));margin:10px 0 4px}
+.gauge i{position:absolute;top:-5px;width:4px;height:24px;border-radius:4px;background:var(--ink);transform:translateX(-2px)}
+.gauge i.a{width:10px;background:#fff;border:2px solid var(--ink);transform:translateX(-5px)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.steps span{height:6px;border-radius:6px;background:var(--line)}.steps span.on{background:linear-gradient(90deg,var(--acc),var(--sun))}
+.cam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cam label{display:grid;place-items:center;gap:6px;padding:22px 8px;border-radius:18px;border:2px dashed var(--line);background:var(--card);font-weight:800;text-align:center;cursor:pointer}
+.cam label.m{background:var(--pri);color:#fff;border:2px solid var(--pri)}
+.cam input{position:absolute;opacity:0;width:1px;height:1px}
+.th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.th div{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--sand)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th button{position:absolute;top:6px;width:32px;height:32px;border-radius:99px;border:0;background:rgb(0 0 0/55%);color:#fff}
+.th .x{right:6px}.th .st{left:6px}.th .st.on{background:var(--sun);color:#2a1b00}
+.th em{position:absolute;left:6px;bottom:6px;background:var(--sun);color:#2a1b00;font-style:normal;font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px}
+.stepper{display:flex;align-items:center;gap:12px}.stepper button{width:44px;height:44px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:22px}.stepper b{font-family:Gloock;font-size:24px;min-width:26px;text-align:center}
+.big{font-family:Gloock,serif;font-size:26px}
+.wbar{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));z-index:34;display:flex;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.wbar .btn{flex:1}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;justify-self:start}
+.seg button{border:0;background:none;border-radius:999px;padding:9px 14px;font-weight:700;min-height:40px}.seg button.on{background:var(--pri);color:#fff}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
+.ccard .ph{position:relative;aspect-ratio:16/10;background:var(--sand)}.ccard .ph img{width:100%;height:100%;object-fit:cover}
+.ccard .bo{padding:12px 14px 14px;display:grid;gap:8px}
+.st{margin-left:auto;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px}
+.tel{display:flex;align-items:center;gap:10px;background:var(--bg);border:1.5px dashed var(--line);border-radius:12px;padding:8px 12px}
+.tel b{font-size:19px;letter-spacing:.02em;flex:1}
+.kb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,80%);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+@media(min-width:900px){.kb{grid-auto-columns:minmax(220px,1fr)}}
+.col{background:color-mix(in srgb,var(--sand) 45%,var(--bg));border-radius:16px;padding:10px;scroll-snap-align:start;display:grid;align-content:start;gap:8px;min-height:220px}
+.col h3{font-family:Figtree;font-size:15px;font-weight:800;display:flex;gap:8px;align-items:center}.col h3 i{width:10px;height:10px;border-radius:99px}.col h3 span{margin-left:auto;font-size:12px;background:var(--card);border-radius:99px;padding:1px 9px}
+.mini{background:var(--card);border-radius:12px;padding:10px;display:grid;gap:6px;font-size:14px}
+.mini .mv{display:flex;gap:6px;flex-wrap:wrap}.mini .mv button{border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:12px;font-weight:700;padding:6px 8px}
+.ov{position:fixed;inset:0;z-index:60;background:rgb(5 20 28/55%);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:700px){.ov{align-items:center}}
+.modal{background:var(--card);width:100%;max-width:580px;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px}
+@media(min-width:700px){.modal{border-radius:22px}}
+.mh{display:flex;gap:10px;align-items:center}.mh h3{flex:1;font-family:Figtree;font-weight:800;font-size:17px}
+.x0{width:40px;height:40px;border-radius:12px;border:0;background:var(--bg);font-size:18px}
+.chat{background:#efeae2;border-radius:14px;padding:14px;background-image:radial-gradient(rgb(0 0 0/4%) 1px,transparent 1px);background-size:14px 14px}
+.bub{background:#d9fdd3;color:#111b21;border-radius:12px 12px 2px 12px;padding:10px 12px;margin-left:auto;max-width:94%;font-size:14px;line-height:1.45;white-space:pre-wrap}
+.toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:#0a2633;color:#fff;padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px;max-width:92vw;box-shadow:var(--sh)}
+.capfab{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:33;border:0;border-radius:16px;padding:14px 18px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--acc),#ee8a3f);box-shadow:0 10px 24px rgb(229 83 61/40%)}
+.net{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.net button{border:0;border-radius:14px;padding:12px 6px;font-weight:800;background:var(--card);border:1.5px solid var(--line);min-height:48px}
+.net button.on.instagram{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);color:#fff;border-color:transparent}
+.net button.on.facebook{background:#1877f2;color:#fff;border-color:#1877f2}
+.net button.on.tiktok{background:#111;color:#fff;border-color:#111}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:12px;display:grid;gap:4px;min-height:86px;align-content:start}
+.day b{font-size:13px}.day .sl{border-radius:8px;padding:3px 2px;font-weight:800;font-size:11px;background:var(--bg)}
+.day .sl.r{background:rgb(242 179 61/25%)}.day .sl.p{background:rgb(46 138 87/18%);color:var(--ok)}
+.day.today{border-color:var(--acc);border-width:2px}
+.rec{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:14px;padding:12px}
+.rec.p1{border-left-color:var(--acc)}.rec img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+.rec .a{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.empty{text-align:center;padding:36px 16px;color:var(--mut);border:1.5px dashed var(--line);border-radius:18px}
+.empty b{display:block;color:var(--ink);font-size:18px}
+details summary{cursor:pointer;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Versión de prueba · datos de ejemplo, no son inmuebles reales <button id="reset" type="button">Reiniciar</button></div>
+<nav class="mode" aria-label="Modo"><button type="button" data-m="web" class="on">🌊 Web pública</button><button type="button" data-m="panel">🧰 Panel del agente</button></nav>
+<main id="app"></main>
+<div id="layer"></div>
+<script>
+{
+/* ================== utilidades ================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>n?new Intl.NumberFormat('es-ES',{maximumFractionDigits:0}).format(Math.round(n))+' €':'A consultar';
+const num=n=>new Intl.NumberFormat('es-ES').format(n);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const DAY=864e5;
+const LOCS=['Lepe','La Antilla','Islantilla','Isla Cristina','El Rompido','Cartaya','Ayamonte','Isla Canela'];
+const TYPES=['Piso','Apartamento','Ático','Adosado','Chalet','Casa'];
+const EXTRAS=[['pool','🏊 Piscina'],['terrace','☀️ Terraza'],['garage','🚗 Garaje'],['garden','🌿 Jardín'],['elevator','🛗 Ascensor'],['ac','❄️ Aire acond.'],['sea','🌊 Vistas al mar']];
+const ENERGY=['A','B','C','D','E','F','G','En trámite'];
+const CST=[['nuevo','Nuevo','#2f6fd6'],['contactado','Contactado','#c47a12'],['respondio','Respondió','#7b4bd6'],['visita','Visita','#1c8c8c'],['captado','Captado ✓','#2e8a57'],['descartado','Descartado','#6b7a80']];
+const STC=Object.fromEntries(CST.map(s=>[s[0],s]));
+const AGENT='Elena',AGENCY='Inmobiliaria de prueba';
+
+/* foto dibujada (no es una foto real) */
+const PAL=[['#f5ede3','#c9a27e','#7aa6c2'],['#eef1ee','#9c7b5b','#88b8d8'],['#f3efe8','#b88a5a','#6fa0c9'],['#e9eef3','#a47551','#8ec5e6'],['#f6f1ea','#8d6e57','#9cc6e0']];
+function pic(kind,s){const[w,f,sky]=PAL[s%PAL.length];const sofa=['#5b7083','#9a5b4c','#4d6a5a','#c08a3e'][s%4];let g='';
+ if(kind==='f'){g=`<rect width="400" height="300" fill="${sky}"/><circle cx="330" cy="62" r="26" fill="#f2b33d"/><rect y="230" width="400" height="70" fill="#e8d6a8"/><path d="M0 250 C100 235 200 262 400 245 V300 H0Z" fill="#1c8c8c" opacity=".5"/><rect x="80" y="90" width="240" height="150" fill="${['#f7efe2','#efe2cc','#f4e8d0'][s%3]}"/><path d="M60 95 L200 30 L340 95Z" fill="#b0553b"/>`+[0,1,2].map(c=>`<rect x="${105+c*75}" y="120" width="44" height="50" rx="3" fill="#4b6584"/>`).join('')+`<rect x="175" y="185" width="50" height="55" fill="#5c4033"/>`}
+ else if(kind==='p'){g=`<rect width="400" height="300" fill="${sky}"/><rect y="150" width="400" height="150" fill="#2aa3b8"/><path d="M0 150 C120 140 280 160 400 148 V170 H0Z" fill="#fff" opacity=".4"/><rect y="250" width="400" height="50" fill="#efe2cc"/><circle cx="70" cy="60" r="24" fill="#f2b33d"/><rect x="250" y="40" width="130" height="110" fill="#f7efe2"/><rect x="270" y="65" width="35" height="40" fill="#4b6584"/><rect x="320" y="65" width="35" height="40" fill="#4b6584"/>`}
+ else if(kind==='c'){g=`<rect width="400" height="300" fill="${w}"/><rect y="215" width="400" height="85" fill="${f}"/><rect x="20" y="40" width="360" height="60" fill="#fff" stroke="#d6d3d1"/><rect x="20" y="140" width="360" height="75" fill="#fff" stroke="#d6d3d1"/><rect x="20" y="132" width="360" height="10" fill="#57534e"/><rect x="150" y="105" width="60" height="27" fill="${sky}" opacity=".6"/>`}
+ else if(kind==='d'){g=`<rect width="400" height="300" fill="${w}"/><rect y="220" width="400" height="80" fill="${f}"/><rect x="250" y="50" width="100" height="110" fill="${sky}" stroke="#fff" stroke-width="8"/><rect x="40" y="130" width="180" height="40" rx="6" fill="#8d6e63"/><rect x="40" y="165" width="200" height="60" rx="8" fill="#fff"/><rect x="40" y="185" width="200" height="45" rx="6" fill="${sofa}"/>`}
+ else{g=`<rect width="400" height="300" fill="${w}"/><rect y="215" width="400" height="85" fill="${f}"/><rect x="230" y="40" width="130" height="140" fill="${sky}" stroke="#fff" stroke-width="10"/><rect x="30" y="160" width="170" height="60" rx="12" fill="${sofa}"/><rect x="30" y="140" width="170" height="35" rx="10" fill="${sofa}" opacity=".85"/><circle cx="60" cy="80" r="22" fill="#86a873"/><rect x="56" y="100" width="8" height="40" fill="#6d4c41"/>`}
+ return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">${g}</svg>`)}
+const gallery=s=>['f','s','c','d','p'].map((k,i)=>({kind:k,seed:s+i}));
+const src=ph=>ph.url||pic(ph.kind,ph.seed);
+
+/* ================== datos de ejemplo ================== */
+function seed(){
+ const P=(o)=>({id:uid(),ref:'LE-'+String(Math.floor(Math.random()*900)+100),published:true,status:'disponible',operation:'venta',desc:'',energy:'',extras:[],video:false,social:0,created:Date.now()-DAY*5,...o});
+ const props=[
+  P({title:'Ático con terraza y vistas al mar en La Antilla',type:'Ático',loc:'La Antilla',price:239000,area:88,beds:2,baths:2,extras:['terrace','sea','elevator','ac','pool'],energy:'C',desc:'Ático luminoso a 150 m de la playa, con terraza de 30 m² orientada al sur donde se ve el mar desde el salón. Dos dormitorios dobles con armarios empotrados, dos baños completos, cocina independiente equipada y aire acondicionado por conductos. Urbanización con piscina comunitaria y plaza de garaje opcional. Ideal como primera residencia o para disfrutar los veranos en familia, con todos los servicios a pie: supermercados, farmacia, chiringuitos y paseo marítimo.',photos:gallery(1),video:true,social:2,isNew:true}),
+  P({title:'Adosado con jardín en Islantilla',type:'Adosado',loc:'Islantilla',price:265000,area:132,beds:3,baths:2,extras:['garden','pool','garage'],energy:'',desc:'Adosado en residencial con piscina, cerca del campo de golf.',photos:gallery(7).slice(0,4)}),
+  P({title:'Piso céntrico en Lepe',type:'Piso',loc:'Lepe',price:118000,area:92,beds:3,baths:1,extras:['elevator'],energy:'E',desc:'',photos:gallery(13).slice(0,3),opp:true}),
+  P({title:'Apartamento frente al puerto de El Rompido',type:'Apartamento',loc:'El Rompido',price:189000,area:70,beds:2,baths:1,extras:['terrace','pool','sea'],energy:'D',desc:'Apartamento con terraza y vistas a la ría y a la Flecha del Rompido, en urbanización con piscina y zonas verdes. Dos dormitorios, baño completo y cocina americana. A cinco minutos andando del puerto deportivo y de los restaurantes del pueblo.',photos:gallery(19),social:1}),
+  P({title:'Apartamento en alquiler en Isla Cristina',type:'Apartamento',loc:'Isla Cristina',operation:'alquiler',price:750,area:65,beds:2,baths:1,extras:['ac'],energy:'F',desc:'Apartamento reformado cerca de la playa Central.',photos:gallery(25).slice(0,4)}),
+ ];
+ const C=(o)=>({id:uid(),source:'redes',status:'nuevo',contacts:0,last:null,dnc:false,notes:'',first:Date.now()-DAY*0.2,images:gallery(o.s).slice(0,3),...o});
+ const caps=[
+  C({title:'Piso con terraza, 3 dormitorios',loc:'Lepe',price:145000,first_price:150000,area:90,beds:3,phone:'600 000 001',name:'Carmen',desc:'Vendo piso en Lepe, 3 dormitorios, terraza. Llamar por las tardes.',s:31}),
+  C({title:'Adosado con piscina comunitaria',loc:'La Antilla',price:210000,area:120,beds:3,phone:'600 000 002',name:'Manuel',source:'wallapop',status:'contactado',contacts:1,last:Date.now()-DAY*4,first:Date.now()-DAY*6,s:37}),
+  C({title:'Ático junto a la playa',loc:'Islantilla',price:189000,first_price:199000,area:75,beds:2,phone:'600 000 003',name:'',desc:'Abstenerse agencias.',s:43}),
+  C({title:'Casa de pueblo para reformar',loc:'Cartaya',price:98000,area:110,beds:4,phone:'',name:'Rocío',source:'cartel',s:49}),
+  C({title:'Chalet con parcela',loc:'El Rompido',price:340000,area:180,beds:4,phone:'600 000 005',name:'Antonio',status:'visita',contacts:2,last:Date.now()-DAY*1,first:Date.now()-DAY*9,s:55}),
+ ];
+ const tpls=[
+  {id:'t1',name:'Primer contacto',body:'{saludo}, soy {agente} de {agencia}. He visto tu {tipo} en {zona} anunciado en {portal} por {precio}.\n\nTrabajamos a diario en {zona} y tenemos clientes buscando algo así. ¿Te vendría bien que te cuente en 5 minutos cómo podríamos ayudarte a venderlo antes y al mejor precio?\n\nSi prefieres venderlo por tu cuenta lo entiendo perfectamente y no te vuelvo a escribir. ¡Gracias!'},
+  {id:'t2',name:'Tengo comprador',body:'{saludo}, soy {agente} de {agencia}. Tenemos compradores buscando {tipo} de {habitaciones} habitaciones en {zona}, y tu anuncio ({precio}, {m2} m²) encaja muy bien.\n\n¿Te parece que hablemos para enseñárselo? Sin compromiso. Si no te interesa, dímelo y no insisto.'},
+  {id:'t3',name:'Valoración gratis',body:'{saludo}. Soy {agente}, de {agencia}. He visto tu {tipo} en {zona}. Te ofrezco una valoración gratuita con datos reales de la zona, para que sepas si {precio} es el precio adecuado.\n\n¿Te la preparo? Si no te interesa, no te molesto más.'},
+  {id:'t4',name:'Seguimiento',body:'{saludo}, soy {agente} de {agencia} otra vez. Te escribí hace unos días por tu {tipo} de {zona}. ¿Sigue a la venta? Si ya está vendido o prefieres que no te escriba, dímelo sin problema. ¡Un saludo!'},
+  {id:'t5',name:'Bajada de precio',body:'{saludo}, soy {agente} de {agencia}. He visto que has bajado el precio de tu {tipo} en {zona} a {precio}. Si quieres, te cuento cómo lo movemos en redes y con nuestros compradores para venderlo rápido. Sin compromiso; si no te interesa, no vuelvo a escribirte.'},
+ ];
+ return {props,caps,tpls,leads:[{id:uid(),name:'Laura',phone:'600 000 010',msg:'Me interesa el ático de La Antilla, ¿se puede ver el sábado?',prop:props[0].id,at:Date.now()-3600e3}],posts:[]};
+}
+const KEY='inmo-demo-v1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.props)S=seed();
+const blobs={};// fotos subidas en esta sesión (no se guardan)
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k==='url'&&String(v).startsWith('blob:')?undefined:v))}catch(e){}};
+const U={mode:'web',view:'home',pid:null,tab:'inicio',ctab:'radar',net:'instagram',filt:{op:'venta',loc:'',ph:false,fu:false}};
+try{Object.assign(U,JSON.parse(sessionStorage.getItem('inmo-ui')||'{}'))}catch(e){}
+const keepUI=()=>{try{sessionStorage.setItem('inmo-ui',JSON.stringify({mode:U.mode,tab:U.tab,ctab:U.ctab,net:U.net}))}catch(e){}};
+
+let toastT;function toast(t){clearTimeout(toastT);let e=$('.toast');if(!e){e=document.createElement('div');e.className='toast';e.setAttribute('role','status');document.body.append(e)}e.textContent=t;toastT=setTimeout(()=>e.remove(),2600)}
+const firstPhoto=p=>p.photos&&p.photos.length?src(p.photos[0]):pic('f',3);
+
+/* ================== asesor ================== */
+function advice(p){const feats=p.extras.length;const d=(p.desc||'').trim().length;const n=(p.photos||[]).length;
+ const it=[
+  [n>=8,n>=8?`${n} fotos`:`Solo ${n} foto${n===1?'':'s'}`,'Los anuncios con 8 o más fotos reciben muchas más visitas. Fotografía cada estancia, la fachada y las vistas.',22],
+  [d>=400,d>=400?'Descripción completa':`Descripción corta (${d} caracteres)`,'Cuenta la luz, la orientación, lo que hay cerca y para quién es ideal. Al menos 400 caracteres.',15],
+  [!!p.price,'Precio indicado','Los anuncios «a consultar» reciben menos contactos.',10],
+  [!!p.area,'Superficie','Indica los m² construidos.',8],
+  [!!p.energy,'Certificado energético','Es obligatorio mostrar la calificación energética en la publicidad. Si está en trámite, indícalo.',10],
+  [!!p.video,'Vídeo o recorrido','Un vídeo vertical sirve para la web y como reel en Instagram y TikTok.',8],
+  [feats>=3,'Características destacadas','Marca piscina, terraza, garaje… son lo primero que se filtra.',7],
+  [p.title.length>=25,'Título descriptivo','Ej.: «Ático con terraza y vistas al mar en La Antilla».',8],
+  [p.social>0,'Publicado en redes','Programa el lanzamiento en Instagram, Facebook y TikTok: es donde más se vende.',12]];
+ const tot=it.reduce((a,i)=>a+i[3],0),score=Math.round(it.filter(i=>i[0]).reduce((a,i)=>a+i[3],0)/tot*100);return{score,it}}
+const ringC=s=>s>=80?'var(--ok)':s>=55?'var(--sun)':'var(--acc)';
+const ring=(s,big)=>`<div class="ring ${big?'big':''}" style="--v:${s};--c:${ringC(s)}"><i>${s}</i></div>`;
+function comps(p){return [...S.props.filter(x=>x.id!==p.id&&x.loc===p.loc&&x.operation==='venta'&&x.price&&x.area),...S.caps.filter(c=>c.loc===p.loc&&c.price&&c.area)].map(x=>x.price/x.area)}
+
+/* ================== WEB PÚBLICA ================== */
+const heroArt=`<svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e3b4f"/><stop offset="1" stop-color="#15606e"/></linearGradient></defs><rect width="1440" height="720" fill="url(#sk)"/><circle cx="1140" cy="200" r="90" fill="#f2b33d" opacity=".95"/><path d="M0 470 C200 430 380 450 560 430 S900 400 1100 430 S1340 455 1440 440 V720 H0Z" fill="#1c8c8c" opacity=".9"/><path d="M0 540 C240 510 480 560 720 535 S1200 510 1440 540 V720 H0Z" fill="#f2e2c4" opacity=".35"/><path d="M0 600 C300 575 600 620 900 595 S1300 580 1440 600 V720 H0Z" fill="#f2e2c4" opacity=".55"/><rect width="1440" height="720" fill="url(#sk)" opacity=".35"/></svg>`;
+function pcard(p){const ppm=p.operation==='venta'&&p.price&&p.area?`<span class="ppm">${num(Math.round(p.price/p.area))} €/m²</span>`:'';
+ return `<button type="button" class="card" data-open="${p.id}"><div class="ph"><img src="${firstPhoto(p)}" alt="${esc(p.title)}" loading="lazy"><div class="bd">${p.isNew?'<span class="b n">Nuevo</span>':''}${p.opp?'<span class="b s">Oportunidad</span>':''}<span class="b">${p.operation==='venta'?'Venta':'Alquiler'}</span></div></div><div class="bo"><div class="price">${eur(p.price)}${p.operation==='alquiler'?'/mes':''}${ppm}</div><div style="font-weight:700">${esc(p.title)}</div><div class="muted small">📍 ${esc(p.loc)}</div><div class="facts">${p.beds!=null?`<span>🛏 ${p.beds} hab.</span>`:''}${p.baths?`<span>🛁 ${p.baths}</span>`:''}${p.area?`<span>📐 ${p.area} m²</span>`:''}${p.extras.includes('pool')?'<span>🏊 Piscina</span>':''}</div></div></button>`}
+function web(){const f=U.filt;
+ if(U.view==='prop')return webProp();
+ const list=S.props.filter(p=>p.published&&p.status==='disponible'&&(!f.op||p.operation===f.op)&&(!f.loc||p.loc===f.loc));
+ return `<section class="hero">${heroArt}<div class="in-h"><p style="font-size:13px;font-weight:800;color:var(--sun)">● Inmobiliaria en Lepe y la costa</p><h1>Casas junto al mar en <em>la Costa Occidental de Huelva</em></h1><p>Compra, venta y alquiler en Lepe, La Antilla, Islantilla, Isla Cristina, El Rompido y alrededores.</p></div></section>
+ <form class="search" id="search"><div class="chips">${[['venta','Comprar'],['alquiler','Alquilar']].map(([k,l])=>`<button type="button" class="chip ${f.op===k?'on':''}" data-op="${k}">${l}</button>`).join('')}</div><div class="two"><select class="in" id="sloc" aria-label="Localidad"><option value="">Todas las zonas</option>${LOCS.map(l=>`<option ${f.loc===l?'selected':''}>${l}</option>`).join('')}</select><button class="btn acc">Buscar</button></div></form>
+ <section class="sec"><div class="wrap"><h2>${list.length} inmueble${list.length===1?'':'s'} ${f.op==='alquiler'?'en alquiler':'en venta'}${f.loc?' en '+esc(f.loc):''}</h2>${list.length?`<div class="grid">${list.map(pcard).join('')}</div>`:'<div class="empty"><b>No hay inmuebles con esos filtros</b>Prueba con otra zona o da de alta uno en el panel.</div>'}</div></section>
+ <section class="sec" style="background:var(--pri);color:#fff"><div class="wrap" style="display:grid;gap:12px"><h2>¿Quieres vender tu vivienda?</h2><p style="margin:0;max-width:56ch">Te preparamos una valoración con datos reales de la zona y nos encargamos de las fotos, los anuncios, las redes y las visitas.</p><button type="button" class="btn acc" style="justify-self:start" data-sell>Solicitar valoración gratuita</button></div></section>
+ ${footer()}`}
+function footer(){return `<footer><div class="wrap" style="display:grid;gap:14px"><div><h3>Inmobiliaria de prueba</h3>Inmobiliaria local en la Costa Occidental de Huelva.</div><div>${LOCS.map(l=>`<span style="display:inline-block;margin:0 10px 6px 0">Inmobiliaria en ${l}</span>`).join('')}</div><div class="small" style="opacity:.8">Aviso legal · Privacidad · Cookies · Información al consumidor</div></div></footer>`}
+function webProp(){const p=S.props.find(x=>x.id===U.pid);if(!p){U.view='home';return web()}
+ const ppm=p.operation==='venta'&&p.price&&p.area?`<span class="ppm">${num(Math.round(p.price/p.area))} €/m²</span>`:'';
+ const ex=Object.fromEntries(EXTRAS);
+ return `<div class="wrap detail"><button type="button" class="btn light sm" data-back style="justify-self:start">← Volver</button>
+ <div class="gal" id="gal">${(p.photos.length?p.photos:[{kind:'f',seed:3}]).map((ph,i)=>`<img src="${src(ph)}" alt="Foto ${i+1}">`).join('')}</div>
+ <div class="small muted">Desliza para ver las ${p.photos.length} fotos</div>
+ <div class="chips"><span class="b n" style="position:static">${p.operation==='venta'?'Venta':'Alquiler'}</span><span class="b" style="position:static;border:1px solid var(--line)">Ref. ${p.ref}</span></div>
+ <h1 style="font-size:clamp(30px,6vw,44px)">${esc(p.title)}</h1><div class="muted">📍 ${esc(p.loc)} · ubicación aproximada</div>
+ <div class="price" style="font-size:36px">${eur(p.price)}${p.operation==='alquiler'?'/mes':''}${ppm}</div>
+ <div class="kf">${p.area?`<div><b>${p.area} m²</b>Construidos</div>`:''}${p.beds!=null?`<div><b>${p.beds}</b>Habitaciones</div>`:''}${p.baths?`<div><b>${p.baths}</b>Baños</div>`:''}<div><b>${esc(p.type)}</b>Tipo</div></div>
+ ${p.desc?`<section class="box"><h2 style="font-size:26px">Descripción</h2><p style="margin:0">${esc(p.desc)}</p></section>`:''}
+ ${p.extras.length?`<section class="box"><h2 style="font-size:26px">Características</h2><div class="chips">${p.extras.map(e=>`<span class="chip">${ex[e]}</span>`).join('')}</div></section>`:''}
+ ${p.operation==='venta'&&p.price?mortgage(p):''}
+ <section class="box"><h2 style="font-size:26px">Gastos e información legal</h2><div>Certificación energética: <b>${esc(p.energy||'en trámite')}</b></div><p class="small muted" style="margin:0">${p.operation==='venta'?'El precio no incluye impuestos (ITP o IVA y AJD) ni gastos de notaría, registro y gestoría.':'El precio no incluye fianza ni suministros salvo que se indique.'} Tienes a tu disposición la ficha informativa del inmueble (Decreto 218/2005 de la Junta de Andalucía).</p></section>
+ <form class="box" id="lead"><h2 style="font-size:26px">¿Te interesa?</h2><label class="f">Nombre<input class="in" id="ln" required autocomplete="name"></label><label class="f">Teléfono<input class="in" id="lp" required inputmode="tel" autocomplete="tel"></label><label class="f">Mensaje<textarea class="in" id="lm" rows="3">Hola, quiero más información sobre el inmueble ${p.ref}.</textarea></label><label style="display:flex;gap:10px;font-size:14px"><input type="checkbox" id="lc" required style="width:22px;height:22px">He leído y acepto la política de privacidad.</label><button class="btn acc">Solicitar información</button><p class="small muted" style="margin:0">En la demo, el mensaje llega al panel del agente (pestaña Inicio).</p></form></div>
+ <button type="button" class="fab" aria-label="WhatsApp" data-wapub="${p.id}"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2l-.4-.2z"/></svg></button>`}
+function mortgage(p){return `<section class="box" id="mort" data-price="${p.price}"><h2 style="font-size:26px">¿Cuánto pagarías al mes?</h2><div class="mort-o"><div><span class="small">Cuota mensual</span><b id="mq"></b></div><div><span class="small">Ahorro necesario</span><b id="ms"></b></div></div>
+ <label class="rng"><span>Entrada <em id="mdv"></em></span><input type="range" id="md" min="0" max="60" step="5" value="20"></label>
+ <label class="rng"><span>Plazo <em id="myv"></em></span><input type="range" id="my" min="5" max="40" value="30"></label>
+ <label class="rng"><span>Interés <em id="mrv"></em></span><input type="range" id="mr" min="0" max="7" step="0.05" value="3"></label>
+ <div class="chips"><button type="button" class="chip on" data-nb="0">Segunda mano</button><button type="button" class="chip" data-nb="1">Obra nueva</button></div>
+ <div class="bar" id="mbar"></div><div class="mort-o" id="mdet"></div><p class="small muted" style="margin:0">Simulación orientativa, no es una oferta de financiación. Andalucía: ITP general del 7% en segunda mano; IVA 10% + AJD 1,2% en obra nueva.</p></section>`}
+function calcMort(){const m=$('#mort');if(!m)return;const price=+m.dataset.price,d=+$('#md').value,y=+$('#my').value,r=+$('#mr').value,nb=m.querySelector('[data-nb="1"]').classList.contains('on');
+ const loan=price*(1-d/100),i=r/1200,n=y*12,q=i?loan*i/(1-(1+i)**-n):loan/n,tax=price*(nb?11.2:7)/100,fee=price*.015,int=q*n-loan;
+ $('#mq').textContent=eur(q);$('#ms').textContent=eur(price-loan+tax+fee);$('#mdv').textContent=`${d}% · ${eur(price-loan)}`;$('#myv').textContent=y+' años';$('#mrv').textContent=r.toFixed(2)+'%';
+ $('#mbar').innerHTML=`<i style="flex:${loan};background:var(--pri)"></i><i style="flex:${Math.max(int,0)};background:var(--sea)"></i><i style="flex:${price-loan+tax+fee};background:var(--sun)"></i>`;
+ $('#mdet').innerHTML=`<div style="background:var(--bg);color:var(--ink)"><span class="small">Préstamo</span><b style="color:light-dark(var(--pri),var(--sun))">${eur(loan)}</b></div><div><span class="small">Intereses</span><b>${eur(int)}</b></div><div><span class="small">${nb?'IVA + AJD':'ITP 7%'}</span><b>${eur(tax)}</b></div><div><span class="small">Notaría y registro ≈1,5%</span><b>${eur(fee)}</b></div>`}
+
+/* ================== PANEL ================== */
+const ICON={inicio:'<path d="M3 11l9-7 9 7v9H3z"/>',inm:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/>',add:'<path d="M12 5v14M5 12h14"/>',cap:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/>',redes:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/>'};
+const TABS=[['inicio','Inicio'],['inm','Inmuebles'],['add','Añadir'],['cap','Captar'],['redes','Redes']];
+const follow=c=>c.status==='contactado'&&c.last&&Date.now()-c.last>3*DAY;
+function panel(){let h='';
+ if(U.tab==='inicio')h=pInicio();else if(U.tab==='inm')h=U.pid?pEdit():pList();else if(U.tab==='add')h=pWizard();else if(U.tab==='cap')h=pCap();else h=pRedes();
+ const dot={cap:S.caps.some(c=>follow(c)||(c.status==='nuevo'&&Date.now()-c.first<DAY)),inicio:S.leads.some(l=>!l.read)};
+ return h+`<nav class="tabbar" aria-label="Panel">${TABS.map(([k,l])=>`<button type="button" data-tab="${k}" class="${U.tab===k?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}${dot[k]?'<span class="dot"></span>':''}</button>`).join('')}</nav>`}
+function pInicio(){const newC=S.caps.filter(c=>c.status==='nuevo'&&Date.now()-c.first<DAY),fu=S.caps.filter(follow);
+ const worst=S.props.map(p=>({p,a:advice(p)})).sort((a,b)=>a.a.score-b.a.score).slice(0,3);
+ const alerts=[...S.leads.map(l=>({t:`📩 ${esc(l.name)} pregunta por ${esc((S.props.find(p=>p.id===l.prop)||{}).ref||'un inmueble')}`,s:esc(l.msg)+(l.phone?' · '+esc(l.phone):''),go:'inm',id:l.prop,read:l.read})),...fu.map(c=>({t:`⏰ Toca seguimiento en ${esc(c.loc)}`,s:esc(c.title)+' · sin respuesta desde el primer WhatsApp',go:'cap',cid:c.id})),...newC.map(c=>({t:`📲 Particular para captar en ${esc(c.loc)}`,s:esc(c.title)+' · '+eur(c.price),go:'cap',cid:c.id}))];
+ return `<div class="ptop"><h1>Buenos días, ${AGENT} 👋</h1></div><div class="pbody">
+ <div class="kpis"><button type="button" class="kpi hl" data-tab="inm"><b>${S.props.filter(p=>p.published).length}</b><span>Publicados en la web</span></button><button type="button" class="kpi" data-tab="cap"><b>${newC.length}</b><span>Pisos nuevos para captar</span></button><button type="button" class="kpi ${fu.length?'w':''}" data-tab="cap"><b>${fu.length}</b><span>Toca seguimiento</span></button><button type="button" class="kpi"><b>${S.leads.length}</b><span>Contactos de la web</span></button></div>
+ <section class="box"><h2 style="font-size:24px">Avisos</h2><div class="list">${alerts.length?alerts.map(a=>`<button type="button" class="row" data-go="${a.go}" data-id="${a.id||''}" data-cid="${a.cid||''}"><div class="g"><span class="t">${a.t}</span><span class="s">${a.s}</span></div><span>›</span></button>`).join(''):'<p class="muted" style="margin:0">Todo al día.</p>'}</div></section>
+ <section class="box"><h2 style="font-size:24px">Tu asesor recomienda mejorar</h2><div class="list">${worst.map(({p,a})=>`<button type="button" class="row" data-edit="${p.id}">${ring(a.score)}<div class="g"><span class="t">${esc(p.title)}</span><span class="s">${esc(a.it.find(i=>!i[0])?.[1]||'¡Completo!')}</span></div><span>›</span></button>`).join('')}</div></section></div>`}
+function pList(){return `<div class="ptop"><h1>Inmuebles</h1><button type="button" class="btn acc sm" data-tab="add">+ Añadir</button></div><div class="pbody"><div class="list">${S.props.map(p=>{const a=advice(p);return `<button type="button" class="row" data-edit="${p.id}"><img src="${firstPhoto(p)}" alt=""><div class="g"><span class="t">${esc(p.title)}</span><span class="s">${p.ref} · ${eur(p.price)} · ${p.published?'🟢 Publicado':'⚪ Borrador'}</span></div>${ring(a.score)}</button>`}).join('')}</div></div>`}
+function pEdit(){const p=S.props.find(x=>x.id===U.pid);if(!p){U.pid=null;return pList()}const a=advice(p),todo=a.it.filter(i=>!i[0]),ok=a.it.filter(i=>i[0]);
+ const c=comps(p),ppm=p.price&&p.area?p.price/p.area:null;let g='<p class="small muted" style="margin:0">Aún no hay al menos 3 comparables reales con precio y m² en esta zona. Se calcula con tu cartera y los pisos del radar de captación.</p>';
+ if(p.operation==='venta'&&ppm&&c.length>=3){const med=[...c].sort((x,y)=>x-y)[Math.floor(c.length/2)],mn=Math.min(...c,ppm),mx=Math.max(...c,ppm),pos=v=>((v-mn)/(mx-mn||1))*100,dif=Math.round((ppm-med)/med*100);
+  g=`<p class="small" style="margin:0">Este: <b>${num(Math.round(ppm))} €/m²</b> · mediana de ${c.length} comparables en ${esc(p.loc)}: <b>${num(Math.round(med))} €/m²</b> (${dif>0?'+':''}${dif}%)</p><div class="gauge"><i class="a" style="left:${pos(med)}%"></i><i style="left:${pos(ppm)}%"></i></div><div class="small muted" style="display:flex;justify-content:space-between"><span>${num(Math.round(mn))}</span><span>⚪ zona · ▮ este</span><span>${num(Math.round(mx))}</span></div>`}
+ return `<div class="ptop"><button type="button" class="x0" data-back-list aria-label="Volver">‹</button><h1 style="font-size:18px">${p.ref} · ${esc(p.title)}</h1></div><div class="pbody">
+ <section class="box"><div style="display:flex;gap:14px;align-items:center">${ring(a.score,true)}<div><h2 style="font-size:24px">Tu asesor del anuncio</h2><div class="small muted">${a.score>=80?'¡Muy completo! Ahora muévelo en redes.':`Te faltan ${todo.length} detalles para que rinda al máximo.`}</div></div></div>
+ <ul class="adv">${todo.slice(0,3).map(i=>`<li class="no"><span class="ic">!</span><div><b>${esc(i[1])}</b><div class="small muted">${esc(i[2])}</div></div></li>`).join('')}</ul>
+ <details><summary class="small">${todo.length>3?`Ver ${todo.length-3} consejos más y lo que ya está bien`:'Ver lo que ya está bien'}</summary><ul class="adv" style="margin-top:8px">${[...todo.slice(3),...ok].map(i=>`<li class="${i[0]?'ok':'no'}"><span class="ic">${i[0]?'✓':'!'}</span><div><b>${esc(i[1])}</b>${i[0]?'':`<div class="small muted">${esc(i[2])}</div>`}</div></li>`).join('')}</ul></details>
+ <div><b>Precio por m² frente a la zona</b>${g}</div></section>
+ <section class="box"><h2 style="font-size:22px">Fotos (${p.photos.length})</h2><div class="cam"><label class="m">📷 Hacer foto<input type="file" accept="image/*" capture="environment" data-addph="${p.id}"></label><label>🖼 De la galería<input type="file" accept="image/*" multiple data-addph="${p.id}"></label></div><div class="th">${p.photos.map((ph,i)=>`<div><img src="${src(ph)}" alt=""><button type="button" class="st ${i===0?'on':''}" data-main="${i}" aria-label="Portada">★</button><button type="button" class="x" data-delph="${i}" aria-label="Quitar">✕</button>${i===0?'<em>Portada</em>':''}</div>`).join('')}</div></section>
+ <form class="box" id="edit"><h2 style="font-size:22px">Datos</h2><label class="f">Título<input class="in" id="e-title" value="${esc(p.title)}"></label><div class="two"><label class="f">Precio (€)<input class="in" id="e-price" inputmode="numeric" value="${p.price||''}"></label><label class="f">m²<input class="in" id="e-area" inputmode="numeric" value="${p.area||''}"></label></div>
+ <label class="f">Certificado energético<select class="in" id="e-energy"><option value="">Sin indicar</option>${ENERGY.map(e=>`<option ${p.energy===e?'selected':''}>${e}</option>`).join('')}</select></label>
+ <label class="f">Descripción <textarea class="in" id="e-desc" rows="5" placeholder="Luz, orientación, qué hay cerca, para quién es ideal…">${esc(p.desc)}</textarea></label>
+ <div class="chips">${EXTRAS.map(([k,l])=>`<button type="button" class="chip ${p.extras.includes(k)?'on':''}" data-ex="${k}">${l}</button>`).join('')}</div>
+ <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="e-video" ${p.video?'checked':''} style="width:22px;height:22px">Tiene vídeo o recorrido</label>
+ <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="e-pub" ${p.published?'checked':''} style="width:22px;height:22px">Publicado en la web</label>
+ <button class="btn acc">Guardar cambios</button></form>
+ <button type="button" class="btn" data-social="${p.id}">📣 Preparar publicaciones para redes</button>
+ <button type="button" class="btn light" data-view="${p.id}">👀 Ver en la web</button></div>`}
+
+/* --- alta rápida --- */
+let W=null;const newW=()=>({step:0,pics:[],op:'venta',type:'',loc:'',price:'',area:'',beds:2,baths:1,extras:[],energy:'',title:'',desc:'',pub:true});
+function pWizard(){W=W||newW();const s=W.step,L=['Fotos','Lo básico','Detalles','Revisar'];
+ const sug=[W.type||'Inmueble',W.beds?`de ${W.beds} hab.`:'',W.extras.includes('sea')?'con vistas al mar':W.extras.includes('pool')?'con piscina':W.extras.includes('terrace')?'con terraza':'',W.loc?'en '+W.loc:''].filter(Boolean).join(' ');
+ const can=[W.pics.length>0,!!W.type&&!!W.loc,true,true][s];let b='';
+ if(s===0)b=`<section class="box"><h2 style="font-size:26px">📸 Fotos del inmueble</h2><p class="small muted" style="margin:0">En horizontal, con luz natural y desde las esquinas. La primera es la portada (toca ★ para cambiarla).</p><div class="cam"><label class="m">📷 Hacer fotos<input type="file" accept="image/*" capture="environment" data-wpic></label><label>🖼 Elegir de la galería<input type="file" accept="image/*" multiple data-wpic></label></div>${W.pics.length?`<div class="small"><b>${W.pics.length}</b> fotos ${W.pics.length<8?'· <span class="muted">con 8 o más tendrás muchas más visitas</span>':'· ¡Perfecto!'}</div><div class="th">${W.pics.map((u,i)=>`<div><img src="${u}" alt=""><button type="button" class="st ${i===0?'on':''}" data-wmain="${i}" aria-label="Portada">★</button><button type="button" class="x" data-wdel="${i}" aria-label="Quitar">✕</button>${i===0?'<em>Portada</em>':''}</div>`).join('')}</div>`:''}<button type="button" class="btn light sm" data-wsample style="justify-self:start">Sin fotos a mano: usar fotos de ejemplo</button></section>`;
+ if(s===1)b=`<section class="box"><h2 style="font-size:26px">🏠 Lo básico</h2><div class="chips">${[['venta','Venta'],['alquiler','Alquiler']].map(([k,l])=>`<button type="button" class="chip ${W.op===k?'on':''}" data-w="op" data-v="${k}">${l}</button>`).join('')}</div><b class="small">Tipo</b><div class="chips">${TYPES.map(t=>`<button type="button" class="chip ${W.type===t?'on':''}" data-w="type" data-v="${t}">${t}</button>`).join('')}</div><b class="small">Zona</b><div class="chips">${LOCS.map(t=>`<button type="button" class="chip ${W.loc===t?'on':''}" data-w="loc" data-v="${t}">${t}</button>`).join('')}</div><label class="f">Precio (€${W.op==='alquiler'?' al mes':''})<input class="in big" id="w-price" inputmode="numeric" value="${W.price}" placeholder="Vacío = a consultar"></label><div class="two"><div><b class="small">Habitaciones</b><div class="stepper"><button type="button" data-st="beds" data-d="-1">−</button><b>${W.beds}</b><button type="button" data-st="beds" data-d="1">+</button></div></div><div><b class="small">Baños</b><div class="stepper"><button type="button" data-st="baths" data-d="-1">−</button><b>${W.baths}</b><button type="button" data-st="baths" data-d="1">+</button></div></div></div><label class="f">Metros construidos<input class="in big" id="w-area" inputmode="numeric" value="${W.area}" placeholder="m²"></label></section>`;
+ if(s===2)b=`<section class="box"><h2 style="font-size:26px">✨ Lo que lo hace especial</h2><div class="chips">${EXTRAS.map(([k,l])=>`<button type="button" class="chip ${W.extras.includes(k)?'on':''}" data-wex="${k}">${l}</button>`).join('')}</div><b class="small">Certificado energético (obligatorio en el anuncio)</b><div class="chips">${ENERGY.map(k=>`<button type="button" class="chip ${W.energy===k?'on':''}" data-w="energy" data-v="${k}">${k}</button>`).join('')}</div><p class="small muted" style="margin:0">En la app real también puedes tocar «Estoy en el inmueble» para guardar la ubicación con el GPS del móvil.</p></section>`;
+ if(s===3)b=`<section class="box"><h2 style="font-size:26px">✅ Revisar y guardar</h2>${W.pics[0]?`<img src="${W.pics[0]}" alt="" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%">`:''}<label class="f">Título<input class="in" id="w-title" value="${esc(W.title)}" placeholder="${esc(sug)}"></label>${W.title?'':`<div class="small muted">Si lo dejas vacío usaremos: «${esc(sug)}»</div>`}<label class="f">Descripción (puedes completarla después)<textarea class="in" id="w-desc" rows="4">${esc(W.desc)}</textarea></label><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="w-pub" ${W.pub?'checked':''} style="width:22px;height:22px">Publicarlo ya en la web</label></section>`;
+ W._sug=sug;
+ return `<div class="ptop"><h1>Añadir inmueble</h1></div><div class="pbody" style="padding-bottom:180px"><div class="steps">${L.map((l,i)=>`<span class="${i<=s?'on':''}"></span>`).join('')}</div><div class="small muted">Paso ${s+1} de 4 · ${L[s]}</div>${b}</div><div class="wbar">${s>0?'<button type="button" class="btn light" data-wprev>Atrás</button>':''}<button type="button" class="btn acc" data-wnext ${can?'':'disabled'}>${s<3?'Siguiente':'Guardar anuncio'}</button></div>`}
+
+/* --- captación --- */
+const NOAG=/abst[eé]n|sin agencias|no agencias/i;
+const guessT=t=>{t=(t||'').toLowerCase();for(const k of['ático','dúplex','chalet','adosado','apartamento','casa','piso'])if(t.includes(k))return k;return 'vivienda'};
+const SRC={redes:'redes sociales',wallapop:'Wallapop',cartel:'un cartel',portal:'un portal',otro:'internet'};
+function fill(body,c){const n=(c.name||'').split(' ')[0];const v={saludo:n?'Hola '+n:'Hola',agente:AGENT,agencia:AGENCY,tipo:guessT(c.title),zona:c.loc,portal:SRC[c.source]||'internet',precio:eur(c.price),habitaciones:c.beds??'varias',m2:c.area??'—'};return body.replace(/\{(\w+)\}/g,(m,k)=>v[k]??m)}
+function pCap(){const f=U.filt,isN=c=>c.status==='nuevo'&&Date.now()-c.first<DAY;
+ const list=S.caps.filter(c=>c.status!=='descartado'&&(!f.ph||c.phone)&&(!f.fu||follow(c))).sort((a,b)=>(isN(b)-isN(a))||(follow(b)-follow(a))||b.first-a.first);
+ let body='';
+ if(U.ctab==='radar')body=`<div class="chips row"><button type="button" class="chip ${f.ph?'on':''}" data-cf="ph">📞 Con teléfono</button><button type="button" class="chip ${f.fu?'on':''}" data-cf="fu">⏰ Seguimiento</button></div>${list.length?`<div class="grid">${list.map(c=>{const drop=c.first_price&&c.price<c.first_price?Math.round((c.first_price-c.price)/c.first_price*100):0,st=STC[c.status];return `<article class="ccard"><button type="button" class="ph" data-cdet="${c.id}" style="border:0;padding:0"><img src="${src(c.images[0])}" alt=""><span class="bd">${isN(c)?'<span class="b n">Nuevo</span>':''}${follow(c)?'<span class="b s">⏰ Seguimiento</span>':''}${drop?`<span class="b s">−${drop}%</span>`:''}${NOAG.test(c.desc||'')?'<span class="b d">No agencias</span>':''}</span></button><div class="bo"><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="price" style="font-size:22px">${eur(c.price)}</span>${c.area?`<span class="small muted">${num(Math.round(c.price/c.area))} €/m²</span>`:''}<span class="st" style="background:${st[2]}22;color:${st[2]}">${st[1]}</span></div><b>${esc(c.title)}</b><div class="small muted">📍 ${esc(c.loc)}${c.beds?` · ${c.beds} hab.`:''}${c.area?` · ${c.area} m²`:''}</div>${c.phone?`<div class="tel"><b>${esc(c.phone)}</b><span class="small muted">${esc(c.name||'Particular')}</span></div>`:'<div class="tel"><span class="small muted">Sin teléfono · contacta desde el anuncio</span></div>'}${c.phone&&!c.dnc?`<button type="button" class="btn wa" data-wa="${c.id}">💬 ${c.contacts?`Escribir otra vez (${c.contacts})`:'WhatsApp'}</button>`:''}<div class="small muted" style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:6px"><span>${SRC[c.source]||c.source}</span><span>${c.last?'Contactado hace '+Math.max(1,Math.round((Date.now()-c.last)/DAY))+' d':'Visto hoy'}</span></div></div></article>`}).join('')}</div>`:'<div class="empty"><b>Nada en esta vista</b>Quita los filtros o añade un piso visto en redes.</div>'}`;
+ if(U.ctab==='embudo')body=`<div class="kb">${CST.slice(0,5).map(([k,l,col],ci)=>{const cs=S.caps.filter(c=>c.status===k);return `<div class="col"><h3><i style="background:${col}"></i>${l}<span>${cs.length}</span></h3>${cs.map(c=>`<div class="mini"><button type="button" data-cdet="${c.id}" style="all:unset;cursor:pointer;display:grid"><b>${eur(c.price)}</b><span>${esc(c.title)}</span><span class="muted" style="font-size:12px">${esc(c.loc)}${c.phone?' · '+esc(c.phone):''}</span></button><div class="mv">${ci>0?`<button type="button" data-mv="${c.id}" data-to="${CST[ci-1][0]}">‹</button>`:''}${c.phone&&!c.dnc?`<button type="button" data-wa="${c.id}" style="background:var(--wa);border-color:var(--wa);color:#06301a">WhatsApp</button>`:''}${ci<4?`<button type="button" data-mv="${c.id}" data-to="${CST[ci+1][0]}">${CST[ci+1][1]} ›</button>`:''}</div></div>`).join('')}</div>`}).join('')}</div><p class="small muted" style="margin:0">Desliza a los lados para ver todas las columnas.</p>`;
+ if(U.ctab==='mensajes')body=`<p class="small muted" style="margin:0">Se rellenan solas: {saludo} {agente} {agencia} {tipo} {zona} {portal} {precio} {habitaciones} {m2}. Termina siempre ofreciendo no volver a escribir.</p>${S.tpls.map(t=>`<div class="box"><input class="in" id="tn-${t.id}" value="${esc(t.name)}" style="font-weight:800"><textarea class="in" id="tb-${t.id}" rows="6">${esc(t.body)}</textarea><details><summary class="small">Vista previa</summary><div class="chat" style="margin-top:8px"><div class="bub">${esc(fill(t.body,S.caps[0]||{}))}</div></div></details><div style="display:flex;gap:8px"><button type="button" class="btn sm" data-tsave="${t.id}">Guardar</button><button type="button" class="btn light sm" data-tdel="${t.id}">Borrar</button></div></div>`).join('')}<button type="button" class="btn light" data-tnew>+ Nueva plantilla</button>`;
+ const k={n:S.caps.filter(isN).length,p:S.caps.filter(c=>c.status==='nuevo'&&c.phone).length,f:S.caps.filter(follow).length,c:S.caps.filter(c=>c.status==='captado').length};
+ return `<div class="ptop"><h1>Captación de pisos</h1></div><div class="pbody"><div class="kpis"><button type="button" class="kpi hl" data-ck="n"><b>${k.n}</b><span>Nuevos hoy</span></button><button type="button" class="kpi" data-ck="p"><b>${k.p}</b><span>Con teléfono por contactar</span></button><button type="button" class="kpi ${k.f?'w':''}" data-ck="f"><b>${k.f}</b><span>Toca seguimiento</span></button><button type="button" class="kpi" data-ck="c"><b>${k.c}</b><span>Captados</span></button></div>
+ <div class="seg" role="tablist">${[['radar','📡 Radar'],['embudo','🧲 Embudo'],['mensajes','💬 Mensajes']].map(([a,l])=>`<button type="button" role="tab" aria-selected="${U.ctab===a}" class="${U.ctab===a?'on':''}" data-ctab="${a}">${l}</button>`).join('')}</div>${body}</div>${U.ctab!=='mensajes'?'<button type="button" class="capfab" data-cadd>+ Añadir piso</button>':''}`}
+
+/* --- redes --- */
+const SLOTS={instagram:{days:[2,3,4,6],times:['13:30','20:30']},facebook:{days:[3,5,7],times:['13:00','19:30']},tiktok:{days:[2,4,6],times:['21:00']}};
+const DN=['L','M','X','J','V','S','D'];
+function recs(net){const out=[];const has=(p,a)=>S.posts.some(x=>x.pid===p.id&&x.net===net&&x.angle===a);
+ for(const p of S.props.filter(p=>p.published)){
+  if(p.isNew&&!has(p,'nuevo'))out.push({p,angle:'nuevo',pr:1,t:'🆕 Recién llegado sin publicar',w:'Los primeros días son los de más interés: preséntalo con un carrusel.'});
+  if(p.opp&&!has(p,'oportunidad'))out.push({p,angle:'oportunidad',pr:1,t:'💥 Oportunidad',w:'Por debajo de la zona: destácalo como oportunidad.'});
+  if(p.video&&net!=='facebook'&&!has(p,'reel'))out.push({p,angle:'reel',pr:2,t:'🎬 Tiene vídeo y no hay reel',w:'Los reels y TikToks son lo que más alcance da.'});
+  if(!p.social&&!p.isNew&&!has(p,'recordatorio'))out.push({p,angle:'recordatorio',pr:2,t:'⏳ Hace tiempo que no sale en redes',w:'Recuérdalo con otra foto y un detalle nuevo.'});
+ }return out.sort((a,b)=>a.pr-b.pr)}
+function caption(p,angle,net){const ex=Object.fromEntries(EXTRAS);const lead={nuevo:'🆕 ¡Recién llegado!',oportunidad:'💥 Oportunidad en '+p.loc,reel:'🎬 Te lo enseñamos por dentro',recordatorio:'🏡 Sigue disponible'}[angle]||'🏡';
+ const f=[p.beds!=null&&`🛏 ${p.beds} hab.`,p.baths&&`🛁 ${p.baths} baños`,p.area&&`📐 ${p.area} m²`,...p.extras.slice(0,3).map(e=>ex[e])].filter(Boolean).join(' · ');
+ return `${lead}\n${p.title}\n\n${f}\n💶 ${eur(p.price)}${p.operation==='alquiler'?'/mes':''}\n\n📩 Escríbenos por WhatsApp o pide información en la web (Ref. ${p.ref}).${net==='facebook'?'':'\n\n#'+p.loc.replace(/\s/g,'')+' #costadehuelva #inmobiliaria #casasenventa #playa'}`}
+function nextSlot(net,from=Date.now()){const s=SLOTS[net];for(let d=0;d<14;d++){const day=new Date(from+d*DAY);const wd=(day.getDay()+6)%7+1;if(!s.days.includes(wd))continue;for(const t of s.times){const[h,m]=t.split(':');const x=new Date(day);x.setHours(+h,+m,0,0);if(x.getTime()>from&&!S.posts.some(p=>p.net===net&&Math.abs(p.at-x.getTime())<60e3))return x.getTime()}}return from+DAY}
+function pRedes(){const net=U.net,s=SLOTS[net],today=new Date();today.setHours(0,0,0,0);const mon=today.getTime()-((today.getDay()+6)%7)*DAY;const rs=recs(net);
+ const week=[0,1,2,3,4,5,6].map(i=>{const d=mon+i*DAY,wd=i+1,posts=S.posts.filter(p=>p.net===net&&p.at>=d&&p.at<d+DAY);return `<div class="day ${d===today.getTime()?'today':''}"><b>${DN[i]} ${new Date(d).getDate()}</b>${posts.map(p=>`<span class="sl p">✓ ${new Date(p.at).toTimeString().slice(0,5)}</span>`).join('')}${s.days.includes(wd)&&!posts.length?s.times.map(t=>`<span class="sl r">${t}</span>`).join(''):''}</div>`}).join('');
+ const done=S.posts.filter(p=>p.net===net&&p.at>=mon&&p.at<mon+7*DAY).length,target=s.days.length;
+ return `<div class="ptop"><h1>Redes sociales</h1></div><div class="pbody"><div class="net">${['instagram','facebook','tiktok'].map(n=>`<button type="button" class="${n} ${net===n?'on':''}" data-net="${n}">${{instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok'}[n]}</button>`).join('')}</div>
+ <section class="box"><div style="display:flex;gap:14px;align-items:center">${ring(Math.min(100,Math.round(done/target*100)),true).replace(/<i>\d+<\/i>/,`<i>${done}/${target}</i>`)}<div><h2 style="font-size:24px">Tu community manager</h2><div class="small muted">Objetivo: ${target} publicaciones esta semana. Mejores horas: ${s.times.join(' y ')}.</div></div></div><div class="week">${week}</div><div class="small muted">🟡 hora recomendada · 🟢 programada</div></section>
+ <h2 style="font-size:24px">Te recomiendo publicar</h2>${rs.length?rs.slice(0,6).map((r,i)=>`<div class="rec ${r.pr===1?'p1':''}"><img src="${firstPhoto(r.p)}" alt=""><div><b>${r.t}</b><div class="small">${esc(r.p.title)}</div><div class="small muted">${r.w}</div><div class="small" style="margin-top:4px">📅 ${new Date(nextSlot(net)).toLocaleString('es-ES',{weekday:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}</div><div class="a"><button type="button" class="btn acc sm" data-prog="${i}">Programar</button><button type="button" class="btn light sm" data-prev="${i}">Ver texto</button></div></div></div>`).join(''):'<div class="empty"><b>¡Todo al día en esta red!</b>Cuando haya novedades (bajadas, pisos nuevos, vídeos) te las propondré aquí.</div>'}
+ ${S.posts.filter(p=>p.net===net).length?`<section class="box"><h2 style="font-size:22px">Programadas</h2><div class="list">${S.posts.filter(p=>p.net===net).sort((a,b)=>a.at-b.at).map(p=>`<div class="row"><div class="g"><span class="t">${esc((S.props.find(x=>x.id===p.pid)||{}).title||'')}</span><span class="s">${new Date(p.at).toLocaleString('es-ES',{weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})} · ${p.angle}</span></div></div>`).join('')}</div><p class="small muted" style="margin:0">En la app real se publican solas en Instagram y Facebook a su hora; TikTok te avisa por WhatsApp con el texto listo.</p></section>`:''}</div>`}
+
+/* ================== render y modales ================== */
+function render(){document.querySelectorAll('.mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===U.mode));
+ const app=$('#app');app.innerHTML=U.mode==='web'?web():panel();if(U.mode==='web'&&U.view==='prop')calcMort();keepUI()}
+function modal(title,html){$('#layer').innerHTML=`<div class="ov" data-ovc><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mh"><h3>${esc(title)}</h3><button type="button" class="x0" data-close aria-label="Cerrar">✕</button></div>${html}</div></div>`}
+const close=()=>{$('#layer').innerHTML=''};
+function waModal(c){const t0=(c.contacts?S.tpls.find(t=>/seguim/i.test(t.name)):null)||S.tpls[0];if(!t0)return toast('Crea una plantilla primero');
+ modal(`WhatsApp a ${c.name||'propietario'} · ${c.phone}`,`${NOAG.test(c.desc||'')?'<div class="box" style="background:rgb(229 83 61/10%);border-color:var(--acc)">El anuncio dice que no quiere agencias. Respétalo salvo que tengas otro motivo.</div>':''}<div class="chips row">${S.tpls.map(t=>`<button type="button" class="chip ${t.id===t0.id?'on':''}" data-tpl="${t.id}">${esc(t.name)}</button>`).join('')}</div><div class="chat"><div class="bub" id="bub">${esc(fill(t0.body,c))}</div></div><a class="btn wa" id="waGo" target="_blank" rel="noopener" data-c="${c.id}" data-t="${t0.id}">💬 Abrir WhatsApp</a><p class="small muted" style="margin:0">En la demo se abre WhatsApp para que elijas tú el contacto (los teléfonos son de ejemplo). En la app real se abre directamente el chat del propietario. Al tocar el botón se apunta en el embudo y te recordamos el seguimiento en 3 días.</p><details><summary class="small">✏️ Retocar el mensaje</summary><textarea class="in" id="watxt" rows="7" style="margin-top:8px">${esc(fill(t0.body,c))}</textarea></details>`);
+ setWa()}
+function setWa(){const a=$('#waGo');if(!a)return;a.href='https://wa.me/?text='+encodeURIComponent($('#watxt').value)}
+function capDetail(c){modal(c.title,`<div class="th">${c.images.map(i=>`<div><img src="${src(i)}" alt=""></div>`).join('')}</div><div><span class="price" style="font-size:24px">${eur(c.price)}</span> <span class="small muted">${esc(c.loc)}${c.beds?` · ${c.beds} hab.`:''}${c.area?` · ${c.area} m²`:''}</span></div>${c.desc?`<p class="small" style="background:var(--bg);padding:10px;border-radius:12px;margin:0">${esc(c.desc)}</p>`:''}<b class="small">Estado</b><div class="chips">${CST.map(([k,l])=>`<button type="button" class="chip ${c.status===k?'on':''}" data-cst="${k}" data-c="${c.id}">${l}</button>`).join('')}</div><label class="f">Notas de la conversación<textarea class="in" id="cnotes" rows="3" placeholder="Qué te ha dicho, cuándo volver a llamar…">${esc(c.notes)}</textarea></label><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn light sm" data-cnote="${c.id}">Guardar notas</button>${c.phone&&!c.dnc?`<button type="button" class="btn wa sm" data-wa="${c.id}">💬 WhatsApp</button>`:''}</div><button type="button" class="btn acc" data-conv="${c.id}">🏡 ¡Captado! Crear la ficha del inmueble</button><button type="button" class="btn light sm" data-dnc="${c.id}">${c.dnc?'Permitir volver a contactar':'Pidió no contactar'}</button>`)}
+function addCapModal(){modal('Añadir piso para captar',`<form id="capf" style="display:grid;gap:10px"><label class="f">Pega el texto del anuncio (opcional)<textarea class="in" id="cpaste" rows="3" placeholder="Ej.: Vendo piso en Lepe 3 hab 90 m2 145.000 € llamar al 600 000 000"></textarea></label><label class="f">Título<input class="in" id="ct" required></label><div class="two"><label class="f">Teléfono<input class="in" id="cph" inputmode="tel"></label><label class="f">Nombre<input class="in" id="cnm"></label></div><div class="two"><label class="f">Precio (€)<input class="in" id="cpr" inputmode="numeric"></label><label class="f">m²<input class="in" id="cm2" inputmode="numeric"></label></div><div class="two"><label class="f">Habitaciones<input class="in" id="cbd" inputmode="numeric"></label><label class="f">Zona<select class="in" id="clc">${LOCS.map(l=>`<option>${l}</option>`).join('')}</select></label></div><label class="f">Dónde lo viste<select class="in" id="csr"><option value="redes">Redes sociales</option><option value="wallapop">Wallapop</option><option value="cartel">Cartel en la calle</option><option value="portal">Otro portal</option></select></label><button class="btn acc">Añadir al radar</button></form>`)}
+function parsePaste(t){const set=(id,v)=>{const e=$('#'+id);if(e&&v&&!e.value)e.value=v};
+ set('cpr',t.match(/(\d{1,3}(?:[.\s]\d{3})+|\d{4,7})\s?(?:€|euros?)/i)?.[1]?.replace(/\D/g,''));set('cm2',t.match(/(\d{2,4})\s?(?:m2|m²|metros)/i)?.[1]);set('cbd',t.match(/(\d)\s?(?:hab|dorm)/i)?.[1]);set('cph',t.match(/[6789](?:[\s.-]?\d){8}/)?.[0]);set('ct',t.split('\n').find(x=>x.trim().length>8)?.trim().slice(0,100));const l=LOCS.find(l=>t.toLowerCase().includes(l.toLowerCase()));if(l)$('#clc').value=l}
+function readFiles(files){return Array.from(files).filter(f=>f.type.startsWith('image/')).slice(0,30).map(f=>URL.createObjectURL(f))}
+
+/* ================== eventos ================== */
+document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-ovc]');if(!t)return;const d=t.dataset;
+ if(d.ovc!==undefined&&e.target===t)return close();
+ if(d.close!==undefined)return close();
+ if(d.m){U.mode=d.m;U.view='home';U.pid=null;scrollTo(0,0);return render()}
+ if(t.id==='reset'){try{localStorage.removeItem(KEY)}catch(x){}S=seed();W=null;U.pid=null;render();return toast('Demo reiniciada')}
+ /* web */
+ if(d.op){U.filt.op=d.op;return render()}
+ if(d.open){U.view='prop';U.pid=d.open;scrollTo(0,0);return render()}
+ if(d.back!==undefined){U.view='home';U.pid=null;return render()}
+ if(d.nb!==undefined){t.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===t));return calcMort()}
+ if(d.sell!==undefined)return toast('En la app real abre el formulario de valoración');
+ if(d.wapub){const p=S.props.find(x=>x.id===d.wapub);window.open?.('https://wa.me/?text='+encodeURIComponent(`Hola, me interesa ${p.title} (Ref. ${p.ref})`),'_blank');return}
+ /* panel nav */
+ if(d.tab){U.tab=d.tab;U.pid=null;scrollTo(0,0);return render()}
+ if(d.edit){U.tab='inm';U.pid=d.edit;scrollTo(0,0);return render()}
+ if(d.backList!==undefined){U.pid=null;return render()}
+ if(d.go){U.tab=d.go;if(d.go==='inm'&&d.id)U.pid=d.id;S.leads.forEach(l=>l.read=true);save();render();if(d.cid){const c=S.caps.find(x=>x.id===d.cid);if(c)capDetail(c)}return}
+ if(d.view){U.mode='web';U.view='prop';U.pid=d.view;scrollTo(0,0);return render()}
+ if(d.social){U.tab='redes';U.pid=null;scrollTo(0,0);return render()}
+ const P=()=>S.props.find(x=>x.id===U.pid);
+ if(d.ex){const p=P();p.extras=p.extras.includes(d.ex)?p.extras.filter(x=>x!==d.ex):[...p.extras,d.ex];save();return render()}
+ if(d.main!==undefined){const p=P();const[x]=p.photos.splice(+d.main,1);p.photos.unshift(x);save();return render()}
+ if(d.delph!==undefined){const p=P();p.photos.splice(+d.delph,1);save();return render()}
+ /* wizard */
+ if(d.w){W[d.w]=W[d.w]===d.v&&d.w==='energy'?'':d.v;return render()}
+ if(d.wex){W.extras=W.extras.includes(d.wex)?W.extras.filter(x=>x!==d.wex):[...W.extras,d.wex];return render()}
+ if(d.st){W[d.st]=Math.max(0,Math.min(20,W[d.st]+ +d.d));return render()}
+ if(d.wmain!==undefined){const[x]=W.pics.splice(+d.wmain,1);W.pics.unshift(x);return render()}
+ if(d.wdel!==undefined){W.pics.splice(+d.wdel,1);return render()}
+ if(d.wsample!==undefined){W.pics=gallery(70+Math.floor(Math.random()*20)).map(src);W.sample=true;return render()}
+ if(d.wprev!==undefined){W.step--;return render()}
+ if(d.wnext!==undefined){if(W.step<3){W.step++;scrollTo(0,0);return render()}
+  const p={id:uid(),ref:'LE-'+String(Math.floor(Math.random()*900)+100),title:(W.title||W._sug).trim(),type:W.type,loc:W.loc,operation:W.op,price:+W.price.replace(/\D/g,'')||null,area:+W.area.replace(/\D/g,'')||null,beds:W.beds,baths:W.baths,extras:W.extras,energy:W.energy,desc:W.desc,published:W.pub,status:'disponible',isNew:true,video:false,social:0,created:Date.now(),photos:W.pics.map((u,i)=>W.sample?{kind:['f','s','c','d','p'][i],seed:i+3}:{url:u})};
+  S.props.unshift(p);save();W=null;U.tab='inm';U.pid=p.id;scrollTo(0,0);render();return toast(`Inmueble ${p.ref} creado${p.published?' y publicado':''}`)}
+ /* captación */
+ if(d.cf){U.filt[d.cf]=!U.filt[d.cf];return render()}
+ if(d.ck){U.ctab='radar';U.filt.ph=d.ck==='p';U.filt.fu=d.ck==='f';if(d.ck==='c')U.ctab='embudo';return render()}
+ if(d.ctab){U.ctab=d.ctab;return render()}
+ if(d.cadd!==undefined)return addCapModal();
+ if(d.cdet){const c=S.caps.find(x=>x.id===d.cdet);return capDetail(c)}
+ if(d.wa){const c=S.caps.find(x=>x.id===d.wa);return waModal(c)}
+ if(d.tpl){const tp=S.tpls.find(x=>x.id===d.tpl),c=S.caps.find(x=>x.id===$('#waGo').dataset.c);t.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===t));$('#watxt').value=fill(tp.body,c);$('#bub').textContent=$('#watxt').value;$('#waGo').dataset.t=tp.id;return setWa()}
+ if(t.id==='waGo'){const c=S.caps.find(x=>x.id===t.dataset.c);c.contacts++;c.last=Date.now();if(c.status==='nuevo')c.status='contactado';save();setTimeout(()=>{close();render();toast('Contacto apuntado. Te avisaré para el seguimiento en 3 días.')},300);return}
+ if(d.mv){const c=S.caps.find(x=>x.id===d.mv);c.status=d.to;save();render();return toast('Movido a «'+STC[d.to][1]+'»')}
+ if(d.cst){const c=S.caps.find(x=>x.id===d.c);c.status=d.cst;save();render();capDetail(c);return}
+ if(d.cnote){const c=S.caps.find(x=>x.id===d.cnote);c.notes=$('#cnotes').value;save();return toast('Notas guardadas')}
+ if(d.dnc){const c=S.caps.find(x=>x.id===d.dnc);c.dnc=!c.dnc;if(c.dnc)c.status='descartado';save();close();render();return toast(c.dnc?'No se le volverá a escribir':'Se puede volver a contactar')}
+ if(d.conv){const c=S.caps.find(x=>x.id===d.conv);c.status='captado';const p={id:uid(),ref:'LE-'+String(Math.floor(Math.random()*900)+100),title:c.title+' en '+c.loc,type:guessT(c.title).replace(/^./,m=>m.toUpperCase()),loc:c.loc,operation:'venta',price:c.price,area:c.area,beds:c.beds,baths:null,extras:[],energy:'',desc:'',published:false,status:'disponible',video:false,social:0,created:Date.now(),photos:[]};S.props.unshift(p);save();close();U.tab='inm';U.pid=p.id;scrollTo(0,0);render();return toast('¡Enhorabuena! Ficha creada como borrador: añade las fotos.')}
+ if(d.tsave){const tp=S.tpls.find(x=>x.id===d.tsave);tp.name=$('#tn-'+tp.id).value;tp.body=$('#tb-'+tp.id).value;save();return toast('Plantilla guardada')}
+ if(d.tdel){S.tpls=S.tpls.filter(x=>x.id!==d.tdel);save();return render()}
+ if(d.tnew!==undefined){S.tpls.push({id:uid(),name:'Nueva plantilla',body:'{saludo}, soy {agente} de {agencia}. '});save();return render()}
+ /* redes */
+ if(d.net){U.net=d.net;return render()}
+ if(d.prog!==undefined){const r=recs(U.net)[+d.prog];const at=nextSlot(U.net);S.posts.push({id:uid(),pid:r.p.id,net:U.net,angle:r.angle,at,text:caption(r.p,r.angle,U.net)});r.p.social=(r.p.social||0)+1;save();render();return toast('Programada para '+new Date(at).toLocaleString('es-ES',{weekday:'long',hour:'2-digit',minute:'2-digit'}))}
+ if(d.prev!==undefined){const r=recs(U.net)[+d.prev];const txt=caption(r.p,r.angle,U.net);modal('Texto sugerido',`<img src="${firstPhoto(r.p)}" alt="" style="border-radius:14px;aspect-ratio:4/5;object-fit:cover;width:100%;max-height:320px"><textarea class="in" id="captxt" rows="10">${esc(txt)}</textarea><button type="button" class="btn" id="copycap">Copiar texto</button>`);return}
+ if(t.id==='copycap'){navigator.clipboard?.writeText($('#captxt').value).then(()=>toast('Copiado'),()=>toast('Selecciona el texto y cópialo'));return}
+});
+document.addEventListener('input',e=>{const id=e.target.id;
+ if(['md','my','mr'].includes(id))return calcMort();
+ if(id==='w-price')W.price=e.target.value;if(id==='w-area')W.area=e.target.value;if(id==='w-title')W.title=e.target.value;if(id==='w-desc')W.desc=e.target.value;
+ if(id==='watxt'){$('#bub').textContent=e.target.value;setWa()}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='w-pub')W.pub=t.checked;
+ if(t.id==='sloc'){U.filt.loc=t.value;render()}
+ if(t.id==='cpaste')parsePaste(t.value);
+ if(t.dataset.wpic!==undefined){if(W.sample){W.pics=[];W.sample=false}W.pics.push(...readFiles(t.files));render()}
+ if(t.dataset.addph){const p=S.props.find(x=>x.id===t.dataset.addph);p.photos.push(...readFiles(t.files).map(u=>({url:u})));save();render();toast('Fotos añadidas (en la app real se optimizan y se suben solas)')}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='search')return render();
+ if(f.id==='lead'){S.leads.unshift({id:uid(),name:$('#ln').value,phone:$('#lp').value,msg:$('#lm').value,prop:U.pid,at:Date.now()});save();f.reset();return toast('¡Enviado! Míralo en Panel del agente › Inicio')}
+ if(f.id==='edit'){const p=S.props.find(x=>x.id===U.pid);p.title=$('#e-title').value.trim()||p.title;p.price=+$('#e-price').value.replace(/\D/g,'')||null;p.area=+$('#e-area').value.replace(/\D/g,'')||null;p.energy=$('#e-energy').value;p.desc=$('#e-desc').value;p.video=$('#e-video').checked;p.published=$('#e-pub').checked;save();render();return toast('Guardado')}
+ if(f.id==='capf'){S.caps.unshift({id:uid(),title:$('#ct').value,loc:$('#clc').value,price:+$('#cpr').value.replace(/\D/g,'')||null,area:+$('#cm2').value||null,beds:+$('#cbd').value||null,phone:$('#cph').value.trim(),name:$('#cnm').value.trim(),source:$('#csr').value,status:'nuevo',contacts:0,last:null,dnc:false,notes:'',desc:$('#cpaste').value,first:Date.now(),images:gallery(90+S.caps.length).slice(0,2)});save();close();U.ctab='radar';render();return toast('Piso añadido al radar')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+render();
+}
+</script>
+</body>
+</html>
