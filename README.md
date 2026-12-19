@@ -1,4 +1,4 @@
-# ALBAR · demo de la inmobiliaria (datos de ejemplo)
+# Solera · demo de inmobiliaria (Costa de la Luz)
 
 Versión de prueba interactiva, en un solo archivo (`index.html`). No tiene base de datos: lo que pruebes se guarda solo en tu navegador. Los inmuebles, propietarios y teléfonos son de ejemplo.
 
