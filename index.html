@@ -698,6 +698,8 @@ body.adm{--pri:#0b2545;--pri2:#e8edf4;--pri3:#0b2545}
 .rplay .sfoot{gap:0}
 .wacard .g{display:grid;gap:2px}
 .goalr .g,.teamc .g{display:grid;gap:2px}
+.rtop2 .st{position:relative}
+.stn{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:99px;border:2px solid #fff;letter-spacing:.03em}
 </style>
 </head>
 <body>
@@ -839,7 +841,7 @@ function web(){const v=U.view;if(v==='prop')return webProp();if(v==='reels')retu
  const hp=[...pub].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,4).map(firstPhoto);
  return `${appbar()}${reelsTop()}<section class="qs"><h1>Vive donde <em>empieza el mar</em></h1><p class="small muted">${pub.length} inmuebles de Ayamonte a El Rompido</p>
  <form class="sbox" id="search"><div class="tabs3">${[['venta','Comprar'],['alquiler','Alquilar']].map(([k,l])=>`<button type="button" class="${f.op===k?'on':''}" data-op="${k}">${l}</button>`).join('')}<button type="button" data-sell>Vender</button></div><label class="where">${ico('pin',20)}<span class="sr">Zona</span><select id="sloc"><option value="">Toda la costa</option>${LOCS.map(l=>`<option ${f.loc===l?'selected':''}>${l}</option>`).join('')}</select></label><button class="gob">${ico('search',20)} Ver ${results({...F0(),op:f.op,loc:f.loc}).length} inmuebles</button></form></section>
- <div class="sth"><b>Las más vistas</b><span class="small muted">Toca para verlas como historia</span></div>${storiesRow()}
+
  <div class="hl2" role="tablist" aria-label="Qué buscas">${HC.map(([k,l,i])=>`<button type="button" role="tab" aria-selected="${hc===k}" class="${hc===k?'on':''}" data-hcat="${k}"><span>${ico(i,24)}</span>${l}</button>`).join('')}</div>
  <div class="wrap" style="display:grid;gap:28px;padding-top:6px">
  ${feedBlock()}
@@ -1434,15 +1436,15 @@ function reelCard(r,i){const p=S.props.find(x=>x.id===r.pid),a=AG(r.agent),cap=(
  return `<button type="button" class="rc ${r.auto?'auto':''}" data-rv="${i}" aria-label="Ver reel de ${esc(a?.name||BRAND)}"><img src="${firstPhoto(p)}" alt="" loading="lazy"><span class="rcg"></span>
  <span class="rca">${r.auto?`<span class="brav">${LOGO(26)}</span>`:avatar(a,30)}<span><b>${r.auto?BRAND:esc(a.name.split(' ')[0])}</b><small>${r.auto?'Destacada':reelAgo(r.at)}</small></span></span>
  ${cap?`<span class="rcc">${esc(cap)}</span>`:''}<span class="rcp">${ico('play',22)}</span><span class="rcb"><b>${eur(p.price)}${p.operation==='alquiler'?'/mes':''}</b><small>${esc(p.loc)}</small></span>${!r.auto&&Date.now()-r.at<DAY?'<span class="rcn">NUEVO</span>':''}</button>`}
-function reelsTop(){const F=reelFeed();if(!F.length)return '';const live=liveReels().length;
- return `<section class="rtop"><div class="rth"><div><span class="lab">${live?`${live} reels de nuestros agentes`:'Reels'}</span><h2>Casas en vídeo, hoy</h2></div><button type="button" class="lnk" data-rv="0">Ver todos ▶</button></div>
- <div class="rstrip">${F.map(reelCard).join('')}</div><span class="ph-note" style="position:static;justify-self:start;margin:0 16px">Fotos de ejemplo · los reels de agentes se ven 24 h (o una semana si hay pocos)</span></section>`}
+function reelsTop(){const F=reelFeed();if(!F.length)return '';S.seenR=S.seenR||[];
+ const sh=new Set();return `<div class="stories rtop2" role="list" aria-label="Reels">${F.map((r,i)=>{const kk=r.auto?r.id:r.agent;if(sh.has(kk))return '';sh.add(kk);const p=S.props.find(x=>x.id===r.pid),a=AG(r.agent),seen=S.seenR.includes(r.id);const img=r.auto?firstPhoto(p):(a&&a.photo)||firstPhoto(p);
+ return `<button type="button" class="st ${seen?'seen':''}" data-rv="${i}" role="listitem"><span class="ring2"><img src="${img}" alt=""></span>${!r.auto&&Date.now()-r.at<DAY&&!seen?'<span class="stn">NUEVO</span>':''}<span class="nm">${r.auto?esc(p.loc):esc(a.name.split(' ')[0])}</span></button>`}).join('')}</div>`}
 
 /* reproductor a pantalla completa */
 let RP=null,RPsound=true;
 async function openReelPlayer(i){const F=reelFeed();if(!F[i]){closeReelPlayer();return}if(RP)cancelAnimationFrame(RP.raf);clearTimeout(RP?.t);
  const r=F[i],p=S.props.find(x=>x.id===r.pid),a=AG(r.agent);if(!RP)navLayerOpen();RP={i,F,raf:0};
- if(!r.auto){r.views=(r.views||0)+1;save()}
+ S.seenR=S.seenR||[];if(!S.seenR.includes(r.id))S.seenR.push(r.id);if(!r.auto)r.views=(r.views||0)+1;save()
  $('#layer').innerHTML=`<div class="rplay" role="dialog" aria-modal="true" aria-label="Reel"><div class="sbars">${F.map((_,k)=>`<span class="${k<i?'done':''}"><i id="${k===i?'rpbar':''}"></i></span>`).join('')}</div>
  <div class="shead">${r.auto?`<span class="brav">${LOGO(34)}</span><b>${BRAND}</b>`:`${avatar(a,36)}<b>${esc(a.name)}</b>`}<span>${r.auto?'Destacada':reelAgo(r.at)}</span><button type="button" data-rpsound aria-label="${RPsound?'Silenciar':'Activar sonido'}">${RPsound?'🔊':'🔇'}</button><button type="button" data-rpclose aria-label="Cerrar">✕</button></div>
  <canvas id="rpcv" width="720" height="1280"></canvas><button type="button" class="sprev" data-rpnav="-1" aria-label="Anterior"></button><button type="button" class="snext" data-rpnav="1" aria-label="Siguiente"></button>
