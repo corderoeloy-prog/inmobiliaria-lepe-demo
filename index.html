@@ -1503,7 +1503,7 @@ async function openReelPlayer(i){const F=reelFeed();if(!F[i]){closeReelPlayer();
  const cv=$('#rpcv'),c=cv.getContext('2d'),sl=reelSlides(r,a),imgs=await reelImgs(sl);if(!RP||RP.i!==i)return;
  if(RPsound)playSong(r.song,15);const t0=performance.now();
  const loop=async()=>{if(!RP||RP.i!==i||!$('#rpcv'))return;const t=(performance.now()-t0)/1000;if(t>=15)return openReelPlayer(i+1);await reelFrame(c,720,1280,t,imgs,sl,r);const b=$('#rpbar');if(b)b.style.width=(t/15*100)+'%';RP.raf=requestAnimationFrame(loop)};loop()}
-function closeReelPlayer(fromPop){if(RP){cancelAnimationFrame(RP.raf);RP=null}stopSong();document.body.style.overflow='';if(fromPop)$('#layer').innerHTML='';else close();if(U.mode==='web'&&U.view==='home'){const y=scrollY;render();scrollTo(0,y)}}
+function closeReelPlayer(fromPop){if(RP){cancelAnimationFrame(RP.raf);RP=null}stopSong();try{SIL&&SIL.pause()}catch(e){}document.body.style.overflow='';if(fromPop)$('#layer').innerHTML='';else close();if(U.mode==='web'&&U.view==='home'){const y=scrollY;render();scrollTo(0,y)}}
 document.addEventListener('click',e=>{const t=e.target;let x;
  if(G(t,'.modal [data-rrec]'))close();
  if(x=G(t,'[data-rv]')){e.stopImmediatePropagation();return openReelPlayer(+x.dataset.rv)}
@@ -1533,7 +1533,7 @@ function render(){render0();navSync()}
 addEventListener('popstate',e=>{
  if(NAV.ign){NAV.ign--;if(!NAV.ign){navSync();if(NAV.wantLayer&&$('#layer').innerHTML){NAV.wantLayer=0;navLayerOpen()}NAV.wantLayer=0}return}
  NAV.pop=1;try{
-  if($('#layer').innerHTML){if(typeof ST!=='undefined'&&ST){clearTimeout(ST.t);ST=null}if(RP){cancelAnimationFrame(RP.raf);RP=null;stopSong()}if(typeof T!=='undefined')T=null;$('#layer').innerHTML='';document.body.style.overflow='';const y=scrollY;render0();scrollTo(0,y);return}
+  if($('#layer').innerHTML){if(typeof ST!=='undefined'&&ST){clearTimeout(ST.t);ST=null}if(RP){cancelAnimationFrame(RP.raf);RP=null;stopSong();try{SIL&&SIL.pause()}catch(e){}}if(typeof T!=='undefined')T=null;$('#layer').innerHTML='';document.body.style.overflow='';const y=scrollY;render0();scrollTo(0,y);return}
   const st=e.state&&e.state.u;if(!st){Object.assign(U,{mode:'web',view:'home',pid:null});render0();return}
   if(typeof stopReel==='function')stopReel();Object.assign(U,st);render0();scrollTo(0,0)}finally{NAV.pop=0}});
 /* en la app instalada (sin barra de Safari) no hay gesto de atrás: lo imitamos deslizando desde el borde izquierdo */
@@ -1592,6 +1592,20 @@ document.addEventListener('click',e=>{const t=e.target;
  else if(G(t,'[data-bdg]')){const b=badges()[+G(t,'[data-bdg]').dataset.bdg];if(b[3])confetti(`${b[0]} ${b[1]}`);else toast(`🔒 ${b[2]} para desbloquearlo`)}
  setTimeout(badgeCheck,700)},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&RP){e.stopImmediatePropagation();closeReelPlayer()}},true);
+/* ================== SONIDO EN IPHONE ==================
+   iOS silencia el audio web con el interruptor de silencio y si el audio no se activa dentro del mismo toque.
+   1) Activamos el audio en el primer toque (sin esperar a nada).
+   2) Un <audio> silencioso en bucle pasa el audio a modo «reproducción», que suena aunque el interruptor esté en silencio. */
+let SIL=null;
+function silentUrl(){const sr=8000,n=sr/2,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();const s=AC.createBufferSource();s.buffer=AC.createBuffer(1,1,22050);s.connect(AC.destination);s.start(0)}catch(e){}
+ try{if(!SIL){SIL=new Audio(silentUrl());SIL.loop=true;SIL.setAttribute('playsinline','');SIL.volume=.01}if(SIL.paused)SIL.play().catch(()=>{})}catch(e){}}
+const soundTap=t=>G(t,'[data-rv],[data-rpnav],[data-rpsound],[data-song],[data-rplay],[data-rrec]');
+['touchend','click'].forEach(ev=>window.addEventListener(ev,e=>{if(soundTap(e.target))unlockAudio()},true));
+const _playSong=playSong;playSong=function(k,secs,dest){if(AC&&AC.state!=='running')AC.resume();return _playSong(k,secs,dest)};
 
 /* ================== render y modales ================== */
 function render0(){if(!(U.mode==='agent'&&U.tab==='redes'&&U.rt==='reels')&&typeof stopReel==='function'&&RA)stopReel();document.body.className=U.mode==='web'?'':U.mode==='admin'?'app adm':'app';
