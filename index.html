@@ -1468,7 +1468,7 @@ document.addEventListener('click',e=>{const t=e.target;let x;
 document.addEventListener('submit',e=>{if(e.target.id==='cfgf')readFeats()},true);
 
 /* ================== REELS DE AGENTES EN LA WEB (24 h · 1 semana si hay pocos) ================== */
-const REEL_MIN=4;
+const REEL_MIN=4;const NEWS=['dorada','puerto','olas','chiringuito','faro','levante','salitre'];
 const TPL2=[
  {id:'t1',e:'😊',name:'Primer saludo',d:'Cercano y sin presión',body:'{saludo} 😊 Soy {agente}.\n\nHe visto que vendes tu {tipo} en {zona} y tiene muy buena pinta.\n\nNo te escribo para insistir: si en algún momento te viene bien una mano con las fotos, las visitas o el precio, aquí me tienes, sin compromiso.\n\nY si prefieres venderla por tu cuenta, lo entiendo perfectamente. ¡Mucha suerte con la venta!'},
  {id:'t2',e:'🤝',name:'Tengo un comprador',d:'Solo si de verdad lo tienes',body:'{saludo}, soy {agente}.\n\nTe escribo con respeto y sin prisas: tengo clientes que buscan {tipo} en {zona} y la tuya encaja con lo que quieren.\n\nSi te parece bien, te cuento lo que buscan y tú decides si os conocéis. Sin exclusivas y sin compromiso.\n\nSi no te interesa, no pasa nada y no volveré a escribirte. ¡Gracias por leerme! 🙏'},
@@ -1477,20 +1477,20 @@ const TPL2=[
  {id:'t5',e:'💙',name:'Ha bajado de precio',d:'Empático, ofrece ayuda',body:'{saludo}, soy {agente}.\n\nHe visto que has ajustado el precio de tu {tipo} en {zona}. Sé que a veces cuesta encontrar comprador y solo quería ofrecerte ayuda, sin presión: buenas fotos, difusión en redes y visitas filtradas.\n\nSi te apetece, lo hablamos cuando mejor te venga. Y si no, ¡te deseo mucha suerte! 🍀'},
 ];
 function seedReels(){const now=Date.now(),H=36e5,ags=S.agents.filter(a=>a.status==='activo'),out=[];
- const plan=[[0,2,'atardecer','cinta',[{t:'text',v:'¡Recién llegada! 🆕',x:.5,y:.2,s:62},{t:'emo',v:'🏡',x:.8,y:.62,s:120}]],
-  [1,7,'marea','neon',[{t:'text',v:'Mira estas vistas 👀',x:.5,y:.22,s:64},{t:'emo',v:'🌊',x:.22,y:.6,s:110}]],
-  [2,30,'brisa','clasico',[{t:'text',v:'¿Te imaginas aquí? ✨',x:.5,y:.2,s:60},{t:'emo',v:'☀️',x:.8,y:.58,s:110}]],
-  [0,80,'verano','cinta',[{t:'text',v:'Escríbeme 📩',x:.5,y:.24,s:66},{t:'emo',v:'🔑',x:.25,y:.6,s:110}]],
-  [1,200,'hogar','cinta',[{t:'text',v:'¡Vendida! 🎉',x:.5,y:.22,s:70}]]];
+ const plan=[[0,2,'dorada','cinta',[{t:'text',v:'¡Recién llegada! 🆕',x:.5,y:.2,s:62},{t:'emo',v:'🏡',x:.8,y:.62,s:120}]],
+  [1,7,'puerto','neon',[{t:'text',v:'Mira estas vistas 👀',x:.5,y:.22,s:64},{t:'emo',v:'🌊',x:.22,y:.6,s:110}]],
+  [2,30,'olas','clasico',[{t:'text',v:'¿Te imaginas aquí? ✨',x:.5,y:.2,s:60},{t:'emo',v:'☀️',x:.8,y:.58,s:110}]],
+  [0,80,'chiringuito','cinta',[{t:'text',v:'Escríbeme 📩',x:.5,y:.24,s:66},{t:'emo',v:'🔑',x:.25,y:.6,s:110}]],
+  [1,200,'faro','cinta',[{t:'text',v:'¡Vendida! 🎉',x:.5,y:.22,s:70}]]];
  plan.forEach(([ai,h,song,sty,items],k)=>{const a=ags[ai%ags.length];if(!a)return;const ps=S.props.filter(p=>p.agent===a.id&&p.published);const p=ps[k%Math.max(1,ps.length)]||pubProps()[k];if(!p)return;out.push({id:uid(),agent:a.id,pid:p.id,song,sty,items,at:now-h*H,views:[340,212,128,96,410][k],likes:[41,23,15,9,52][k]})});return out}
 if(!S.mig2){S.reels=S.reels||seedReels();S.tpls=TPL2.map(t=>({...t}));S.mig2=1;save()}
-S.reels=S.reels||[];
+S.reels=S.reels||[];if(!S.mig3){S.reels.forEach((r,k)=>r.song=NEWS[k%NEWS.length]);S.mig3=1;save()}
 const reelOk=r=>{const p=S.props.find(x=>x.id===r.pid),a=AG(r.agent);return p&&p.published&&a&&a.status==='activo'};
 function liveReels(){const now=Date.now(),ok=S.reels.filter(reelOk).sort((a,b)=>b.at-a.at),fresh=ok.filter(r=>now-r.at<DAY);return fresh.length>=REEL_MIN?fresh:ok.filter(r=>now-r.at<7*DAY)}
 const reelLeft=r=>{const now=Date.now(),fresh=S.reels.filter(x=>reelOk(x)&&now-x.at<DAY).length,end=r.at+(fresh>=REEL_MIN?DAY:7*DAY),h=Math.round((end-now)/36e5);return h<=0?'Ya no se ve':h<24?`Se ve ${h} h más`:`Se ve ${Math.round(h/24)} días más`};
 const reelAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?`hace ${Math.max(1,m)} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} d`};
-function autoReels(n){return [...pubProps()].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,n).map((p,k)=>({id:'auto-'+p.id,auto:1,agent:p.agent,pid:p.id,song:SONGS[(k+3)%SONGS.length].k,sty:'cinta',items:[{t:'text',v:k===0?'🔥 La más vista':'⭐ Muy vista',x:.5,y:.2,s:60}],at:p.created||Date.now(),views:p.views||0}))}
-function newReels(){return pubProps().filter(p=>p.created&&Date.now()-p.created<7*DAY).sort((a,b)=>b.created-a.created).slice(0,5).map((p,k)=>({id:'new-'+p.id,auto:1,isnew:1,agent:p.agent,pid:p.id,song:['puerto','chiringuito','verano','salitre','levante'][k%5],sty:'cinta',items:[{t:'text',v:'🆕 ¡Novedad!',x:.5,y:.2,s:64}],at:p.created,views:p.views||0}))}
+function autoReels(n){return [...pubProps()].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,n).map((p,k)=>({id:'auto-'+p.id,auto:1,agent:p.agent,pid:p.id,song:NEWS[(k+2)%NEWS.length],sty:'cinta',items:[{t:'text',v:k===0?'🔥 La más vista':'⭐ Muy vista',x:.5,y:.2,s:60}],at:p.created||Date.now(),views:p.views||0}))}
+function newReels(){return pubProps().filter(p=>p.created&&Date.now()-p.created<7*DAY).sort((a,b)=>b.created-a.created).slice(0,5).map((p,k)=>({id:'new-'+p.id,auto:1,isnew:1,agent:p.agent,pid:p.id,song:['levante','salitre','puerto','faro','dorada'][k%5],sty:'cinta',items:[{t:'text',v:'🆕 ¡Novedad!',x:.5,y:.2,s:64}],at:p.created,views:p.views||0}))}
 function reelFeed(){const L=liveReels(),NW=newReels(),used=new Set();const out=[];for(const r of [...[...L,...NW].filter(r=>Date.now()-r.at<DAY).sort((x,y)=>y.at-x.at),...L,...NW,...autoReels(8)]){if(used.has(r.pid))continue;used.add(r.pid);out.push(r)}return out.slice(0,24)}
 function reelGroups(){const m=new Map();for(const r of reelFeed()){const p=S.props.find(x=>x.id===r.pid);if(!p)continue;if(!m.has(p.loc))m.set(p.loc,[]);m.get(p.loc).push(r)}return [...m].map(([loc,items])=>({loc,items}))}
 function reelCard(r,i){const p=S.props.find(x=>x.id===r.pid),a=AG(r.agent),cap=(r.items.find(x=>x.t==='text')||{}).v||'';
@@ -1505,7 +1505,7 @@ function reelsTop(){const GR=reelGroups();if(!GR.length)return '';S.seenR=S.seen
 let RP=null,RPsound=true;const PLAYED=[];
 async function openReelPlayer(g,i=0){const GR=RP&&RP.GR||reelGroups();if(i<0){g--;i=0}if(GR[g]&&i>=GR[g].items.length){g++;i=0}if(!GR[g]){closeReelPlayer();return}
  if(RP)cancelAnimationFrame(RP.raf);const items=GR[g].items,r=items[i],p=S.props.find(x=>x.id===r.pid),a=AG(r.agent);if(!RP)navLayerOpen();const tok={};RP={g,i,GR,raf:0,tok};
- let sg=r.song;if(PLAYED.slice(-5).includes(sg))sg=(SONGS.find(x=>!PLAYED.slice(-(SONGS.length-1)).includes(x.k))||SONGS[(SONGS.findIndex(x=>x.k===sg)+1)%SONGS.length]).k;PLAYED.push(sg);RP.song=sg;
+ let sg=r.song;if(PLAYED.slice(-5).includes(sg))sg=(SONGS.filter(x=>NEWS.includes(x.k)).concat(SONGS).find(x=>!PLAYED.slice(-(SONGS.length-1)).includes(x.k))||SONGS[(SONGS.findIndex(x=>x.k===sg)+1)%SONGS.length]).k;PLAYED.push(sg);RP.song=sg;
  if(RPsound)playSong(sg,15);else stopSong();
  S.seenR=S.seenR||[];if(!S.seenR.includes(r.id))S.seenR.push(r.id);if(!r.auto)r.views=(r.views||0)+1;save();
  $('#layer').innerHTML=`<div class="rplay" role="dialog" aria-modal="true" aria-label="Reels de ${esc(GR[g].loc)}"><div class="sbars">${items.map((_,k)=>`<span class="${k<i?'done':''}"><i id="${k===i?'rpbar':''}"></i></span>`).join('')}</div>
