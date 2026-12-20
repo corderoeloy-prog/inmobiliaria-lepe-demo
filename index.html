@@ -1276,11 +1276,13 @@ document.addEventListener('click',async e=>{const t=e.target;let x;
 
 /* ================== MÚSICA LIBRE (creada por la app) ================== */
 const SONGS=[
+ {k:'abrazo',n:'Abrazo',m:'Emotiva',e:'🤍',d:'Piano y cuerdas suaves. Para que se emocionen al verla.',bpm:66,ch:[[48,52,55],[43,47,50],[45,48,52],[41,45,48]],pad:1,arp:1,mel:1},
+ {k:'recuerdos',n:'Recuerdos',m:'Emotiva',e:'📷',d:'Melancólica y preciosa. Para casas con historia.',bpm:70,ch:[[45,48,52],[41,45,48],[48,52,55],[43,47,50]],pad:1,arp:2,mel:2},
+ {k:'nuestracasa',n:'Nuestra casa',m:'Emotiva',e:'🏠',d:'Cálida y esperanzadora. Para familias.',bpm:74,ch:[[50,54,57],[45,49,52],[47,50,54],[43,47,50]],pad:1,arp:1,mel:3},
+ {k:'llaves',n:'Llaves en mano',m:'Emotiva',e:'🗝️',d:'Final feliz. Para «¡Vendida!» y entregas de llaves.',bpm:68,ch:[[52,55,59],[48,52,55],[43,47,50],[50,54,57]],pad:1,arp:2,mel:1},
+ {k:'luz',n:'Luz de mañana',m:'Emotiva',e:'🌤️',d:'Luminosa y tierna. Para casas con mucha luz.',bpm:80,ch:[[53,57,60],[48,52,55],[50,53,57],[46,50,53]],pad:1,pluck:1,mel:2},
  {k:'atardecer',n:'Atardecer',m:'Emotiva',e:'🌅',d:'Piano lento y cálido. Para casas con encanto y familias.',bpm:70,ch:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],pad:1,arp:1},
  {k:'hogar',n:'Hogar',m:'Emotiva',e:'🏡',d:'Suave y bonita. Ideal para «¡Vendida!» y llaves en mano.',bpm:78,ch:[[60,64,67],[55,59,62],[57,60,64],[53,57,60]],pad:1,arp:2},
- {k:'brisa',n:'Brisa',m:'Tranquila',e:'🌊',d:'Acústica y relajada. Para pisos en la playa.',bpm:96,ch:[[53,57,60],[48,52,55],[50,53,57],[46,50,53]],pluck:1,shk:1},
- {k:'verano',n:'Verano',m:'Alegre',e:'☀️',d:'Con ritmo y buen rollo. Para reels rápidos.',bpm:116,ch:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],pluck:1,kick:1,clap:1},
- {k:'marea',n:'Marea alta',m:'Con fuerza',e:'🔥',d:'Potente, con bombo. Para villas y bajadas de precio.',bpm:124,ch:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],pad:1,kick:1,snare:1,bass:1,arp:3},
  {k:'olas',n:'Olas lentas',m:'Emotiva',e:'🌙',d:'Muy suave, para casas con alma y atardeceres.',bpm:64,ch:[[52,55,59],[48,52,55],[53,57,60],[55,59,62]],pad:1,arp:1},
  {k:'faro',n:'El faro',m:'Emotiva',e:'🗼',d:'Nostálgica y bonita. Para historias de familia.',bpm:72,ch:[[50,53,57],[46,50,53],[53,57,60],[48,52,55]],pad:1,arp:2},
  {k:'dorada',n:'Hora dorada',m:'Elegante',e:'✨',d:'Sofisticada. Para villas y áticos de lujo.',bpm:84,ch:[[57,61,64],[54,57,61],[50,54,57],[52,56,59]],pad:1,arp:2,shk:1},
@@ -1300,6 +1302,7 @@ function schedSong(ctx,master,s,secs,t0){const beat=60/s.bpm,bar=beat*4,nb=Math.
   if(s.bass)for(let i=0;i<8;i++)note(ctx,master,mtof(c[0]-12),tb+i*beat/2,beat/2,'sawtooth',.05);
   else note(ctx,master,mtof(c[0]-12),tb,bar,'sine',.12,.05);
   if(s.arp){const seq=s.arp===2?[0,1,2,1,0,1,2,1]:s.arp===3?[0,2,1,2,0,2,1,2]:[0,1,2,1];const step=bar/seq.length;seq.forEach((n,i)=>note(ctx,master,mtof(c[n]+12),tb+i*step,step*2.2,'triangle',.09))}
+  if(s.mel){const P=[[[2,1,0,1],[0,1,2,2],[1,2,1,0],[2,2,1,0]],[[0,1,2,1],[2,1,1,0],[1,0,1,2],[2,1,0,0]],[[1,2,2,1],[0,0,1,2],[2,1,2,1],[1,0,0,0]]][s.mel-1][b%4];P.forEach((n,i)=>{const f=mtof(c[n]+24);note(ctx,master,f,tb+i*beat,beat*1.8,'sine',.07,.01);note(ctx,master,f*2,tb+i*beat,beat*.9,'triangle',.018,.005)})}
   if(s.pluck)[0,1,2,1,0,2,1,2].forEach((n,i)=>note(ctx,master,mtof(c[n]+12),tb+i*beat/2,.35,'square',.025,.003));
   for(let i=0;i<4;i++){const tt=tb+i*beat;if(s.kick)kick(ctx,master,tt);if(s.shk||s.kick)noise(ctx,master,tt+beat/2,.05,.05);if((s.snare||s.clap)&&i%2)noise(ctx,master,tt,s.clap?.12:.2,s.clap?.25:.3,s.clap?1500:1000)}}
 }
@@ -1468,7 +1471,7 @@ document.addEventListener('click',e=>{const t=e.target;let x;
 document.addEventListener('submit',e=>{if(e.target.id==='cfgf')readFeats()},true);
 
 /* ================== REELS DE AGENTES EN LA WEB (24 h · 1 semana si hay pocos) ================== */
-const REEL_MIN=4;const NEWS=['dorada','puerto','olas','chiringuito','faro','levante','salitre'];
+const REEL_MIN=4;const NEWS=['abrazo','recuerdos','nuestracasa','llaves','luz','dorada','olas','faro'];
 const TPL2=[
  {id:'t1',e:'😊',name:'Primer saludo',d:'Cercano y sin presión',body:'{saludo} 😊 Soy {agente}.\n\nHe visto que vendes tu {tipo} en {zona} y tiene muy buena pinta.\n\nNo te escribo para insistir: si en algún momento te viene bien una mano con las fotos, las visitas o el precio, aquí me tienes, sin compromiso.\n\nY si prefieres venderla por tu cuenta, lo entiendo perfectamente. ¡Mucha suerte con la venta!'},
  {id:'t2',e:'🤝',name:'Tengo un comprador',d:'Solo si de verdad lo tienes',body:'{saludo}, soy {agente}.\n\nTe escribo con respeto y sin prisas: tengo clientes que buscan {tipo} en {zona} y la tuya encaja con lo que quieren.\n\nSi te parece bien, te cuento lo que buscan y tú decides si os conocéis. Sin exclusivas y sin compromiso.\n\nSi no te interesa, no pasa nada y no volveré a escribirte. ¡Gracias por leerme! 🙏'},
@@ -1477,20 +1480,20 @@ const TPL2=[
  {id:'t5',e:'💙',name:'Ha bajado de precio',d:'Empático, ofrece ayuda',body:'{saludo}, soy {agente}.\n\nHe visto que has ajustado el precio de tu {tipo} en {zona}. Sé que a veces cuesta encontrar comprador y solo quería ofrecerte ayuda, sin presión: buenas fotos, difusión en redes y visitas filtradas.\n\nSi te apetece, lo hablamos cuando mejor te venga. Y si no, ¡te deseo mucha suerte! 🍀'},
 ];
 function seedReels(){const now=Date.now(),H=36e5,ags=S.agents.filter(a=>a.status==='activo'),out=[];
- const plan=[[0,2,'dorada','cinta',[{t:'text',v:'¡Recién llegada! 🆕',x:.5,y:.2,s:62},{t:'emo',v:'🏡',x:.8,y:.62,s:120}]],
-  [1,7,'puerto','neon',[{t:'text',v:'Mira estas vistas 👀',x:.5,y:.22,s:64},{t:'emo',v:'🌊',x:.22,y:.6,s:110}]],
-  [2,30,'olas','clasico',[{t:'text',v:'¿Te imaginas aquí? ✨',x:.5,y:.2,s:60},{t:'emo',v:'☀️',x:.8,y:.58,s:110}]],
-  [0,80,'chiringuito','cinta',[{t:'text',v:'Escríbeme 📩',x:.5,y:.24,s:66},{t:'emo',v:'🔑',x:.25,y:.6,s:110}]],
-  [1,200,'faro','cinta',[{t:'text',v:'¡Vendida! 🎉',x:.5,y:.22,s:70}]]];
+ const plan=[[0,2,'abrazo','cinta',[{t:'text',v:'¡Recién llegada! 🆕',x:.5,y:.2,s:62},{t:'emo',v:'🏡',x:.8,y:.62,s:120}]],
+  [1,7,'recuerdos','neon',[{t:'text',v:'Mira estas vistas 👀',x:.5,y:.22,s:64},{t:'emo',v:'🌊',x:.22,y:.6,s:110}]],
+  [2,30,'nuestracasa','clasico',[{t:'text',v:'¿Te imaginas aquí? ✨',x:.5,y:.2,s:60},{t:'emo',v:'☀️',x:.8,y:.58,s:110}]],
+  [0,80,'luz','cinta',[{t:'text',v:'Escríbeme 📩',x:.5,y:.24,s:66},{t:'emo',v:'🔑',x:.25,y:.6,s:110}]],
+  [1,200,'llaves','cinta',[{t:'text',v:'¡Vendida! 🎉',x:.5,y:.22,s:70}]]];
  plan.forEach(([ai,h,song,sty,items],k)=>{const a=ags[ai%ags.length];if(!a)return;const ps=S.props.filter(p=>p.agent===a.id&&p.published);const p=ps[k%Math.max(1,ps.length)]||pubProps()[k];if(!p)return;out.push({id:uid(),agent:a.id,pid:p.id,song,sty,items,at:now-h*H,views:[340,212,128,96,410][k],likes:[41,23,15,9,52][k]})});return out}
 if(!S.mig2){S.reels=S.reels||seedReels();S.tpls=TPL2.map(t=>({...t}));S.mig2=1;save()}
-S.reels=S.reels||[];if(!S.mig3){S.reels.forEach((r,k)=>r.song=NEWS[k%NEWS.length]);S.mig3=1;save()}
+S.reels=S.reels||[];if(!S.mig4){S.reels.forEach((r,k)=>r.song=NEWS[k%NEWS.length]);S.mig3=S.mig4=1;save()}
 const reelOk=r=>{const p=S.props.find(x=>x.id===r.pid),a=AG(r.agent);return p&&p.published&&a&&a.status==='activo'};
 function liveReels(){const now=Date.now(),ok=S.reels.filter(reelOk).sort((a,b)=>b.at-a.at),fresh=ok.filter(r=>now-r.at<DAY);return fresh.length>=REEL_MIN?fresh:ok.filter(r=>now-r.at<7*DAY)}
 const reelLeft=r=>{const now=Date.now(),fresh=S.reels.filter(x=>reelOk(x)&&now-x.at<DAY).length,end=r.at+(fresh>=REEL_MIN?DAY:7*DAY),h=Math.round((end-now)/36e5);return h<=0?'Ya no se ve':h<24?`Se ve ${h} h más`:`Se ve ${Math.round(h/24)} días más`};
 const reelAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?`hace ${Math.max(1,m)} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} d`};
 function autoReels(n){return [...pubProps()].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,n).map((p,k)=>({id:'auto-'+p.id,auto:1,agent:p.agent,pid:p.id,song:NEWS[(k+2)%NEWS.length],sty:'cinta',items:[{t:'text',v:k===0?'🔥 La más vista':'⭐ Muy vista',x:.5,y:.2,s:60}],at:p.created||Date.now(),views:p.views||0}))}
-function newReels(){return pubProps().filter(p=>p.created&&Date.now()-p.created<7*DAY).sort((a,b)=>b.created-a.created).slice(0,5).map((p,k)=>({id:'new-'+p.id,auto:1,isnew:1,agent:p.agent,pid:p.id,song:['levante','salitre','puerto','faro','dorada'][k%5],sty:'cinta',items:[{t:'text',v:'🆕 ¡Novedad!',x:.5,y:.2,s:64}],at:p.created,views:p.views||0}))}
+function newReels(){return pubProps().filter(p=>p.created&&Date.now()-p.created<7*DAY).sort((a,b)=>b.created-a.created).slice(0,5).map((p,k)=>({id:'new-'+p.id,auto:1,isnew:1,agent:p.agent,pid:p.id,song:['luz','abrazo','puerto','nuestracasa','dorada'][k%5],sty:'cinta',items:[{t:'text',v:'🆕 ¡Novedad!',x:.5,y:.2,s:64}],at:p.created,views:p.views||0}))}
 function reelFeed(){const L=liveReels(),NW=newReels(),used=new Set();const out=[];for(const r of [...[...L,...NW].filter(r=>Date.now()-r.at<DAY).sort((x,y)=>y.at-x.at),...L,...NW,...autoReels(8)]){if(used.has(r.pid))continue;used.add(r.pid);out.push(r)}return out.slice(0,24)}
 function reelGroups(){const m=new Map();for(const r of reelFeed()){const p=S.props.find(x=>x.id===r.pid);if(!p)continue;if(!m.has(p.loc))m.set(p.loc,[]);m.get(p.loc).push(r)}return [...m].map(([loc,items])=>({loc,items}))}
 function reelCard(r,i){const p=S.props.find(x=>x.id===r.pid),a=AG(r.agent),cap=(r.items.find(x=>x.t==='text')||{}).v||'';
@@ -1618,16 +1621,19 @@ function renderSong(k){if(SONGURL[k])return Promise.resolve(SONGURL[k]);if(SONGP
  return SONGP[k]=new Promise(res=>{try{const sr=22050,secs=15,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,O=new OC(1,sr*secs,sr),m=O.createGain();m.gain.value=.6;const comp=O.createDynamicsCompressor();m.connect(comp);comp.connect(O.destination);
   schedSong(O,m,s,secs,.03);m.gain.setValueAtTime(.6,secs-1.4);m.gain.linearRampToValueAtTime(.0001,secs-.05);
   const done=buf=>{SONGURL[k]=wavUrl(buf);res(SONGURL[k])};const r=O.startRendering();if(r&&r.then)r.then(done,()=>res(null));else O.oncomplete=e=>done(e.renderedBuffer)}catch(e){res(null)}})}
-setTimeout(()=>SONGS.reduce((pr,s)=>pr.then(()=>renderSong(s.k)),Promise.resolve()),1200);
+setTimeout(()=>[...SONGS].sort((x,y)=>NEWS.includes(y.k)-NEWS.includes(x.k)).reduce((pr,s)=>pr.then(()=>renderSong(s.k)),Promise.resolve()),1200);
 function mainAudio(){if(!MA){MA=new Audio();MA.setAttribute('playsinline','');MA.preload='auto'}return MA}
-function playSong(k,secs=15,dest){if(dest)return playSongWA(k,secs,dest);stopSong();MUSK=k;const a=mainAudio(),go=u=>{if(MUSK!==k||!u)return;if(a.src!==u)a.src=u;try{a.currentTime=0}catch(e){}a.play().catch(()=>{})};
+function playSong(k,secs=15,dest){if(!SONGS.some(x=>x.k===k))k=NEWS[0];if(dest)return playSongWA(k,secs,dest);stopSong();MUSK=k;const a=mainAudio(),go=u=>{if(MUSK!==k||!u)return;if(a.src!==u)a.src=u;try{a.currentTime=0}catch(e){}a.play().catch(()=>{})};
  if(SONGURL[k])go(SONGURL[k]);else renderSong(k).then(go)}
 function stopSong(){MUSK=null;stopSongWA();if(MA){try{MA.pause()}catch(e){}}}
 /* en el primer toque dejamos el audio «desbloqueado» para que después pueda sonar solo */
 let UNL=0;function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}
- const a=mainAudio();if(!UNL&&a.paused){UNL=1;if(!a.src)a.src=SONGURL.brisa||'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=';a.play().then(()=>{if(!MUSK)a.pause()}).catch(()=>{UNL=0})}}
+ const a=mainAudio();if(!UNL&&a.paused){UNL=1;if(!a.src)a.src=SONGURL.abrazo||'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=';a.play().then(()=>{if(!MUSK)a.pause()}).catch(()=>{UNL=0})}}
 ['touchend','click'].forEach(ev=>window.addEventListener(ev,()=>unlockAudio(),{capture:true,passive:true}));
+
+/* reinicio de la demo: borra todo y vuelve a cargar limpio */
+window.addEventListener('click',e=>{if(!e.target.closest('#reset'))return;e.preventDefault();e.stopImmediatePropagation();try{stopSong();localStorage.removeItem(KEY);sessionStorage.clear()}catch(x){}try{history.replaceState(null,'',location.pathname)}catch(x){}document.body.innerHTML='<div style="display:grid;place-items:center;height:100vh;font:700 18px system-ui;color:#0b2545">Reiniciando la demo…</div>';setTimeout(()=>location.reload(),150)},true);
 
 /* ================== render y modales ================== */
 function render0(){if(!(U.mode==='agent'&&U.tab==='redes'&&U.rt==='reels')&&typeof stopReel==='function'&&RA)stopReel();document.body.className=U.mode==='web'?'':U.mode==='admin'?'app adm':'app';
