@@ -743,6 +743,7 @@ input,select,textarea{font-size:16px!important}
 .confetti b{position:absolute;top:38%;left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);padding:14px 20px;border-radius:18px;font-size:18px;box-shadow:0 16px 40px rgb(11 37 69/25%);white-space:nowrap;animation:pop3 .5s both}
 @keyframes pop3{from{transform:translateX(-50%) scale(0)}70%{transform:translateX(-50%) scale(1.1)}to{transform:translateX(-50%) scale(1)}}
 .myhero .ring i{color:var(--ink)!important}.mycard .ring i{font-size:12px}
+.st.seen .ring2{background:#dde3ea;padding:2px}
 </style>
 </head>
 <body>
@@ -1280,6 +1281,13 @@ const SONGS=[
  {k:'brisa',n:'Brisa',m:'Tranquila',e:'🌊',d:'Acústica y relajada. Para pisos en la playa.',bpm:96,ch:[[53,57,60],[48,52,55],[50,53,57],[46,50,53]],pluck:1,shk:1},
  {k:'verano',n:'Verano',m:'Alegre',e:'☀️',d:'Con ritmo y buen rollo. Para reels rápidos.',bpm:116,ch:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],pluck:1,kick:1,clap:1},
  {k:'marea',n:'Marea alta',m:'Con fuerza',e:'🔥',d:'Potente, con bombo. Para villas y bajadas de precio.',bpm:124,ch:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],pad:1,kick:1,snare:1,bass:1,arp:3},
+ {k:'olas',n:'Olas lentas',m:'Emotiva',e:'🌙',d:'Muy suave, para casas con alma y atardeceres.',bpm:64,ch:[[52,55,59],[48,52,55],[53,57,60],[55,59,62]],pad:1,arp:1},
+ {k:'faro',n:'El faro',m:'Emotiva',e:'🗼',d:'Nostálgica y bonita. Para historias de familia.',bpm:72,ch:[[50,53,57],[46,50,53],[53,57,60],[48,52,55]],pad:1,arp:2},
+ {k:'dorada',n:'Hora dorada',m:'Elegante',e:'✨',d:'Sofisticada. Para villas y áticos de lujo.',bpm:84,ch:[[57,61,64],[54,57,61],[50,54,57],[52,56,59]],pad:1,arp:2,shk:1},
+ {k:'salitre',n:'Salitre',m:'Tranquila',e:'🐚',d:'Guitarrita relajada. Para pisos cerca de la playa.',bpm:88,ch:[[55,59,62],[52,55,59],[48,52,55],[50,54,57]],pluck:1,shk:1},
+ {k:'chiringuito',n:'Chiringuito',m:'Alegre',e:'🍹',d:'Veraniega y con ritmo. Para alquileres de temporada.',bpm:108,ch:[[53,57,60],[55,59,62],[52,55,59],[57,60,64]],pluck:1,kick:1,clap:1},
+ {k:'puerto',n:'Puerto',m:'Alegre',e:'⛵',d:'Positiva y moderna. Para novedades.',bpm:120,ch:[[48,52,55],[55,59,62],[57,60,64],[53,57,60]],arp:3,kick:1,clap:1,bass:1},
+ {k:'levante',n:'Levante',m:'Con fuerza',e:'⚡',d:'Intensa. Para bajadas de precio y oportunidades.',bpm:128,ch:[[50,53,57],[58,62,65],[53,57,60],[48,52,55]],pad:1,kick:1,snare:1,bass:1,arp:3},
 ];
 let AC=null,MUS=null;
 const mtof=m=>440*2**((m-69)/12);
@@ -1481,8 +1489,8 @@ const reelOk=r=>{const p=S.props.find(x=>x.id===r.pid),a=AG(r.agent);return p&&p
 function liveReels(){const now=Date.now(),ok=S.reels.filter(reelOk).sort((a,b)=>b.at-a.at),fresh=ok.filter(r=>now-r.at<DAY);return fresh.length>=REEL_MIN?fresh:ok.filter(r=>now-r.at<7*DAY)}
 const reelLeft=r=>{const now=Date.now(),fresh=S.reels.filter(x=>reelOk(x)&&now-x.at<DAY).length,end=r.at+(fresh>=REEL_MIN?DAY:7*DAY),h=Math.round((end-now)/36e5);return h<=0?'Ya no se ve':h<24?`Se ve ${h} h más`:`Se ve ${Math.round(h/24)} días más`};
 const reelAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?`hace ${Math.max(1,m)} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} d`};
-function autoReels(n){return [...pubProps()].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,n).map((p,k)=>({id:'auto-'+p.id,auto:1,agent:p.agent,pid:p.id,song:['brisa','atardecer','verano'][k%3],sty:'cinta',items:[{t:'text',v:k===0?'🔥 La más vista':'⭐ Muy vista',x:.5,y:.2,s:60}],at:p.created||Date.now(),views:p.views||0}))}
-function newReels(){return pubProps().filter(p=>p.created&&Date.now()-p.created<7*DAY).sort((a,b)=>b.created-a.created).slice(0,5).map(p=>({id:'new-'+p.id,auto:1,isnew:1,agent:p.agent,pid:p.id,song:'verano',sty:'cinta',items:[{t:'text',v:'🆕 ¡Novedad!',x:.5,y:.2,s:64}],at:p.created,views:p.views||0}))}
+function autoReels(n){return [...pubProps()].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,n).map((p,k)=>({id:'auto-'+p.id,auto:1,agent:p.agent,pid:p.id,song:SONGS[(k+3)%SONGS.length].k,sty:'cinta',items:[{t:'text',v:k===0?'🔥 La más vista':'⭐ Muy vista',x:.5,y:.2,s:60}],at:p.created||Date.now(),views:p.views||0}))}
+function newReels(){return pubProps().filter(p=>p.created&&Date.now()-p.created<7*DAY).sort((a,b)=>b.created-a.created).slice(0,5).map((p,k)=>({id:'new-'+p.id,auto:1,isnew:1,agent:p.agent,pid:p.id,song:['puerto','chiringuito','verano','salitre','levante'][k%5],sty:'cinta',items:[{t:'text',v:'🆕 ¡Novedad!',x:.5,y:.2,s:64}],at:p.created,views:p.views||0}))}
 function reelFeed(){const L=liveReels(),NW=newReels(),used=new Set();const out=[];for(const r of [...[...L,...NW].filter(r=>Date.now()-r.at<DAY).sort((x,y)=>y.at-x.at),...L,...NW,...autoReels(8)]){if(used.has(r.pid))continue;used.add(r.pid);out.push(r)}return out.slice(0,24)}
 function reelGroups(){const m=new Map();for(const r of reelFeed()){const p=S.props.find(x=>x.id===r.pid);if(!p)continue;if(!m.has(p.loc))m.set(p.loc,[]);m.get(p.loc).push(r)}return [...m].map(([loc,items])=>({loc,items}))}
 function reelCard(r,i){const p=S.props.find(x=>x.id===r.pid),a=AG(r.agent),cap=(r.items.find(x=>x.t==='text')||{}).v||'';
@@ -1491,13 +1499,14 @@ function reelCard(r,i){const p=S.props.find(x=>x.id===r.pid),a=AG(r.agent),cap=(
  ${cap?`<span class="rcc">${esc(cap)}</span>`:''}<span class="rcp">${ico('play',22)}</span><span class="rcb"><b>${eur(p.price)}${p.operation==='alquiler'?'/mes':''}</b><small>${esc(p.loc)}</small></span>${!r.auto&&Date.now()-r.at<DAY?'<span class="rcn">NUEVO</span>':''}</button>`}
 function reelsTop(){const GR=reelGroups();if(!GR.length)return '';S.seenR=S.seenR||[];
  return `<div class="stories rtop2" role="list" aria-label="Reels por zona">${GR.map((g,i)=>{const r=g.items[0],p=S.props.find(x=>x.id===r.pid),seen=g.items.every(x=>S.seenR.includes(x.id)),nw=g.items.some(x=>Date.now()-x.at<DAY&&(!x.auto||x.isnew)&&!S.seenR.includes(x.id));
- return `<button type="button" class="st ${seen?'seen':''}" data-rv="${i}" role="listitem" aria-label="Reels de ${esc(g.loc)}"><span class="ring2"><img src="${firstPhoto(p)}" alt=""></span>${nw?'<span class="stn">NUEVO</span>':''}<span class="nm">${esc(g.loc)}</span></button>`}).join('')}</div>`}
+ return `<button type="button" class="st ${nw?'':'seen'}" data-rv="${i}" role="listitem" aria-label="Reels de ${esc(g.loc)}"><span class="ring2"><img src="${firstPhoto(p)}" alt=""></span>${nw?'<span class="stn">NUEVO</span>':''}<span class="nm">${esc(g.loc)}</span></button>`}).join('')}</div>`}
 
 /* reproductor a pantalla completa */
-let RP=null,RPsound=true;
+let RP=null,RPsound=true;const PLAYED=[];
 async function openReelPlayer(g,i=0){const GR=RP&&RP.GR||reelGroups();if(i<0){g--;i=0}if(GR[g]&&i>=GR[g].items.length){g++;i=0}if(!GR[g]){closeReelPlayer();return}
  if(RP)cancelAnimationFrame(RP.raf);const items=GR[g].items,r=items[i],p=S.props.find(x=>x.id===r.pid),a=AG(r.agent);if(!RP)navLayerOpen();const tok={};RP={g,i,GR,raf:0,tok};
- if(RPsound)playSong(r.song,15);else stopSong();
+ let sg=r.song;if(PLAYED.slice(-5).includes(sg))sg=(SONGS.find(x=>!PLAYED.slice(-(SONGS.length-1)).includes(x.k))||SONGS[(SONGS.findIndex(x=>x.k===sg)+1)%SONGS.length]).k;PLAYED.push(sg);RP.song=sg;
+ if(RPsound)playSong(sg,15);else stopSong();
  S.seenR=S.seenR||[];if(!S.seenR.includes(r.id))S.seenR.push(r.id);if(!r.auto)r.views=(r.views||0)+1;save();
  $('#layer').innerHTML=`<div class="rplay" role="dialog" aria-modal="true" aria-label="Reels de ${esc(GR[g].loc)}"><div class="sbars">${items.map((_,k)=>`<span class="${k<i?'done':''}"><i id="${k===i?'rpbar':''}"></i></span>`).join('')}</div>
  <div class="shead">${r.auto?`<span class="brav">${LOGO(34)}</span><b>${esc(GR[g].loc)}</b>`:`${avatar(a,36)}<b>${esc(GR[g].loc)}</b>`}<span>${r.isnew?'Novedad · '+reelAgo(r.at):r.auto?'Destacada':esc(a.name.split(' ')[0])+' · '+reelAgo(r.at)}</span><button type="button" data-rpsound aria-label="${RPsound?'Silenciar':'Activar sonido'}">${RPsound?'🔊':'🔇'}</button><button type="button" data-rpclose aria-label="Cerrar">✕</button></div>
@@ -1514,7 +1523,7 @@ document.addEventListener('click',e=>{const t=e.target;let x;
  if(x=G(t,'[data-goreels]')){e.stopImmediatePropagation();close();if(U.mode!=='web'||U.view!=='home'){U.mode='web';U.view='home';render()}RP=null;return openReelPlayer(0,0)}
  if(x=G(t,'[data-rpnav]')){e.stopImmediatePropagation();const d=+x.dataset.rpnav;return d<0&&RP.i===0?openReelPlayer(RP.g-1,0):openReelPlayer(RP.g,RP.i+d)}
  if(x=G(t,'[data-rpclose]')){e.stopImmediatePropagation();return closeReelPlayer()}
- if(x=G(t,'[data-rpsound]')){e.stopImmediatePropagation();RPsound=!RPsound;x.textContent=RPsound?'🔊':'🔇';if(RPsound&&RP){const r=RP.GR[RP.g].items[RP.i];playSong(r.song,15)}else stopSong();return}
+ if(x=G(t,'[data-rpsound]')){e.stopImmediatePropagation();RPsound=!RPsound;x.textContent=RPsound?'🔊':'🔇';if(RPsound&&RP){playSong(RP.song,15)}else stopSong();return}
  if(x=G(t,'[data-rpopen]')){e.stopImmediatePropagation();const id=x.dataset.rpopen;if(RP){cancelAnimationFrame(RP.raf);RP=null}stopSong();document.body.style.overflow='';close();U.prev=U.view;U.view='prop';U.pid=id;render();return scrollTo(0,0)}
  /* publicar reel desde el editor del agente */
  if(x=G(t,'[data-rpub]')){e.stopImmediatePropagation();if(!R)return;stopReel();const r={id:uid(),agent:U.me,pid:R.pid,song:R.song,sty:R.sty,items:JSON.parse(JSON.stringify(R.items)),at:Date.now(),views:0,likes:0};S.reels.unshift(r);logPost('reel');save();rr();
