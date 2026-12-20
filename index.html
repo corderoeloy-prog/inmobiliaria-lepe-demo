@@ -1437,8 +1437,8 @@ function reelCard(r,i){const p=S.props.find(x=>x.id===r.pid),a=AG(r.agent),cap=(
  <span class="rca">${r.auto?`<span class="brav">${LOGO(26)}</span>`:avatar(a,30)}<span><b>${r.auto?BRAND:esc(a.name.split(' ')[0])}</b><small>${r.auto?'Destacada':reelAgo(r.at)}</small></span></span>
  ${cap?`<span class="rcc">${esc(cap)}</span>`:''}<span class="rcp">${ico('play',22)}</span><span class="rcb"><b>${eur(p.price)}${p.operation==='alquiler'?'/mes':''}</b><small>${esc(p.loc)}</small></span>${!r.auto&&Date.now()-r.at<DAY?'<span class="rcn">NUEVO</span>':''}</button>`}
 function reelsTop(){const F=reelFeed();if(!F.length)return '';S.seenR=S.seenR||[];
- const sh=new Set();return `<div class="stories rtop2" role="list" aria-label="Reels">${F.map((r,i)=>{const kk=r.auto?r.id:r.agent;if(sh.has(kk))return '';sh.add(kk);const p=S.props.find(x=>x.id===r.pid),a=AG(r.agent),seen=S.seenR.includes(r.id);const img=r.auto?firstPhoto(p):(a&&a.photo)||firstPhoto(p);
- return `<button type="button" class="st ${seen?'seen':''}" data-rv="${i}" role="listitem"><span class="ring2"><img src="${img}" alt=""></span>${!r.auto&&Date.now()-r.at<DAY&&!seen?'<span class="stn">NUEVO</span>':''}<span class="nm">${r.auto?esc(p.loc):esc(a.name.split(' ')[0])}</span></button>`}).join('')}</div>`}
+ const sh=new Set();return `<div class="stories rtop2" role="list" aria-label="Reels">${F.map((r,i)=>{if(sh.has(r.pid))return '';sh.add(r.pid);const p=S.props.find(x=>x.id===r.pid),a=AG(r.agent),seen=S.seenR.includes(r.id);const img=firstPhoto(p);
+ return `<button type="button" class="st ${seen?'seen':''}" data-rv="${i}" role="listitem"><span class="ring2"><img src="${img}" alt=""></span>${!r.auto&&Date.now()-r.at<DAY&&!seen?'<span class="stn">NUEVO</span>':''}<span class="nm">${esc(p.loc)}</span></button>`}).join('')}</div>`}
 
 /* reproductor a pantalla completa */
 let RP=null,RPsound=true;
