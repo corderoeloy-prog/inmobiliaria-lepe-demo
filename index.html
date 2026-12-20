@@ -1286,9 +1286,7 @@ const mtof=m=>440*2**((m-69)/12);
 function note(ctx,out,f,t,d,type,vol,atk=.01){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+atk);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)}
 function noise(ctx,out,t,d,vol,hp=6000){const b=ctx.createBuffer(1,ctx.sampleRate*d,ctx.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();f.type='highpass';f.frequency.value=hp;s.buffer=b;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(out);s.start(t)}
 function kick(ctx,out,t){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(out);o.start(t);o.stop(t+.35)}
-function playSong(k,secs=16,dest){stopSong();const s=SONGS.find(x=>x.k===k);if(!s)return;AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume?.();
- const ctx=AC,master=ctx.createGain();master.gain.value=.55;const comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);if(dest)comp.connect(dest);
- const t0=ctx.currentTime+.08,beat=60/s.bpm,bar=beat*4,nb=Math.ceil(secs/bar);
+function schedSong(ctx,master,s,secs,t0){const beat=60/s.bpm,bar=beat*4,nb=Math.ceil(secs/bar);
  for(let b=0;b<nb;b++){const c=s.ch[b%4],tb=t0+b*bar;
   if(s.pad)c.forEach(m=>note(ctx,master,mtof(m),tb,bar*1.05,'triangle',.07,.4));
   if(s.bass)for(let i=0;i<8;i++)note(ctx,master,mtof(c[0]-12),tb+i*beat/2,beat/2,'sawtooth',.05);
@@ -1296,9 +1294,13 @@ function playSong(k,secs=16,dest){stopSong();const s=SONGS.find(x=>x.k===k);if(!
   if(s.arp){const seq=s.arp===2?[0,1,2,1,0,1,2,1]:s.arp===3?[0,2,1,2,0,2,1,2]:[0,1,2,1];const step=bar/seq.length;seq.forEach((n,i)=>note(ctx,master,mtof(c[n]+12),tb+i*step,step*2.2,'triangle',.09))}
   if(s.pluck)[0,1,2,1,0,2,1,2].forEach((n,i)=>note(ctx,master,mtof(c[n]+12),tb+i*beat/2,.35,'square',.025,.003));
   for(let i=0;i<4;i++){const tt=tb+i*beat;if(s.kick)kick(ctx,master,tt);if(s.shk||s.kick)noise(ctx,master,tt+beat/2,.05,.05);if((s.snare||s.clap)&&i%2)noise(ctx,master,tt,s.clap?.12:.2,s.clap?.25:.3,s.clap?1500:1000)}}
+}
+function playSongWA(k,secs=16,dest){stopSong();const s=SONGS.find(x=>x.k===k);if(!s)return;AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume?.();
+ const ctx=AC,master=ctx.createGain();master.gain.value=.55;const comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);if(dest)comp.connect(dest);
+ const t0=ctx.currentTime+.08;schedSong(ctx,master,s,secs,t0);
  master.gain.setValueAtTime(.55,t0+secs-1.2);master.gain.linearRampToValueAtTime(.0001,t0+secs);
  MUS={master,end:setTimeout(()=>{MUS=null;document.querySelectorAll('[data-song].on').forEach(b=>b.classList.remove('playing'))},secs*1000)}}
-function stopSong(){if(MUS){try{MUS.master.gain.cancelScheduledValues(AC.currentTime);MUS.master.gain.setValueAtTime(MUS.master.gain.value,AC.currentTime);MUS.master.gain.linearRampToValueAtTime(.0001,AC.currentTime+.15);setTimeout(()=>{try{MUS&&MUS.master.disconnect()}catch(e){}},200)}catch(e){}clearTimeout(MUS.end);MUS=null}}
+function stopSongWA(){if(MUS){try{MUS.master.gain.cancelScheduledValues(AC.currentTime);MUS.master.gain.setValueAtTime(MUS.master.gain.value,AC.currentTime);MUS.master.gain.linearRampToValueAtTime(.0001,AC.currentTime+.15);setTimeout(()=>{try{MUS&&MUS.master.disconnect()}catch(e){}},200)}catch(e){}clearTimeout(MUS.end);MUS=null}}
 
 /* ================== EDITOR DE REELS ================== */
 const RSTY={clasico:'Clásico',cinta:'Cinta',neon:'Neón'};
@@ -1481,35 +1483,38 @@ const reelLeft=r=>{const now=Date.now(),fresh=S.reels.filter(x=>reelOk(x)&&now-x
 const reelAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?`hace ${Math.max(1,m)} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} d`};
 function autoReels(n){return [...pubProps()].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,n).map((p,k)=>({id:'auto-'+p.id,auto:1,agent:p.agent,pid:p.id,song:['brisa','atardecer','verano'][k%3],sty:'cinta',items:[{t:'text',v:k===0?'🔥 La más vista':'⭐ Muy vista',x:.5,y:.2,s:60}],at:p.created||Date.now(),views:p.views||0}))}
 function newReels(){return pubProps().filter(p=>p.created&&Date.now()-p.created<7*DAY).sort((a,b)=>b.created-a.created).slice(0,5).map(p=>({id:'new-'+p.id,auto:1,isnew:1,agent:p.agent,pid:p.id,song:'verano',sty:'cinta',items:[{t:'text',v:'🆕 ¡Novedad!',x:.5,y:.2,s:64}],at:p.created,views:p.views||0}))}
-function reelFeed(){const L=liveReels(),NW=newReels(),used=new Set();const out=[];for(const r of [...[...L,...NW].filter(r=>Date.now()-r.at<DAY).sort((x,y)=>y.at-x.at),...L,...NW,...autoReels(8)]){if(used.has(r.pid))continue;used.add(r.pid);out.push(r)}return out.slice(0,12)}
+function reelFeed(){const L=liveReels(),NW=newReels(),used=new Set();const out=[];for(const r of [...[...L,...NW].filter(r=>Date.now()-r.at<DAY).sort((x,y)=>y.at-x.at),...L,...NW,...autoReels(8)]){if(used.has(r.pid))continue;used.add(r.pid);out.push(r)}return out.slice(0,24)}
+function reelGroups(){const m=new Map();for(const r of reelFeed()){const p=S.props.find(x=>x.id===r.pid);if(!p)continue;if(!m.has(p.loc))m.set(p.loc,[]);m.get(p.loc).push(r)}return [...m].map(([loc,items])=>({loc,items}))}
 function reelCard(r,i){const p=S.props.find(x=>x.id===r.pid),a=AG(r.agent),cap=(r.items.find(x=>x.t==='text')||{}).v||'';
  return `<button type="button" class="rc ${r.auto?'auto':''}" data-rv="${i}" aria-label="Ver reel de ${esc(a?.name||BRAND)}"><img src="${firstPhoto(p)}" alt="" loading="lazy"><span class="rcg"></span>
  <span class="rca">${r.auto?`<span class="brav">${LOGO(26)}</span>`:avatar(a,30)}<span><b>${r.auto?BRAND:esc(a.name.split(' ')[0])}</b><small>${r.auto?'Destacada':reelAgo(r.at)}</small></span></span>
  ${cap?`<span class="rcc">${esc(cap)}</span>`:''}<span class="rcp">${ico('play',22)}</span><span class="rcb"><b>${eur(p.price)}${p.operation==='alquiler'?'/mes':''}</b><small>${esc(p.loc)}</small></span>${!r.auto&&Date.now()-r.at<DAY?'<span class="rcn">NUEVO</span>':''}</button>`}
-function reelsTop(){const F=reelFeed();if(!F.length)return '';S.seenR=S.seenR||[];
- const sh=new Set();return `<div class="stories rtop2" role="list" aria-label="Reels">${F.map((r,i)=>{if(sh.has(r.pid))return '';sh.add(r.pid);const p=S.props.find(x=>x.id===r.pid),a=AG(r.agent),seen=S.seenR.includes(r.id);const img=firstPhoto(p);
- return `<button type="button" class="st ${seen?'seen':''}" data-rv="${i}" role="listitem"><span class="ring2"><img src="${img}" alt=""></span>${Date.now()-r.at<DAY&&(!r.auto||r.isnew)&&!seen?'<span class="stn">NUEVO</span>':''}<span class="nm">${esc(p.loc)}</span></button>`}).join('')}</div>`}
+function reelsTop(){const GR=reelGroups();if(!GR.length)return '';S.seenR=S.seenR||[];
+ return `<div class="stories rtop2" role="list" aria-label="Reels por zona">${GR.map((g,i)=>{const r=g.items[0],p=S.props.find(x=>x.id===r.pid),seen=g.items.every(x=>S.seenR.includes(x.id)),nw=g.items.some(x=>Date.now()-x.at<DAY&&(!x.auto||x.isnew)&&!S.seenR.includes(x.id));
+ return `<button type="button" class="st ${seen?'seen':''}" data-rv="${i}" role="listitem" aria-label="Reels de ${esc(g.loc)}"><span class="ring2"><img src="${firstPhoto(p)}" alt=""></span>${nw?'<span class="stn">NUEVO</span>':''}<span class="nm">${esc(g.loc)}</span></button>`}).join('')}</div>`}
 
 /* reproductor a pantalla completa */
 let RP=null,RPsound=true;
-async function openReelPlayer(i){const F=reelFeed();if(!F[i]){closeReelPlayer();return}if(RP)cancelAnimationFrame(RP.raf);clearTimeout(RP?.t);
- const r=F[i],p=S.props.find(x=>x.id===r.pid),a=AG(r.agent);if(!RP)navLayerOpen();RP={i,F,raf:0};
- S.seenR=S.seenR||[];if(!S.seenR.includes(r.id))S.seenR.push(r.id);if(!r.auto)r.views=(r.views||0)+1;save()
- $('#layer').innerHTML=`<div class="rplay" role="dialog" aria-modal="true" aria-label="Reel"><div class="sbars">${F.map((_,k)=>`<span class="${k<i?'done':''}"><i id="${k===i?'rpbar':''}"></i></span>`).join('')}</div>
- <div class="shead">${r.auto?`<span class="brav">${LOGO(34)}</span><b>${BRAND}</b>`:`${avatar(a,36)}<b>${esc(a.name)}</b>`}<span>${r.isnew?'Novedad · '+reelAgo(r.at):r.auto?'Destacada':reelAgo(r.at)}</span><button type="button" data-rpsound aria-label="${RPsound?'Silenciar':'Activar sonido'}">${RPsound?'🔊':'🔇'}</button><button type="button" data-rpclose aria-label="Cerrar">✕</button></div>
+async function openReelPlayer(g,i=0){const GR=RP&&RP.GR||reelGroups();if(i<0){g--;i=0}if(GR[g]&&i>=GR[g].items.length){g++;i=0}if(!GR[g]){closeReelPlayer();return}
+ if(RP)cancelAnimationFrame(RP.raf);const items=GR[g].items,r=items[i],p=S.props.find(x=>x.id===r.pid),a=AG(r.agent);if(!RP)navLayerOpen();const tok={};RP={g,i,GR,raf:0,tok};
+ if(RPsound)playSong(r.song,15);else stopSong();
+ S.seenR=S.seenR||[];if(!S.seenR.includes(r.id))S.seenR.push(r.id);if(!r.auto)r.views=(r.views||0)+1;save();
+ $('#layer').innerHTML=`<div class="rplay" role="dialog" aria-modal="true" aria-label="Reels de ${esc(GR[g].loc)}"><div class="sbars">${items.map((_,k)=>`<span class="${k<i?'done':''}"><i id="${k===i?'rpbar':''}"></i></span>`).join('')}</div>
+ <div class="shead">${r.auto?`<span class="brav">${LOGO(34)}</span><b>${esc(GR[g].loc)}</b>`:`${avatar(a,36)}<b>${esc(GR[g].loc)}</b>`}<span>${r.isnew?'Novedad · '+reelAgo(r.at):r.auto?'Destacada':esc(a.name.split(' ')[0])+' · '+reelAgo(r.at)}</span><button type="button" data-rpsound aria-label="${RPsound?'Silenciar':'Activar sonido'}">${RPsound?'🔊':'🔇'}</button><button type="button" data-rpclose aria-label="Cerrar">✕</button></div>
  <canvas id="rpcv" width="720" height="1280"></canvas><button type="button" class="sprev" data-rpnav="-1" aria-label="Anterior"></button><button type="button" class="snext" data-rpnav="1" aria-label="Siguiente"></button>
  <div class="sfoot"><div class="two"><button type="button" class="btn" data-rpopen="${p.id}">Ver casa</button><button type="button" class="btn wa" data-wagent="${p.agent}" data-p="${p.id}">${WAI} WhatsApp</button></div></div><span class="ph-note" style="top:auto;bottom:96px">Foto de ejemplo</span></div>`;
  document.body.style.overflow='hidden';
- const cv=$('#rpcv'),c=cv.getContext('2d'),sl=reelSlides(r,a),imgs=await reelImgs(sl);if(!RP||RP.i!==i)return;
- if(RPsound)playSong(r.song,15);const t0=performance.now();
- const loop=async()=>{if(!RP||RP.i!==i||!$('#rpcv'))return;const t=(performance.now()-t0)/1000;if(t>=15)return openReelPlayer(i+1);await reelFrame(c,720,1280,t,imgs,sl,r);const b=$('#rpbar');if(b)b.style.width=(t/15*100)+'%';RP.raf=requestAnimationFrame(loop)};loop()}
-function closeReelPlayer(fromPop){if(RP){cancelAnimationFrame(RP.raf);RP=null}stopSong();try{SIL&&SIL.pause()}catch(e){}document.body.style.overflow='';if(fromPop)$('#layer').innerHTML='';else close();if(U.mode==='web'&&U.view==='home'){const y=scrollY;render();scrollTo(0,y)}}
+ const cv=$('#rpcv'),c=cv.getContext('2d'),sl=reelSlides(r,a),imgs=await reelImgs(sl);if(!RP||RP.tok!==tok)return;
+ const t0=performance.now();
+ const loop=async()=>{if(!RP||RP.tok!==tok||!$('#rpcv'))return;const t=(performance.now()-t0)/1000;if(t>=15)return openReelPlayer(g,i+1);await reelFrame(c,720,1280,t,imgs,sl,r);const b=$('#rpbar');if(b)b.style.width=(t/15*100)+'%';if(RP&&RP.tok===tok)RP.raf=requestAnimationFrame(loop)};loop()}
+function closeReelPlayer(fromPop){if(RP){cancelAnimationFrame(RP.raf);RP=null}stopSong();document.body.style.overflow='';if(fromPop)$('#layer').innerHTML='';else close();if(U.mode==='web'&&U.view==='home'){const y=scrollY;render();scrollTo(0,y)}}
 document.addEventListener('click',e=>{const t=e.target;let x;
  if(G(t,'.modal [data-rrec]'))close();
- if(x=G(t,'[data-rv]')){e.stopImmediatePropagation();return openReelPlayer(+x.dataset.rv)}
- if(x=G(t,'[data-rpnav]')){e.stopImmediatePropagation();return openReelPlayer(RP.i+ +x.dataset.rpnav)}
+ if(x=G(t,'[data-rv]')){e.stopImmediatePropagation();RP=null;return openReelPlayer(+x.dataset.rv,0)}
+ if(x=G(t,'[data-goreels]')){e.stopImmediatePropagation();close();if(U.mode!=='web'||U.view!=='home'){U.mode='web';U.view='home';render()}RP=null;return openReelPlayer(0,0)}
+ if(x=G(t,'[data-rpnav]')){e.stopImmediatePropagation();const d=+x.dataset.rpnav;return d<0&&RP.i===0?openReelPlayer(RP.g-1,0):openReelPlayer(RP.g,RP.i+d)}
  if(x=G(t,'[data-rpclose]')){e.stopImmediatePropagation();return closeReelPlayer()}
- if(x=G(t,'[data-rpsound]')){e.stopImmediatePropagation();RPsound=!RPsound;x.textContent=RPsound?'🔊':'🔇';if(RPsound&&RP){const r=RP.F[RP.i];playSong(r.song,12)}else stopSong();return}
+ if(x=G(t,'[data-rpsound]')){e.stopImmediatePropagation();RPsound=!RPsound;x.textContent=RPsound?'🔊':'🔇';if(RPsound&&RP){const r=RP.GR[RP.g].items[RP.i];playSong(r.song,15)}else stopSong();return}
  if(x=G(t,'[data-rpopen]')){e.stopImmediatePropagation();const id=x.dataset.rpopen;if(RP){cancelAnimationFrame(RP.raf);RP=null}stopSong();document.body.style.overflow='';close();U.prev=U.view;U.view='prop';U.pid=id;render();return scrollTo(0,0)}
  /* publicar reel desde el editor del agente */
  if(x=G(t,'[data-rpub]')){e.stopImmediatePropagation();if(!R)return;stopReel();const r={id:uid(),agent:U.me,pid:R.pid,song:R.song,sty:R.sty,items:JSON.parse(JSON.stringify(R.items)),at:Date.now(),views:0,likes:0};S.reels.unshift(r);logPost('reel');save();rr();
@@ -1533,7 +1538,7 @@ function render(){render0();navSync()}
 addEventListener('popstate',e=>{
  if(NAV.ign){NAV.ign--;if(!NAV.ign){navSync();if(NAV.wantLayer&&$('#layer').innerHTML){NAV.wantLayer=0;navLayerOpen()}NAV.wantLayer=0}return}
  NAV.pop=1;try{
-  if($('#layer').innerHTML){if(typeof ST!=='undefined'&&ST){clearTimeout(ST.t);ST=null}if(RP){cancelAnimationFrame(RP.raf);RP=null;stopSong();try{SIL&&SIL.pause()}catch(e){}}if(typeof T!=='undefined')T=null;$('#layer').innerHTML='';document.body.style.overflow='';const y=scrollY;render0();scrollTo(0,y);return}
+  if($('#layer').innerHTML){if(typeof ST!=='undefined'&&ST){clearTimeout(ST.t);ST=null}if(RP){cancelAnimationFrame(RP.raf);RP=null;stopSong();}if(typeof T!=='undefined')T=null;$('#layer').innerHTML='';document.body.style.overflow='';const y=scrollY;render0();scrollTo(0,y);return}
   const st=e.state&&e.state.u;if(!st){Object.assign(U,{mode:'web',view:'home',pid:null});render0();return}
   if(typeof stopReel==='function')stopReel();Object.assign(U,st);render0();scrollTo(0,0)}finally{NAV.pop=0}});
 /* en la app instalada (sin barra de Safari) no hay gesto de atrás: lo imitamos deslizando desde el borde izquierdo */
@@ -1592,20 +1597,28 @@ document.addEventListener('click',e=>{const t=e.target;
  else if(G(t,'[data-bdg]')){const b=badges()[+G(t,'[data-bdg]').dataset.bdg];if(b[3])confetti(`${b[0]} ${b[1]}`);else toast(`🔒 ${b[2]} para desbloquearlo`)}
  setTimeout(badgeCheck,700)},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&RP){e.stopImmediatePropagation();closeReelPlayer()}},true);
-/* ================== SONIDO EN IPHONE ==================
-   iOS silencia el audio web con el interruptor de silencio y si el audio no se activa dentro del mismo toque.
-   1) Activamos el audio en el primer toque (sin esperar a nada).
-   2) Un <audio> silencioso en bucle pasa el audio a modo «reproducción», que suena aunque el interruptor esté en silencio. */
-let SIL=null;
-function silentUrl(){const sr=8000,n=sr/2,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+/* ================== SONIDO FIABLE EN IPHONE ==================
+   Cada canción se «graba» una vez en el propio móvil (sin internet) y se reproduce como un audio normal:
+   suena aunque el iPhone esté en silencio y no se corta al moverse por la pantalla.
+   Para crear el vídeo del reel se sigue usando la mezcla en directo. */
+const SONGURL={},SONGP={};let MA=null,MUSK=null;
+function wavUrl(buf){const d=buf.getChannelData(0),n=d.length,sr=buf.sampleRate,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
- return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
-function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
- try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();const s=AC.createBufferSource();s.buffer=AC.createBuffer(1,1,22050);s.connect(AC.destination);s.start(0)}catch(e){}
- try{if(!SIL){SIL=new Audio(silentUrl());SIL.loop=true;SIL.setAttribute('playsinline','');SIL.volume=.01}if(SIL.paused)SIL.play().catch(()=>{})}catch(e){}}
-const soundTap=t=>G(t,'[data-rv],[data-rpnav],[data-rpsound],[data-song],[data-rplay],[data-rrec]');
-['touchend','click'].forEach(ev=>window.addEventListener(ev,e=>{if(soundTap(e.target))unlockAudio()},true));
-const _playSong=playSong;playSong=function(k,secs,dest){if(AC&&AC.state!=='running')AC.resume();return _playSong(k,secs,dest)};
+ for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function renderSong(k){if(SONGURL[k])return Promise.resolve(SONGURL[k]);if(SONGP[k])return SONGP[k];const s=SONGS.find(x=>x.k===k);if(!s)return Promise.resolve(null);
+ return SONGP[k]=new Promise(res=>{try{const sr=22050,secs=15,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,O=new OC(1,sr*secs,sr),m=O.createGain();m.gain.value=.6;const comp=O.createDynamicsCompressor();m.connect(comp);comp.connect(O.destination);
+  schedSong(O,m,s,secs,.03);m.gain.setValueAtTime(.6,secs-1.4);m.gain.linearRampToValueAtTime(.0001,secs-.05);
+  const done=buf=>{SONGURL[k]=wavUrl(buf);res(SONGURL[k])};const r=O.startRendering();if(r&&r.then)r.then(done,()=>res(null));else O.oncomplete=e=>done(e.renderedBuffer)}catch(e){res(null)}})}
+setTimeout(()=>SONGS.reduce((pr,s)=>pr.then(()=>renderSong(s.k)),Promise.resolve()),1200);
+function mainAudio(){if(!MA){MA=new Audio();MA.setAttribute('playsinline','');MA.preload='auto'}return MA}
+function playSong(k,secs=15,dest){if(dest)return playSongWA(k,secs,dest);stopSong();MUSK=k;const a=mainAudio(),go=u=>{if(MUSK!==k||!u)return;if(a.src!==u)a.src=u;try{a.currentTime=0}catch(e){}a.play().catch(()=>{})};
+ if(SONGURL[k])go(SONGURL[k]);else renderSong(k).then(go)}
+function stopSong(){MUSK=null;stopSongWA();if(MA){try{MA.pause()}catch(e){}}}
+/* en el primer toque dejamos el audio «desbloqueado» para que después pueda sonar solo */
+let UNL=0;function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}
+ const a=mainAudio();if(!UNL&&a.paused){UNL=1;if(!a.src)a.src=SONGURL.brisa||'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=';a.play().then(()=>{if(!MUSK)a.pause()}).catch(()=>{UNL=0})}}
+['touchend','click'].forEach(ev=>window.addEventListener(ev,()=>unlockAudio(),{capture:true,passive:true}));
 
 /* ================== render y modales ================== */
 function render0(){if(!(U.mode==='agent'&&U.tab==='redes'&&U.rt==='reels')&&typeof stopReel==='function'&&RA)stopReel();document.body.className=U.mode==='web'?'':U.mode==='admin'?'app adm':'app';
