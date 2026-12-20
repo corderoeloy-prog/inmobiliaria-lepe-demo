@@ -629,6 +629,75 @@ body.adm{--pri:#0b2545;--pri2:#e8edf4;--pri3:#0b2545}
 .hero3+.stories{border-radius:24px 24px 0 0;margin-top:-18px;position:relative;z-index:3}
 .sbox.glass .where select{color:var(--ink)}.sbox.glass .where{color:var(--ink)}
 .rrow .th{display:block}.rbt{flex:none;width:118px}.rbt .btn{width:100%}
+/* ===== reels arriba del inicio ===== */
+.rtop{display:grid;gap:10px;padding:12px 0 6px;background:#fff}
+.rth{display:flex;align-items:flex-end;justify-content:space-between;padding:0 16px}.rth h2{font-size:22px;letter-spacing:-.02em}
+.rstrip{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}.rstrip::-webkit-scrollbar{display:none}
+.rc{position:relative;flex:0 0 auto;width:42vw;max-width:200px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;scroll-snap-align:start;color:#fff;text-align:left;box-shadow:0 10px 24px rgb(11 37 69/18%);background:#0b2545}
+.rcg{position:absolute;inset:0;background:linear-gradient(#0009,transparent 30%,transparent 55%,#000c)}
+.rc:not(.auto){outline:3px solid transparent;background:linear-gradient(#0b2545,#0b2545) padding-box}
+.rc:not(.auto)::before{content:"";position:absolute;inset:0;border-radius:20px;padding:3px;background:linear-gradient(135deg,#ff6b4a,#f5a524,#19b8d6);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:2;pointer-events:none}
+.rca{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:7px;align-items:center;z-index:1}.rca b{display:block;font-size:13px;line-height:1.1}.rca small{font-size:11px;opacity:.85}
+.rca .av,.rca .brav{border:2px solid #fff;border-radius:50%;flex:0 0 auto}
+.rcc{position:absolute;left:10px;right:10px;top:40%;z-index:1;background:#fff;color:var(--ink);font-weight:800;font-size:13px;padding:5px 8px;border-radius:9px;justify-self:center;text-align:center;box-shadow:0 4px 12px #0003}
+.rcp{position:absolute;top:50%;left:50%;transform:translate(-50%,30%);width:44px;height:44px;border-radius:50%;background:rgb(255 255 255/25%);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;z-index:1}
+.rcb{position:absolute;left:10px;right:10px;bottom:10px;z-index:1;display:grid}.rcb b{font-size:17px}.rcb small{font-size:12px;opacity:.9}
+.rcn{position:absolute;top:46px;right:8px;z-index:1;background:var(--acc);font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px;letter-spacing:.04em}
+.qs{padding:18px 16px 8px;display:grid;gap:4px;background:#fff}.qs h1{font-size:clamp(28px,8vw,40px);letter-spacing:-.03em;line-height:1.02}.qs h1 em{font-style:normal;background:linear-gradient(90deg,#ff6b4a,#f5a524);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qs .sbox{margin:10px 0 0;width:100%;box-shadow:0 8px 26px rgb(11 37 69/10%)}
+.sth{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px 0;background:#fff}
+/* reproductor */
+.rplay{position:fixed;inset:0;z-index:80;background:#000;color:#fff;overflow:hidden}
+.rplay #rpcv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (min-aspect-ratio:3/4){.rplay #rpcv{object-fit:contain}}
+.rplay::after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,transparent 18%,transparent 62%,#000a);pointer-events:none}
+.rplay .shead .av{border:2px solid #fff;border-radius:50%}
+.pubr{background:linear-gradient(90deg,#ff6b4a,#f5a524);color:#fff;min-height:58px;font-size:17px;box-shadow:0 10px 24px rgb(255 107 74/30%)}
+.okbig{display:grid;justify-items:center;text-align:center;gap:6px;padding:6px 0 10px}.okbig>span{font-size:56px;animation:pop2 .5s}
+/* whatsapp bonito */
+.wacard{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:10px 12px}
+.wav{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;font-weight:800;font-size:18px;flex:0 0 auto}.wav.sm{width:30px;height:30px;font-size:14px}
+.tplg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tplg button{display:grid;gap:2px;text-align:left;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.tplg button .te{font-size:22px}.tplg button b{font-size:14px}.tplg button small{color:var(--soft);font-size:12px;line-height:1.25}
+.tplg button.on{border-color:#25d366;background:#effcf3;box-shadow:0 0 0 3px rgb(37 211 102/18%)}
+.waphone{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 26px rgb(11 37 69/10%)}
+.wah{display:flex;gap:10px;align-items:center;background:#075e54;color:#fff;padding:9px 12px}.wah small{opacity:.8;font-size:11px;margin-left:auto}
+.wabg{background:#efe7dd radial-gradient(#0000000d 1px,transparent 1px) 0 0/14px 14px;padding:14px 12px 10px;display:grid;justify-items:end;gap:2px}
+.wab2{background:#d9fdd3;color:#111b21;border-radius:12px 2px 12px 12px;padding:9px 11px;font-size:14.5px;line-height:1.42;white-space:pre-wrap;max-width:92%;box-shadow:0 1px 1px #0002}
+.wat{font-size:11px;color:#53bdeb}
+.wtips{display:flex;flex-wrap:wrap;gap:6px}.wtips span{font-size:12px;font-weight:700;background:var(--bg);border-radius:99px;padding:6px 10px}
+/* equipo */
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;padding:10px 0 0}
+.pd{display:grid;justify-items:center;gap:4px;text-align:center;position:relative}
+.pd b{font-size:14px}.pd span{font-size:12px;color:var(--soft);font-weight:700}
+.pd i{font-style:normal;width:100%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;border-radius:14px 14px 0 0;margin-top:4px}
+.pd.p1 i{height:86px;background:linear-gradient(#f5a524,#ff6b4a)}.pd.p2 i{height:62px;background:linear-gradient(#1474e0,#0b3d7a)}.pd.p3 i{height:46px;background:linear-gradient(#19b8d6,#14b8a6)}
+.pd .av{box-shadow:0 0 0 3px #fff,0 6px 16px #0002;border-radius:50%}
+.crown{position:absolute;top:-22px;font-size:24px;animation:pop2 .6s}
+.goalr{display:flex;gap:14px;align-items:center}
+.tbars{display:grid;gap:10px}.tb{display:flex;gap:10px;align-items:center}.tbt{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.tbar{display:block;height:9px;border-radius:9px;background:var(--bg);overflow:hidden;margin-top:4px}.tbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#1474e0,#19b8d6);animation:grow .8s ease-out both}
+@keyframes grow{from{width:0}}
+.live{color:var(--bad);font-size:12px;font-weight:800;animation:blink 1.6s infinite}@keyframes blink{50%{opacity:.35}}
+.tfeed{display:grid;gap:10px}.tfeed>div{display:flex;gap:10px;align-items:center;position:relative}.tfeed .te{position:absolute;left:22px;top:20px;font-size:14px}.tfeed .g{font-size:14px}.tfeed small{display:block;color:var(--soft);font-size:12px}
+.buyer{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--pri2)}.buyer>span{font-size:20px}
+.zgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.zgrid>div{display:grid;gap:4px;padding:10px;border-radius:14px;background:var(--bg)}.zgrid>div span{display:flex;gap:2px;font-size:12px;color:var(--soft);font-weight:700}
+.zgrid .free{background:var(--sun2);border:1.5px dashed var(--sun)}
+.teamc{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:linear-gradient(120deg,#fff3dc,#ffece6);text-align:left;width:100%}
+.avs{display:flex}.avs .av{border:2px solid #fff;border-radius:50%;margin-left:-10px}.avs .av:first-child{margin-left:0}
+.teamc .ar{margin-left:auto;font-size:22px;color:var(--soft)}
+.homefab{position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:55;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgb(11 37 69/22%);display:grid;place-items:center;color:var(--ink)}
+@keyframes pop2{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.story,.rplay{z-index:210}
+.rc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 9s ease-in-out infinite alternate}
+.rc .rca img.av{position:static;animation:none;object-fit:cover}
+.rplay #rpcv{object-fit:contain!important;top:calc(64px + env(safe-area-inset-top));bottom:calc(84px + env(safe-area-inset-bottom));height:auto;width:100%;inset:auto 0}
+.rplay #rpcv{position:absolute;top:calc(64px + env(safe-area-inset-top));bottom:calc(84px + env(safe-area-inset-bottom));left:0;right:0;width:100%;height:calc(100% - 148px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.rplay::after{display:none}
+.rplay .sfoot{gap:0}
+.wacard .g{display:grid;gap:2px}
+.goalr .g,.teamc .g{display:grid;gap:2px}
 </style>
 </head>
 <body>
@@ -753,7 +822,7 @@ const storyList=()=>[...pubProps()].sort((a,b)=>(b.views||0)-(a.views||0)).slice
 function storiesRow(){const L=storyList();if(!L.length)return '';
  return `<div class="stories" role="list" aria-label="Casas más vistas">${L.map((p,i)=>`<button type="button" class="st ${S.seenSt.includes(p.id)?'seen':''}" data-story="${i}" role="listitem"><span class="ring2"><img src="${firstPhoto(p)}" alt=""></span><span class="nm">${i===0?'🔥 ':''}${esc(p.loc)}</span></button>`).join('')}</div>`}
 let ST=null;
-function openStory(i){const L=storyList();if(!L[i]){closeStory();return}clearTimeout(ST?.t);ST={i,L};const p=L[i],a=AG(p.agent);p.views=(p.views||0)+1;if(!S.seenSt.includes(p.id))S.seenSt.push(p.id);save();
+function openStory(i){const L=storyList();if(!L[i]){closeStory();return}navLayerOpen();clearTimeout(ST?.t);ST={i,L};const p=L[i],a=AG(p.agent);p.views=(p.views||0)+1;if(!S.seenSt.includes(p.id))S.seenSt.push(p.id);save();
  $('#layer').innerHTML=`<div class="story" role="dialog" aria-modal="true" aria-label="Historia"><div class="sbars">${L.map((_,k)=>`<span class="${k<i?'done':''}"><i class="${k===i?'run':''}"></i></span>`).join('')}</div><img class="sbg" src="${firstPhoto(p)}" alt="${esc(p.title)}"><div class="shead"><span class="brav">${LOGO(34)}</span><b>${BRAND}</b><span>${num(p.views)} vistas</span><button type="button" data-sclose aria-label="Cerrar">✕</button></div><button type="button" class="sprev" data-snav="-1" aria-label="Anterior"></button><button type="button" class="snext" data-snav="1" aria-label="Siguiente"></button><div class="sfoot"><span class="pill acc" style="justify-self:start">${i===0?'🔥 La más vista':drop(p)>0?'↓ Ha bajado de precio':isNewP(p)?'🆕 Recién llegada':'⭐ Muy vista'}</span><b class="sp">${eur(p.price)}${p.operation==='alquiler'?'/mes':''}</b><span>${esc(p.title)} · ${esc(p.loc)}</span><div class="two"><button type="button" class="btn" data-sopen="${p.id}">Ver casa</button><button type="button" class="btn wa" data-wagent="${p.agent}" data-p="${p.id}">${WAI} WhatsApp</button></div></div><span class="ph-note" style="top:auto;bottom:150px">Foto de ejemplo</span></div>`;
  ST.t=setTimeout(()=>openStory(i+1),5000)}
 function closeStory(){if(ST)clearTimeout(ST.t);ST=null;close();if(U.mode==='web'&&U.view==='home'){const y=scrollY;render();scrollTo(0,y)}}
@@ -768,10 +837,9 @@ function web(){const v=U.view;if(v==='prop')return webProp();if(v==='reels')retu
  const cats=[['Villa','Villas','home','pri'],['Ático','Áticos','build','acc'],['Casa','Casas','home','mint'],['Apartamento','Pisos','build','sun'],['pool','Con piscina','sun','pri'],['sea','Vistas al mar','star','mint'],['drop','Bajadas','trend','acc'],['map','En el mapa','pin','sun']];
  const HC=[['all','Todo','grid'],['Casa','Casas','home'],['Apartamento','Pisos','build'],['Ático','Áticos','build'],['Villa','Villas','star'],['Garaje','Garajes','key'],['Local','Locales','tag'],['Trastero','Trasteros','img'],['pool','Piscina','sun'],['drop','Bajadas','trend']],hc=U.hcat||'all';
  const hp=[...pub].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,4).map(firstPhoto);
- return `${appbar()}<section class="hero3"><div class="slides">${hp.map((u,k)=>`<img src="${u}" alt="" style="animation-delay:${k*4}s">`).join('')}</div><span class="ph-note">Fotos de ejemplo</span>
- <div class="hin"><span class="lab3">Huelva · Costa de la Luz</span><h1>Vive donde<br><em>empieza el mar</em></h1><p>${pub.length} inmuebles de Ayamonte a El Rompido</p>
- <form class="sbox glass" id="search"><div class="tabs3">${[['venta','Comprar'],['alquiler','Alquilar']].map(([k,l])=>`<button type="button" class="${f.op===k?'on':''}" data-op="${k}">${l}</button>`).join('')}<button type="button" data-sell>Vender</button></div><label class="where">${ico('pin',20)}<span class="sr">Zona</span><select id="sloc"><option value="">Toda la costa</option>${LOCS.map(l=>`<option ${f.loc===l?'selected':''}>${l}</option>`).join('')}</select></label><button class="gob">${ico('search',20)} Ver ${results({...F0(),op:f.op,loc:f.loc}).length} inmuebles</button></form></div>
- <button type="button" class="down" data-tofeed aria-label="Ver inmuebles">↓</button></section>${storiesRow()}
+ return `${appbar()}${reelsTop()}<section class="qs"><h1>Vive donde <em>empieza el mar</em></h1><p class="small muted">${pub.length} inmuebles de Ayamonte a El Rompido</p>
+ <form class="sbox" id="search"><div class="tabs3">${[['venta','Comprar'],['alquiler','Alquilar']].map(([k,l])=>`<button type="button" class="${f.op===k?'on':''}" data-op="${k}">${l}</button>`).join('')}<button type="button" data-sell>Vender</button></div><label class="where">${ico('pin',20)}<span class="sr">Zona</span><select id="sloc"><option value="">Toda la costa</option>${LOCS.map(l=>`<option ${f.loc===l?'selected':''}>${l}</option>`).join('')}</select></label><button class="gob">${ico('search',20)} Ver ${results({...F0(),op:f.op,loc:f.loc}).length} inmuebles</button></form></section>
+ <div class="sth"><b>Las más vistas</b><span class="small muted">Toca para verlas como historia</span></div>${storiesRow()}
  <div class="hl2" role="tablist" aria-label="Qué buscas">${HC.map(([k,l,i])=>`<button type="button" role="tab" aria-selected="${hc===k}" class="${hc===k?'on':''}" data-hcat="${k}"><span>${ico(i,24)}</span>${l}</button>`).join('')}</div>
  <div class="wrap" style="display:grid;gap:28px;padding-top:6px">
  ${feedBlock()}
@@ -942,7 +1010,7 @@ const zoneCaps=()=>{const a=me();return S.caps.filter(c=>a.zones.includes(c.loc)
 const follow=c=>c.owner===U.me&&c.status==='contactado'&&c.last&&Date.now()-c.last>3*DAY;
 function agent(){const a=me();if(!a||a.status!=='activo'){U.mode='login';U.me=null;return login()}
  let h='';const t=U.tab;
- if(t==='hoy')h=aHoy();else if(t==='cartera')h=U.pid?aEdit():aCartera();else if(t==='add')h=aWizard();else if(t==='captar')h=aCaptar();else if(t==='redes')h=aRedes();else h=aPerfil();
+ if(t==='hoy')h=aHoy();else if(t==='cartera')h=U.pid?aEdit():aCartera();else if(t==='add')h=aWizard();else if(t==='captar')h=aCaptar();else if(t==='redes')h=aRedes();else if(t==='equipo')h=aEquipo();else h=aPerfil();
  const dot={captar:zoneCaps().some(c=>(c.status==='nuevo'&&!c.owner)||follow(c)),hoy:myLeads().some(l=>!l.read)};
  return `<div class="fade">${h}</div><nav class="tabbar" aria-label="App">${TABS.map(([k,l,i])=>k==='add'?`<button type="button" data-tab="add" class="plus ${t==='add'?'on':''}"><span>${ico('plus',26)}</span>${l}</button>`:`<button type="button" data-tab="${k}" class="${t===k?'on':''}">${ico(i,24)}${l}${dot[k]?'<span class="dot"></span>':''}</button>`).join('')}</nav>`}
 function firstSteps(){const a=me();return [[!!a.photo,'Sube tu foto de perfil','perfil'],[a.zones.length>0,'Elige tus zonas de venta','perfil'],[mine().length>0,'Añade tu primer inmueble','add'],[S.caps.some(c=>c.owner===a.id&&c.contacts>0),'Escribe a un propietario','captar'],[S.posts.some(p=>p.agent===a.id),'Publica en redes','redes']]}
@@ -960,6 +1028,7 @@ function aHoy(){const a=me(),now=Date.now();const vs=myLeads().filter(l=>l.visit
  return `${ah(`Hola, ${esc(a.name.split(' ')[0])}`,d,'hoy')}<div class="pb">
  ${top?`<section class="hello"><span class="lab">${top.k}</span><h2>${top.t}</h2><p style="color:#e4e1ff;font-size:14px">${top.s}</p>${top.wa?`<button type="button" class="btn" data-lwa="${top.wa}">${WAI} ${top.b}</button>`:`<button type="button" class="btn" data-tab="${top.go}">${top.b}</button>`}</section>`:'<section class="hello"><span class="lab">Todo al día</span><h2>Nada urgente ahora mismo</h2><p style="color:#e4e1ff;font-size:14px">Buen momento para publicar en redes o mejorar un anuncio.</p><button type="button" class="btn" data-tab="redes">Ver redes de hoy</button></section>'}
  <div class="kpis"><button type="button" data-scroll="agenda"><b>${vs.length}</b><span>Visitas</span></button><button type="button" data-scroll="pend" class="${nw.length?'w':''}"><b>${nw.length}</b><span>Contactos</span></button><button type="button" data-tab="captar"><b>${opps.length}</b><span>Para captar</span></button></div>
+ ${teamCard()}
  ${done<steps.length?`<section class="steps"><div class="sh"><h2>Primeros pasos</h2><span class="pill pri">${done}/${steps.length}</span></div><div class="bar"><i style="width:${done/steps.length*100}%"></i></div>${steps.map(([ok,t,go],i)=>`<button type="button" class="step ${ok?'ok':''}" data-tab="${go}"><span class="c">${ok?'✓':i+1}</span><span class="t">${t}</span>${ok?'':'<span class="ar">›</span>'}</button>`).join('')}</section>`:''}
  <section style="display:grid;gap:12px" id="agenda"><div class="sh"><h2>Agenda de visitas</h2></div>${vs.length?`<div class="list">${vs.map(l=>{const dd=new Date(l.visit),p=S.props.find(x=>x.id===l.prop)||{};return `<div class="row"><span class="ic pri" style="flex-direction:column;width:52px;height:56px;display:grid;line-height:1.1;text-align:center"><span class="small" style="text-transform:capitalize">${dd.toLocaleDateString('es-ES',{weekday:'short'})}</span><b style="font-size:18px">${dd.getDate()}</b></span><div class="g"><span class="t">${esc(l.name)} · ${dd.toTimeString().slice(0,5)}</span><span class="s">${esc(p.title||'')}</span></div><button type="button" class="ic wa" data-lwa="${l.id}" aria-label="Confirmar por WhatsApp">${WAI}</button></div>`}).join('')}</div>`:'<div class="empty"><b>Sin visitas a la vista</b>Cuando un cliente reserve desde la web aparecerá aquí.</div>'}</section>
  ${nw.length?`<section style="display:grid;gap:12px" id="pend"><div class="sh"><h2>Contactos nuevos</h2><span class="pill acc">${nw.length}</span></div><div class="list">${nw.map(l=>`<div class="row"><span class="ic ${l.kind==='valoracion'?'sun':'acc'}">${ico(l.kind==='valoracion'?'tag':'chat',20)}</span><div class="g"><span class="t">${esc(l.name)}</span><span class="s">${l.kind==='valoracion'?`Quiere vender en ${esc(l.zone)} · ${esc(l.range||'')}`:esc((S.props.find(p=>p.id===l.prop)||{}).title||l.msg||'')}</span></div><button type="button" class="ic wa" data-lwa="${l.id}" aria-label="WhatsApp">${WAI}</button></div>`).join('')}</div></section>`:''}
@@ -1186,21 +1255,21 @@ const EMO=['🏡','🔑','🌊','☀️','🔥','❤️','😍','✨','🏖️',
 let R=null,RA=null;
 function reelInit(){const a=me(),ps=S.props.filter(p=>p.agent===a.id&&p.published),p=ps[0]||pubProps()[0];if(!p)return null;
  return {pid:p.id,song:'atardecer',sty:'cinta',items:[{t:'text',v:'¡Mira qué casa! 😍',x:.5,y:.2,s:64},{t:'emo',v:'🔑',x:.82,y:.62,s:110}],sel:0}}
-function reelSlides(){const p=S.props.find(x=>x.id===R.pid),a=me();const extra=S.props.filter(x=>x.loc===p.loc&&x.id!==p.id).slice(0,1).map(firstPhoto);
+function reelSlides(o=R,a=me()){const p=S.props.find(x=>x.id===o.pid)||pubProps()[0];const extra=S.props.filter(x=>x.loc===p.loc&&x.id!==p.id).slice(0,1).map(firstPhoto);
  return [{img:firstPhoto(p),cap:eur(p.price)+(p.operation==='alquiler'?'/mes':''),sub:p.title},{img:firstPhoto(p),zoom:1,cap:specs(p),sub:p.loc},{img:extra[0]||'img/hero.jpg',cap:'Vivir en '+p.loc,sub:'Costa de la Luz'},{end:1,cap:a.name,sub:'WhatsApp '+(a.phone||'')}]}
-function txtBox(c,it,W,H){const x=it.x*W,y=it.y*H,fs=it.s;c.font=FN(800,fs);c.textAlign='center';c.textBaseline='middle';const w=c.measureText(it.v).width;
- if(R.sty==='cinta'){rr2(c,x-w/2-fs*.4,y-fs*.7,w+fs*.8,fs*1.4,fs*.3);c.fillStyle='#fff';c.fill();c.fillStyle='#0b2545';c.fillText(it.v,x,y+2)}
- else if(R.sty==='neon'){c.shadowColor='#19b8d6';c.shadowBlur=28;c.fillStyle='#fff';c.fillText(it.v,x,y);c.fillText(it.v,x,y);c.shadowBlur=0}
+function txtBox(c,it,W,H,sty=R.sty){const x=it.x*W,y=it.y*H,fs=it.s;c.font=FN(800,fs);c.textAlign='center';c.textBaseline='middle';const w=c.measureText(it.v).width;
+ if(sty==='cinta'){rr2(c,x-w/2-fs*.4,y-fs*.7,w+fs*.8,fs*1.4,fs*.3);c.fillStyle='#fff';c.fill();c.fillStyle='#0b2545';c.fillText(it.v,x,y+2)}
+ else if(sty==='neon'){c.shadowColor='#19b8d6';c.shadowBlur=28;c.fillStyle='#fff';c.fillText(it.v,x,y);c.fillText(it.v,x,y);c.shadowBlur=0}
  else{c.lineWidth=fs*.12;c.strokeStyle='rgba(0,0,0,.55)';c.strokeText(it.v,x,y);c.fillStyle='#fff';c.fillText(it.v,x,y)}
  c.textAlign='left';c.textBaseline='alphabetic';return {x:x-w/2-fs*.4,y:y-fs*.7,w:w+fs*.8,h:fs*1.4}}
-async function reelFrame(c,W,H,t,imgs,slides){const n=slides.length,per=15/n,i=Math.min(n-1,Math.floor(t/per)),lt=(t-i*per)/per,sl=slides[i];
+async function reelFrame(c,W,H,t,imgs,slides,o=R){const n=slides.length,per=15/n,i=Math.min(n-1,Math.floor(t/per)),lt=(t-i*per)/per,sl=slides[i];
  if(sl.end){grad(c,W,H,'#0b2545','#1474e0');const L=imgs.logo;if(L)c.drawImage(L,W/2-110,H*.28,220,220);c.fillStyle='#fff';c.textAlign='center';c.font=FN(800,70);c.fillText(BRAND,W/2,H*.28+300);c.font=FN(700,46);c.fillText(sl.cap,W/2,H*.28+380);c.font=FN(600,38);c.fillStyle='#7fdcf0';c.fillText(sl.sub,W/2,H*.28+440);c.fillStyle='#25d366';rr2(c,W/2-260,H*.28+500,520,100,50);c.fill();c.fillStyle='#fff';c.font=FN(800,40);c.fillText('Escríbeme 👉 WhatsApp',W/2,H*.28+563);c.textAlign='left'}
- else{const im=imgs[sl.img];const z=1+(sl.zoom?.35:.12)*lt;c.save();c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2,-H/2);cover(c,im,0,0,W,H);c.restore();shade(c,W,H,.55);c.fillStyle='#fff';c.font=FN(800,96);c.fillText(sl.cap,60,H-330);c.font=FN(600,44);c.fillStyle='rgba(255,255,255,.9)';wrapT(c,sl.sub,60,H-260,W-120,54,2);
+ else{const im=imgs[sl.img];const z=1+(sl.zoom?.35:.12)*lt;c.save();c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2,-H/2);cover(c,im,0,0,W,H);c.restore();shade(c,W,H,.55);c.fillStyle='#fff';let fz=96;c.font=FN(800,fz);while(c.measureText(sl.cap).width>W-120&&fz>40){fz-=4;c.font=FN(800,fz)}c.fillText(sl.cap,60,H-330);c.font=FN(600,44);c.fillStyle='rgba(255,255,255,.9)';wrapT(c,sl.sub,60,H-260,W-120,54,2);
   c.font=FN(800,34);c.fillStyle='#fff';c.fillText(BRAND,60,H-110)}
  if(t<.4){c.fillStyle=`rgba(0,0,0,${1-t/.4})`;c.fillRect(0,0,W,H)}
- const hits=[];R.items.forEach((it,k)=>{if(it.t==='emo'){c.font=FN(400,it.s);c.textAlign='center';c.textBaseline='middle';c.fillText(it.v,it.x*W,it.y*H);c.textAlign='left';c.textBaseline='alphabetic';hits.push({x:it.x*W-it.s*.6,y:it.y*H-it.s*.6,w:it.s*1.2,h:it.s*1.2})}else hits.push(txtBox(c,it,W,H))});
+ const hits=[];o.items.forEach((it,k)=>{if(it.t==='emo'){c.font=FN(400,it.s);c.textAlign='center';c.textBaseline='middle';c.fillText(it.v,it.x*W,it.y*H);c.textAlign='left';c.textBaseline='alphabetic';hits.push({x:it.x*W-it.s*.6,y:it.y*H-it.s*.6,w:it.s*1.2,h:it.s*1.2})}else hits.push(txtBox(c,it,W,H,o.sty))});
  c.fillStyle='rgba(255,255,255,.75)';c.fillRect(0,0,W*(t/15),8);return hits}
-async function reelImgs(){const sl=reelSlides(),o={};for(const s of sl)if(s.img&&!o[s.img])o[s.img]=await loadImg(s.img);o.logo=await loadImg('data:image/svg+xml;utf8,'+encodeURIComponent(LOGO(220).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"')));return o}
+async function reelImgs(sl=reelSlides()){const o={};for(const s of sl)if(s.img&&!o[s.img])o[s.img]=await loadImg(s.img);o.logo=await loadImg('data:image/svg+xml;utf8,'+encodeURIComponent(LOGO(220).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"')));return o}
 function stopReel(){if(RA){cancelAnimationFrame(RA.raf);RA=null}stopSong()}
 async function reelPlay(rec){const cv=$('#rcv');if(!cv)return;stopReel();const c=cv.getContext('2d'),W=cv.width,H=cv.height,imgs=await reelImgs(),slides=reelSlides();let dest=null,mr=null,chunks=[];
  if(rec){AC=AC||new (window.AudioContext||window.webkitAudioContext)();dest=AC.createMediaStreamDestination();const st=cv.captureStream(30);dest.stream.getAudioTracks().forEach(tr=>st.addTrack(tr));const ty=['video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x));if(!ty){toast('Tu navegador no permite grabar vídeo. Prueba en Chrome o Safari actualizado');return}mr=new MediaRecorder(st,{mimeType:ty});mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);mr.onstop=()=>{const b=new Blob(chunks,{type:ty}),f=`costaprive-reel.${ty.includes('mp4')?'mp4':'webm'}`,file=new File([b],f,{type:ty});$('#rprog')&&($('#rprog').textContent='');
@@ -1209,9 +1278,10 @@ async function reelPlay(rec){const cv=$('#rcv');if(!cv)return;stopReel();const c
  const loop=async()=>{if(!RA)return;const t=(performance.now()-t0)/1000;if(t>=15){if(mr)mr.stop();stopReel();drawStill();return}RA.hits=await reelFrame(c,W,H,t,imgs,slides);if(rec&&$('#rprog'))$('#rprog').textContent=`Grabando… ${Math.ceil(15-t)} s`;RA&&(RA.raf=requestAnimationFrame(loop))};loop()}
 async function drawStill(){const cv=$('#rcv');if(!cv||RA)return;const imgs=await reelImgs();if(RA)return;window.RH=await reelFrame(cv.getContext('2d'),cv.width,cv.height,1.2,imgs,reelSlides())}
 function reelEditor(){const a=me();if(!R)R=reelInit();if(!R)return '<div class="empty"><b>Aún no tienes casas publicadas</b>Sube una y te preparamos el reel.</div>';const ps=S.props.filter(p=>p.agent===a.id&&p.published);const it=R.items[R.sel];
- return `<div class="rhelp">${ico('bulb',18)}<span><b>Cómo se hace:</b> elige la casa, la música y escribe encima. Arrastra con el dedo los textos y emoticonos. Pulsa <b>Ver</b> para escucharlo y <b>Crear vídeo</b> cuando te guste.</span></div>
+ return `${myReelsBox()}<div class="rhelp">${ico('bulb',18)}<span><b>Cómo se hace:</b> elige la casa, la música y escribe encima. Arrastra con el dedo los textos y emoticonos. Pulsa <b>Ver</b> para escucharlo y <b>Crear vídeo</b> cuando te guste.</span></div>
  <span class="lab">1 · ¿Qué casa?</span><div class="rps">${(ps.length?ps:pubProps().slice(0,4)).map(p=>`<button type="button" class="${R.pid===p.id?'on':''}" data-rpid="${p.id}"><img src="${firstPhoto(p)}" alt=""><span>${eur(p.price)}</span></button>`).join('')}</div>
  <div class="rstage"><canvas id="rcv" width="720" height="1280" aria-label="Vista previa del reel"></canvas><span id="rprog" class="rprog"></span><div class="rbtns"><button type="button" class="btn" data-rplay>${ico('play',18)} Ver</button><button type="button" class="btn acc" data-rrec>${ico('down',18)} Crear vídeo</button></div></div>
+ <button type="button" class="btn full pubr" data-rpub>🚀 Publicar en la web de ${BRAND}</button><p class="small muted" style="margin-top:-6px;text-align:center">Saldrá arriba del todo en el inicio durante 24 horas (una semana si hay pocos reels).</p>
  <span class="lab">2 · Música libre de derechos</span><p class="small muted" style="margin-top:-6px">Canciones creadas por la app: puedes usarlas en tus redes sin pagar licencias. Toca para escuchar.</p>
  <div class="songs">${SONGS.map(s=>`<button type="button" class="${R.song===s.k?'on':''}" data-song="${s.k}"><span class="se">${s.e}</span><span class="g"><b>${s.n}</b><span class="pill ${/Emotiva/.test(s.m)?'pri':/fuerza|Alegre/.test(s.m)?'acc':'ok'}">${s.m}</span><span class="small muted">${s.d}</span></span><span class="sp2">${R.song===s.k?'✓':'▶'}</span></button>`).join('')}</div>
  <span class="lab">3 · Escribe encima</span><div class="two"><input class="in" id="rtxt" placeholder="Escribe un texto…" maxlength="40"><button type="button" class="btn line" data-radd>Añadir</button></div>
@@ -1336,13 +1406,130 @@ document.addEventListener('click',e=>{const t=e.target;let x;
 });
 document.addEventListener('submit',e=>{if(e.target.id==='cfgf')readFeats()},true);
 
+/* ================== REELS DE AGENTES EN LA WEB (24 h · 1 semana si hay pocos) ================== */
+const REEL_MIN=4;
+const TPL2=[
+ {id:'t1',e:'😊',name:'Primer saludo',d:'Cercano y sin presión',body:'{saludo} 😊 Soy {agente}.\n\nHe visto que vendes tu {tipo} en {zona} y tiene muy buena pinta.\n\nNo te escribo para insistir: si en algún momento te viene bien una mano con las fotos, las visitas o el precio, aquí me tienes, sin compromiso.\n\nY si prefieres venderla por tu cuenta, lo entiendo perfectamente. ¡Mucha suerte con la venta!'},
+ {id:'t2',e:'🤝',name:'Tengo un comprador',d:'Solo si de verdad lo tienes',body:'{saludo}, soy {agente}.\n\nTe escribo con respeto y sin prisas: tengo clientes que buscan {tipo} en {zona} y la tuya encaja con lo que quieren.\n\nSi te parece bien, te cuento lo que buscan y tú decides si os conocéis. Sin exclusivas y sin compromiso.\n\nSi no te interesa, no pasa nada y no volveré a escribirte. ¡Gracias por leerme! 🙏'},
+ {id:'t3',e:'📊',name:'Informe de regalo',d:'Aporta valor antes de pedir',body:'{saludo}, soy {agente} 👋\n\nPor si te sirve, puedo prepararte gratis un pequeño informe con lo que se ha vendido de verdad en {zona} estos meses, para que lo compares con tus {precio}.\n\nEs solo información: no tienes que firmar nada. ¿Te lo mando por aquí?\n\nSi no te encaja, ningún problema. ¡Un saludo!'},
+ {id:'t4',e:'🌿',name:'Seguimiento amable',d:'Una sola vez, a los 3 días',body:'{saludo} 😊 Te escribe otra vez {agente}.\n\nSolo quería saber qué tal va la venta de tu {tipo} en {zona}.\n\nSi ya lo tienes resuelto, ¡enhorabuena! Y si más adelante necesitas ayuda, aquí sigo.\n\nNo te escribiré más salvo que tú me lo pidas. Gracias por tu tiempo.'},
+ {id:'t5',e:'💙',name:'Ha bajado de precio',d:'Empático, ofrece ayuda',body:'{saludo}, soy {agente}.\n\nHe visto que has ajustado el precio de tu {tipo} en {zona}. Sé que a veces cuesta encontrar comprador y solo quería ofrecerte ayuda, sin presión: buenas fotos, difusión en redes y visitas filtradas.\n\nSi te apetece, lo hablamos cuando mejor te venga. Y si no, ¡te deseo mucha suerte! 🍀'},
+];
+function seedReels(){const now=Date.now(),H=36e5,ags=S.agents.filter(a=>a.status==='activo'),out=[];
+ const plan=[[0,2,'atardecer','cinta',[{t:'text',v:'¡Recién llegada! 🆕',x:.5,y:.2,s:62},{t:'emo',v:'🏡',x:.8,y:.62,s:120}]],
+  [1,7,'marea','neon',[{t:'text',v:'Mira estas vistas 👀',x:.5,y:.22,s:64},{t:'emo',v:'🌊',x:.22,y:.6,s:110}]],
+  [2,30,'brisa','clasico',[{t:'text',v:'¿Te imaginas aquí? ✨',x:.5,y:.2,s:60},{t:'emo',v:'☀️',x:.8,y:.58,s:110}]],
+  [0,80,'verano','cinta',[{t:'text',v:'Escríbeme 📩',x:.5,y:.24,s:66},{t:'emo',v:'🔑',x:.25,y:.6,s:110}]],
+  [1,200,'hogar','cinta',[{t:'text',v:'¡Vendida! 🎉',x:.5,y:.22,s:70}]]];
+ plan.forEach(([ai,h,song,sty,items],k)=>{const a=ags[ai%ags.length];if(!a)return;const ps=S.props.filter(p=>p.agent===a.id&&p.published);const p=ps[k%Math.max(1,ps.length)]||pubProps()[k];if(!p)return;out.push({id:uid(),agent:a.id,pid:p.id,song,sty,items,at:now-h*H,views:[340,212,128,96,410][k],likes:[41,23,15,9,52][k]})});return out}
+if(!S.mig2){S.reels=S.reels||seedReels();S.tpls=TPL2.map(t=>({...t}));S.mig2=1;save()}
+S.reels=S.reels||[];
+const reelOk=r=>{const p=S.props.find(x=>x.id===r.pid),a=AG(r.agent);return p&&p.published&&a&&a.status==='activo'};
+function liveReels(){const now=Date.now(),ok=S.reels.filter(reelOk).sort((a,b)=>b.at-a.at),fresh=ok.filter(r=>now-r.at<DAY);return fresh.length>=REEL_MIN?fresh:ok.filter(r=>now-r.at<7*DAY)}
+const reelLeft=r=>{const now=Date.now(),fresh=S.reels.filter(x=>reelOk(x)&&now-x.at<DAY).length,end=r.at+(fresh>=REEL_MIN?DAY:7*DAY),h=Math.round((end-now)/36e5);return h<=0?'Ya no se ve':h<24?`Se ve ${h} h más`:`Se ve ${Math.round(h/24)} días más`};
+const reelAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?`hace ${Math.max(1,m)} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} d`};
+function autoReels(n){return [...pubProps()].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,n).map((p,k)=>({id:'auto-'+p.id,auto:1,agent:p.agent,pid:p.id,song:['brisa','atardecer','verano'][k%3],sty:'cinta',items:[{t:'text',v:k===0?'🔥 La más vista':'⭐ Muy vista',x:.5,y:.2,s:60}],at:p.created||Date.now(),views:p.views||0}))}
+function reelFeed(){const L=liveReels(),used=new Set(L.map(r=>r.pid));return [...L,...autoReels(8).filter(r=>!used.has(r.pid))].slice(0,10)}
+function reelCard(r,i){const p=S.props.find(x=>x.id===r.pid),a=AG(r.agent),cap=(r.items.find(x=>x.t==='text')||{}).v||'';
+ return `<button type="button" class="rc ${r.auto?'auto':''}" data-rv="${i}" aria-label="Ver reel de ${esc(a?.name||BRAND)}"><img src="${firstPhoto(p)}" alt="" loading="lazy"><span class="rcg"></span>
+ <span class="rca">${r.auto?`<span class="brav">${LOGO(26)}</span>`:avatar(a,30)}<span><b>${r.auto?BRAND:esc(a.name.split(' ')[0])}</b><small>${r.auto?'Destacada':reelAgo(r.at)}</small></span></span>
+ ${cap?`<span class="rcc">${esc(cap)}</span>`:''}<span class="rcp">${ico('play',22)}</span><span class="rcb"><b>${eur(p.price)}${p.operation==='alquiler'?'/mes':''}</b><small>${esc(p.loc)}</small></span>${!r.auto&&Date.now()-r.at<DAY?'<span class="rcn">NUEVO</span>':''}</button>`}
+function reelsTop(){const F=reelFeed();if(!F.length)return '';const live=liveReels().length;
+ return `<section class="rtop"><div class="rth"><div><span class="lab">${live?`${live} reels de nuestros agentes`:'Reels'}</span><h2>Casas en vídeo, hoy</h2></div><button type="button" class="lnk" data-rv="0">Ver todos ▶</button></div>
+ <div class="rstrip">${F.map(reelCard).join('')}</div><span class="ph-note" style="position:static;justify-self:start;margin:0 16px">Fotos de ejemplo · los reels de agentes se ven 24 h (o una semana si hay pocos)</span></section>`}
+
+/* reproductor a pantalla completa */
+let RP=null,RPsound=true;
+async function openReelPlayer(i){const F=reelFeed();if(!F[i]){closeReelPlayer();return}if(RP)cancelAnimationFrame(RP.raf);clearTimeout(RP?.t);
+ const r=F[i],p=S.props.find(x=>x.id===r.pid),a=AG(r.agent);if(!RP)navLayerOpen();RP={i,F,raf:0};
+ if(!r.auto){r.views=(r.views||0)+1;save()}
+ $('#layer').innerHTML=`<div class="rplay" role="dialog" aria-modal="true" aria-label="Reel"><div class="sbars">${F.map((_,k)=>`<span class="${k<i?'done':''}"><i id="${k===i?'rpbar':''}"></i></span>`).join('')}</div>
+ <div class="shead">${r.auto?`<span class="brav">${LOGO(34)}</span><b>${BRAND}</b>`:`${avatar(a,36)}<b>${esc(a.name)}</b>`}<span>${r.auto?'Destacada':reelAgo(r.at)}</span><button type="button" data-rpsound aria-label="${RPsound?'Silenciar':'Activar sonido'}">${RPsound?'🔊':'🔇'}</button><button type="button" data-rpclose aria-label="Cerrar">✕</button></div>
+ <canvas id="rpcv" width="720" height="1280"></canvas><button type="button" class="sprev" data-rpnav="-1" aria-label="Anterior"></button><button type="button" class="snext" data-rpnav="1" aria-label="Siguiente"></button>
+ <div class="sfoot"><div class="two"><button type="button" class="btn" data-rpopen="${p.id}">Ver casa</button><button type="button" class="btn wa" data-wagent="${p.agent}" data-p="${p.id}">${WAI} WhatsApp</button></div></div><span class="ph-note" style="top:auto;bottom:96px">Foto de ejemplo</span></div>`;
+ document.body.style.overflow='hidden';
+ const cv=$('#rpcv'),c=cv.getContext('2d'),sl=reelSlides(r,a),imgs=await reelImgs(sl);if(!RP||RP.i!==i)return;
+ if(RPsound)playSong(r.song,15);const t0=performance.now();
+ const loop=async()=>{if(!RP||RP.i!==i||!$('#rpcv'))return;const t=(performance.now()-t0)/1000;if(t>=15)return openReelPlayer(i+1);await reelFrame(c,720,1280,t,imgs,sl,r);const b=$('#rpbar');if(b)b.style.width=(t/15*100)+'%';RP.raf=requestAnimationFrame(loop)};loop()}
+function closeReelPlayer(fromPop){if(RP){cancelAnimationFrame(RP.raf);RP=null}stopSong();document.body.style.overflow='';if(fromPop)$('#layer').innerHTML='';else close();if(U.mode==='web'&&U.view==='home'){const y=scrollY;render();scrollTo(0,y)}}
+document.addEventListener('click',e=>{const t=e.target;let x;
+ if(G(t,'.modal [data-rrec]'))close();
+ if(x=G(t,'[data-rv]')){e.stopImmediatePropagation();return openReelPlayer(+x.dataset.rv)}
+ if(x=G(t,'[data-rpnav]')){e.stopImmediatePropagation();return openReelPlayer(RP.i+ +x.dataset.rpnav)}
+ if(x=G(t,'[data-rpclose]')){e.stopImmediatePropagation();return closeReelPlayer()}
+ if(x=G(t,'[data-rpsound]')){e.stopImmediatePropagation();RPsound=!RPsound;x.textContent=RPsound?'🔊':'🔇';if(RPsound&&RP){const r=RP.F[RP.i];playSong(r.song,12)}else stopSong();return}
+ if(x=G(t,'[data-rpopen]')){e.stopImmediatePropagation();const id=x.dataset.rpopen;if(RP){cancelAnimationFrame(RP.raf);RP=null}stopSong();document.body.style.overflow='';close();U.prev=U.view;U.view='prop';U.pid=id;render();return scrollTo(0,0)}
+ /* publicar reel desde el editor del agente */
+ if(x=G(t,'[data-rpub]')){e.stopImmediatePropagation();if(!R)return;stopReel();const r={id:uid(),agent:U.me,pid:R.pid,song:R.song,sty:R.sty,items:JSON.parse(JSON.stringify(R.items)),at:Date.now(),views:0,likes:0};S.reels.unshift(r);logPost('reel');save();rr();
+  modal('¡Reel publicado! 🎉',`<div class="okbig"><span>🎬</span><b>Ya se ve arriba del todo en la web</b><p class="small muted">Lo verán los clientes durante 24 horas. Si esta semana hay pocos reels, se queda hasta 7 días.</p></div><button type="button" class="btn full" data-seeweb>Verlo en la web</button><button type="button" class="btn line full" data-rrec>Descargarlo también para Instagram</button>`);return}
+ if(x=G(t,'[data-rdelpub]')){e.stopImmediatePropagation();S.reels=S.reels.filter(r=>r.id!==x.dataset.rdelpub);save();toast('Reel quitado de la web');return rr()}
+ if(x=G(t,'[data-seeweb]')){e.stopImmediatePropagation();close();resetUI();U.mode='web';U.view='home';render();return scrollTo(0,0)}
+ if(x=G(t,'[data-goteam]')){e.stopImmediatePropagation();close();U.mode='agent';U.tab='equipo';render();return scrollTo(0,0)}
+},true);
+function myReelsBox(){const L=S.reels.filter(r=>r.agent===U.me).sort((a,b)=>b.at-a.at).slice(0,4);if(!L.length)return '';
+ return `<section class="steps"><div class="sh"><h2>Mis reels en la web</h2><span class="pill pri">${L.length}</span></div>${L.map(r=>{const p=S.props.find(x=>x.id===r.pid)||{};const left=reelLeft(r);return `<div class="row"><img src="${firstPhoto(p)}" alt="" style="width:44px;height:64px;object-fit:cover;border-radius:10px"><div class="g"><span class="t">${esc((r.items.find(x=>x.t==='text')||{}).v||p.title||'Reel')}</span><span class="s">${reelAgo(r.at)} · ${num(r.views||0)} vistas · <b style="color:${/Ya no/.test(left)?'var(--acc)':'var(--ok)'}">${left}</b></span></div><button type="button" class="x0" data-rdelpub="${r.id}" aria-label="Quitar de la web">🗑</button></div>`}).join('')}</section>`}
+
+/* ================== VOLVER ATRÁS (gestos de iPhone y botón atrás) ================== */
+const NAV={pop:0,ign:0,wantLayer:0};
+const navSnap=()=>({mode:U.mode,view:U.view,pid:U.pid,aid:U.aid,tab:U.tab,rt:U.rt,atab:U.atab,ct:U.ct});
+const navSig=o=>JSON.stringify(o);
+function navSync(){if(NAV.pop||NAV.ign)return;const o=navSnap(),sg=navSig(o),cur=history.state;if(cur&&cur.sig===sg&&!cur.layer)return;
+ try{if(!cur||cur.layer&&cur.sig===sg)history.replaceState({sig:sg,u:o},'');else if(cur.layer)history.replaceState({sig:sg,u:o},'');else history.pushState({sig:sg,u:o},'')}catch(e){}}
+function navLayerOpen(){if(NAV.ign){NAV.wantLayer=1;return}const cur=history.state;if(cur&&cur.layer)return;const o=navSnap();try{history.pushState({sig:navSig(o),u:o,layer:1},'')}catch(e){}}
+function navLayerClosed(){if(NAV.pop)return;const cur=history.state;if(cur&&cur.layer){NAV.ign++;history.back()}}
+function render(){render0();navSync()}
+addEventListener('popstate',e=>{
+ if(NAV.ign){NAV.ign--;if(!NAV.ign){navSync();if(NAV.wantLayer&&$('#layer').innerHTML){NAV.wantLayer=0;navLayerOpen()}NAV.wantLayer=0}return}
+ NAV.pop=1;try{
+  if($('#layer').innerHTML){if(typeof ST!=='undefined'&&ST){clearTimeout(ST.t);ST=null}if(RP){cancelAnimationFrame(RP.raf);RP=null;stopSong()}if(typeof T!=='undefined')T=null;$('#layer').innerHTML='';document.body.style.overflow='';const y=scrollY;render0();scrollTo(0,y);return}
+  const st=e.state&&e.state.u;if(!st){Object.assign(U,{mode:'web',view:'home',pid:null});render0();return}
+  if(typeof stopReel==='function')stopReel();Object.assign(U,st);render0();scrollTo(0,0)}finally{NAV.pop=0}});
+/* en la app instalada (sin barra de Safari) no hay gesto de atrás: lo imitamos deslizando desde el borde izquierdo */
+(()=>{const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(!standalone)return;let sx=null,sy=0;
+ addEventListener('touchstart',e=>{const p=e.touches[0];sx=p.clientX<24?p.clientX:null;sy=p.clientY},{passive:true});
+ addEventListener('touchend',e=>{if(sx==null)return;const p=e.changedTouches[0];if(p.clientX-sx>70&&Math.abs(p.clientY-sy)<60)history.back();sx=null},{passive:true})})();
+
+/* ================== WHATSAPP DEL RADAR: mensajes amables y bonitos ================== */
+function waModal(c){const t0=(c.contacts?S.tpls.find(t=>/seguim/i.test(t.name)):null)||(c.first_price&&c.price<c.first_price?S.tpls.find(t=>/bajado/i.test(t.name)):null)||S.tpls[0];const nm=c.name||'Propietario',hh=new Date().getHours(),good=(hh>=10&&hh<14)||(hh>=17&&hh<21);
+ modal('Escribir al propietario',`${NOAG.test(c.desc||'')?'<div class="tip" style="background:var(--acc2)"><b style="color:var(--acc)">!</b><span class="small">El anuncio dice que no quiere agencias. Lo más elegante es respetarlo.</span></div>':''}
+ <div class="wacard"><span class="wav">${esc(nm[0].toUpperCase())}</span><div class="g"><b>${esc(nm)}</b><span class="small muted">${esc(c.title)} · ${esc(c.loc)} · ${eur(c.price)}</span></div></div>
+ <span class="lab">1 · Elige el tono</span><div class="tplg">${S.tpls.map(t=>`<button type="button" class="${t.id===t0.id?'on':''}" data-tpl="${t.id}" data-c="${c.id}"><span class="te">${t.e||'💬'}</span><b>${esc(t.name)}</b><small>${esc(t.d||'')}</small></button>`).join('')}</div>
+ <span class="lab">2 · Así lo verá</span><div class="waphone"><div class="wah"><span class="wav sm">${esc(nm[0].toUpperCase())}</span><b>${esc(nm)}</b><small>en línea</small></div><div class="wabg"><div class="wab2" id="bub">${esc(fill(t0.body,c))}</div><span class="wat">${new Date().toTimeString().slice(0,5)} ✓✓</span></div></div>
+ <details><summary class="lnk" style="cursor:pointer">✏️ Retocar el texto</summary><textarea class="in" id="watxt" rows="8" style="margin-top:8px">${esc(fill(t0.body,c))}</textarea></details>
+ <div class="wtips"><span>${good?'🟢 Buena hora para escribir':'🕐 Mejor entre 10–14 h o 17–21 h'}</span><span>🙏 Máximo 2 mensajes sin respuesta</span><span>🤝 Siempre ofrece no volver a escribir</span></div>
+ <a class="btn wa full" id="waGo" target="_blank" rel="noopener" data-sent="${c.id}">${WAI} Abrir WhatsApp con este mensaje</a><p class="small muted" style="text-align:center">Se apunta como «Escrito» y te recordamos un único seguimiento en 3 días.</p>`);setWa()}
+
+/* ================== EQUIPO: todo visual ================== */
+function teamStats(){const wk=Date.now()-7*DAY;return active().map(a=>{const pr=S.props.filter(p=>p.agent===a.id&&(p.created||0)>wk).length,rl=S.reels.filter(r=>r.agent===a.id&&r.at>wk).length,ct=S.caps.filter(c=>c.owner===a.id&&(c.last||0)>wk).reduce((s,c)=>s+(c.contacts||0),0),cap=S.caps.filter(c=>c.owner===a.id&&c.status==='captado').length,vi=S.leads.filter(l=>l.agent===a.id&&l.visit&&l.visit>wk).length,ps=S.posts.filter(p=>p.agent===a.id&&(p.at||0)>wk).length;
+ return {a,pr,rl,ct,cap,vi,ps,pts:pr*10+rl*8+ct*3+cap*25+vi*6+ps*2}}).sort((x,y)=>y.pts-x.pts)}
+function teamFeed(){const ev=[];
+ S.reels.forEach(r=>{const a=AG(r.agent),p=S.props.find(x=>x.id===r.pid);if(a&&p)ev.push({at:r.at,a,i:'🎬',t:`ha publicado un reel de ${esc(p.loc)}`})});
+ S.props.forEach(p=>{const a=AG(p.agent);if(a&&p.created)ev.push({at:p.created,a,i:'🏡',t:`ha subido ${esc(p.type.toLowerCase())} en ${esc(p.loc)}`})});
+ S.caps.filter(c=>c.owner&&c.last).forEach(c=>{const a=AG(c.owner);if(a)ev.push({at:c.last,a,i:c.status==='captado'?'🎯':c.status==='visita'?'📅':'💬',t:c.status==='captado'?`ha captado en ${esc(c.loc)}`:c.status==='visita'?`tiene visita con un propietario de ${esc(c.loc)}`:`ha escrito a un propietario de ${esc(c.loc)}`})});
+ S.leads.forEach(l=>{const a=AG(l.agent);if(a)ev.push({at:l.at,a,i:'📩',t:`ha recibido un contacto de la web`})});
+ return ev.filter(e=>e.a.status==='activo').sort((x,y)=>y.at-x.at).slice(0,8)}
+function buyersBoard(){const out=[];S.alerts.forEach(al=>out.push({t:al.label,n:results({...F0(),...al.f,mode:'list'}).length,src:'Alerta web'}));
+ S.leads.forEach(l=>{const p=S.props.find(x=>x.id===l.prop);if(p)out.push({t:`${TYPEP[p.type]||p.type} en ${p.loc} hasta ${eur(Math.round(p.price*1.1/1000)*1000)}`,n:null,src:'Contacto web'})});return out.slice(0,6)}
+function aEquipo(){const a=me(),st=teamStats(),mx=Math.max(1,...st.map(s=>s.pts)),myPos=st.findIndex(s=>s.a.id===a.id)+1,goal=15,got=S.caps.filter(c=>c.status==='captado').length+S.props.filter(p=>(p.created||0)>Date.now()-30*DAY).length,pc=Math.min(100,Math.round(got/goal*100)),podium=[st[1],st[0],st[2]];
+ return `${ah('Mi equipo','Esta semana')}<div class="pb">
+ <section class="podium">${podium.map((s,k)=>s?`<div class="pd p${[2,1,3][k]}">${[2,1,3][k]===1?'<span class="crown">👑</span>':''}${avatar(s.a,[2,1,3][k]===1?72:58)}<b>${esc(s.a.name.split(' ')[0])}</b><span>${s.pts} pts</span><i>${[2,1,3][k]}</i></div>`:'<div></div>').join('')}</section>
+ <p class="small muted" style="text-align:center;margin-top:-8px">Vas ${myPos}.º · los puntos salen de lo que hacéis en la app</p>
+ <section class="steps"><div class="sh"><h2>Objetivo del mes</h2><span class="pill acc">${got}/${goal}</span></div><div class="goalr"><div class="ring big" style="--v:${pc};--c:var(--pri)"><i>${pc}%</i></div><div class="g"><b>${goal} inmuebles nuevos entre todos</b><span class="small muted">Captados o subidos en los últimos 30 días. ${got>=goal?'¡Conseguido! 🎉':`Faltan ${goal-got}.`}</span></div></div></section>
+ <section class="steps"><div class="sh"><h2>Quién hace qué</h2></div><div class="tbars">${st.map(s=>`<div class="tb">${avatar(s.a,34)}<div class="g"><div class="tbt"><b>${esc(s.a.name.split(' ')[0])}</b><span class="small muted">🏡${s.pr} · 🎬${s.rl} · 💬${s.ct} · 🎯${s.cap}</span></div><span class="tbar"><i style="width:${s.pts/mx*100}%"></i></span></div></div>`).join('')}</div><p class="small muted">🏡 subidas · 🎬 reels · 💬 mensajes a propietarios · 🎯 captaciones</p></section>
+ <section class="steps"><div class="sh"><h2>Ahora mismo en el equipo</h2><span class="live">● en directo</span></div><div class="tfeed">${teamFeed().map(e=>`<div>${avatar(e.a,34)}<span class="te">${e.i}</span><span class="g"><b>${esc(e.a.name.split(' ')[0])}</b> ${e.t}<small>${reelAgo(e.at)}</small></span></div>`).join('')||'<div class="empty">Aún no hay actividad</div>'}</div></section>
+ <section class="steps"><div class="sh"><h2>Compradores buscando</h2></div>${buyersBoard().map(b=>`<div class="buyer"><span>🔎</span><div class="g"><b>${esc(b.t)}</b><span class="small muted">${b.src}${b.n!=null?` · ${b.n} encajan ahora`:''}</span></div></div>`).join('')||'<div class="empty"><b>Sin búsquedas todavía</b>Cuando un cliente cree una alerta en la web aparecerá aquí para que captéis lo que piden.</div>'}</section>
+ <section class="steps"><div class="sh"><h2>Zonas del equipo</h2></div><div class="zgrid">${LOCS.map(z=>{const w=active().filter(x=>x.zones.includes(z));return `<div class="${w.length?'':'free'}"><b>${z}</b><span>${w.length?w.map(x=>avatar(x,26)).join(''):'Zona libre'}</span></div>`}).join('')}</div></section>
+ </div>`}
+function teamCard(){const st=teamStats().slice(0,3);if(!st.length)return '';return `<button type="button" class="teamc" data-goteam><span class="avs">${st.map(s=>avatar(s.a,36)).join('')}</span><span class="g"><b>Mi equipo</b><span class="small muted">👑 ${esc(st[0].a.name.split(' ')[0])} lidera la semana · ver ranking</span></span><span class="ar">›</span></button>`}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&RP){e.stopImmediatePropagation();closeReelPlayer()}},true);
+
 /* ================== render y modales ================== */
-function render(){if(!(U.mode==='agent'&&U.tab==='redes'&&U.rt==='reels')&&typeof stopReel==='function'&&RA)stopReel();document.body.className=U.mode==='web'?'':U.mode==='admin'?'app adm':'app';
+function render0(){if(!(U.mode==='agent'&&U.tab==='redes'&&U.rt==='reels')&&typeof stopReel==='function'&&RA)stopReel();document.body.className=U.mode==='web'?'':U.mode==='admin'?'app adm':'app';
  const gm=U.mode==='web'?'web':U.mode==='admin'||(U.mode==='login'&&L.admin)?'admin':'agent';document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===gm));
  $('#app').innerHTML=U.mode==='web'?web():U.mode==='login'?login():U.mode==='admin'?admin():agent();
  if(U.mode==='web'&&U.view==='prop')calcMort();if(U.mode==='agent'&&U.tab==='redes'){fillStudio();if(U.rt==='reels')setTimeout(drawStill,30)}if(U.mode==='web'&&U.view==='join')fillJoin();keepUI()}
-function modal(title,html){$('#layer').innerHTML=`<div class="ov" data-ovc><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mh"><h2>${esc(title)}</h2><button type="button" class="x0" data-close aria-label="Cerrar">✕</button></div>${html}</div></div>`}
-const close=()=>{$('#layer').innerHTML=''};
+function modal(title,html){navLayerOpen();$('#layer').innerHTML=`<div class="ov" data-ovc><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mh"><h2>${esc(title)}</h2><button type="button" class="x0" data-close aria-label="Cerrar">✕</button></div>${html}</div></div>`}
+const close=()=>{const had=!!$('#layer').innerHTML;$('#layer').innerHTML='';if(had)navLayerClosed()};
 const waLink=(t)=>'https://wa.me/?text='+encodeURIComponent(t);
 function menuModal(){modal('Menú',`<nav class="mnav"><button type="button" data-mop="venta">${ico('home',20)} Comprar</button><button type="button" data-mop="alquiler">${ico('key',20)} Alquilar</button><button type="button" data-goreels>${ico('reel',20)} Reels de casas</button><button type="button" data-gomap>${ico('pin',20)} Buscar en el mapa</button><button type="button" data-showfav>${ico('heart',20)} Guardadas (${S.favs.length})</button><button type="button" data-goalerts>${ico('bell',20)} Mis alertas (${S.alerts.length})</button><button type="button" data-goprecios>${ico('trend',20)} Precio por zona</button>${S.cmp.length?`<button type="button" data-gocmp>${ico('grid',20)} Comparar (${S.cmp.length})</button>`:''}<button type="button" data-sell>${ico('tag',20)} Valorar mi vivienda</button><button type="button" data-contact>${ico('users',20)} Nuestros agentes</button><button type="button" data-join>${ico('star',20)} Trabaja con ${BRAND}</button><button type="button" data-login>${ico('user',20)} Acceso agentes</button></nav>`)}
 function contactModal(){modal('Habla con un agente',`<p class="small muted">Elige el de tu zona y te contesta por WhatsApp.</p><div class="list">${active().map(a=>`<div class="row">${avatar(a,48)}<div class="g"><span class="t">${esc(a.name)}</span><span class="s">${esc(a.zones.join(', '))}</span></div><button type="button" class="ic wa" data-wagent="${a.id}" aria-label="WhatsApp">${WAI}</button></div>`).join('')}</div>`)}
@@ -1351,7 +1538,7 @@ function valCalc(){const z=$('#vz').value,m=+$('#vm').value.replace(/\D/g,'');if
  const pool=[...S.props.filter(p=>p.operation==='venta'&&p.price&&p.area),...S.caps.filter(c=>c.price&&c.area)];let c=pool.filter(x=>x.loc===z).map(x=>x.price/x.area);const local=c.length>=2;if(!local)c=pool.map(x=>x.price/x.area);c.sort((a,b)=>a-b);
  const med=c[Math.floor(c.length/2)],lo=Math.round(med*m*.92/1000)*1000,hi=Math.round(med*m*1.08/1000)*1000,a=agentFor(z);
  $('#vres').innerHTML=`<div class="hello" style="gap:6px"><span class="lab">Valor orientativo</span><h2 style="font-size:26px">${eur(lo)} – ${eur(hi)}</h2><span class="small" style="color:#e4e1ff">Con ${c.length} viviendas ${local?'de '+esc(z):'de la costa'}. En la demo se calcula con los inmuebles de ejemplo.</span></div>${a?`<div class="agbox">${avatar(a,48)}<div class="g"><span class="small muted">Te llamará</span><b>${esc(a.name)}</b></div></div>`:''}<input type="hidden" id="vrange" value="${eur(lo)} – ${eur(hi)}"><label class="f">Nombre<input class="in" id="vn" required></label><label class="f">Teléfono<input class="in" id="vp" required inputmode="tel"></label><label class="chk"><input type="checkbox" required>Acepto la política de privacidad.</label><button class="btn full acc">Quiero la valoración</button>`}
-function waModal(c){const t0=(c.contacts?S.tpls.find(t=>/seguim/i.test(t.name)):null)||S.tpls[0];
+function waModalOld(c){const t0=(c.contacts?S.tpls.find(t=>/seguim/i.test(t.name)):null)||S.tpls[0];
  modal(`${c.name||'Propietario'} · ${c.loc}`,`${NOAG.test(c.desc||'')?'<div class="tip" style="background:var(--acc2)"><b style="color:var(--acc)">!</b><span class="small">El anuncio dice que no quiere agencias. Respétalo salvo que tengas otro motivo.</span></div>':''}<span class="lab">1 · Elige el mensaje</span><div class="chips nw">${S.tpls.map(t=>`<button type="button" class="chip ${t.id===t0.id?'on':''}" data-tpl="${t.id}" data-c="${c.id}">${esc(t.name)}</button>`).join('')}</div><span class="lab">2 · Revísalo</span><div class="chat"><div class="bub" id="bub">${esc(fill(t0.body,c))}</div></div><details><summary class="lnk" style="cursor:pointer">Retocar el texto</summary><textarea class="in" id="watxt" rows="7" style="margin-top:8px">${esc(fill(t0.body,c))}</textarea></details><span class="lab">3 · Envíalo</span><a class="btn wa full" id="waGo" target="_blank" rel="noopener" data-sent="${c.id}">${WAI} Abrir WhatsApp</a><p class="small muted">Se apunta como «Escrito» y te recordamos el seguimiento en 3 días. En la demo eliges tú el contacto en WhatsApp.</p>`);setWa()}
 function setWa(){const a=$('#waGo');if(a)a.href=waLink($('#watxt').value)}
 function capMore(c){modal(c.title,`<div style="display:grid;gap:4px"><span style="font-size:22px;font-weight:800">${eur(c.price)}</span><span class="small muted">${esc(c.loc)}${c.beds?` · ${c.beds} dorm.`:''}${c.area?` · ${c.area} m²`:''} · ${esc(c.phone||'sin teléfono')}</span></div>${c.desc?`<p class="small" style="border-left:3px solid var(--pri);padding-left:12px">${esc(c.desc)}</p>`:''}<span class="lab">¿En qué paso está?</span><div class="chips">${STEPS.map(([k,l])=>`<button type="button" class="chip ${c.status===k?'on':''}" data-cst="${k}" data-c="${c.id}">${l}</button>`).join('')}</div><label class="f">Notas<textarea class="in" id="cnotes" rows="3" placeholder="Qué te ha dicho, cuándo volver a llamar…">${esc(c.notes)}</textarea></label><button type="button" class="btn line full" data-cnote="${c.id}">Guardar notas</button><div class="two"><button type="button" class="btn danger sm" data-cdisc="${c.id}">Descartar</button><button type="button" class="btn danger sm" data-dnc="${c.id}">No quiere contacto</button></div>`)}
