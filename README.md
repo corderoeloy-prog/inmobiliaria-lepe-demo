@@ -1,4 +1,4 @@
-# Marelúa · demo de inmobiliaria al estilo Instagram
+# Llavemar · demo de inmobiliaria al estilo Instagram
 
 Versión de prueba interactiva, en un solo archivo (`index.html`). No tiene base de datos: lo que pruebes se guarda solo en tu navegador. Los inmuebles, agentes, propietarios, teléfonos y fotos son de ejemplo.
 
